@@ -1,3906 +1,466 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>CineVibeBD - HD Movies & Web Series</title>
-  
+  <title>CineVibeEN — Free Movies, Netflix & Streaming Hub</title>
   <meta name="theme-color" content="#050507">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&display=swap" rel="stylesheet">
-
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #050507;
-      --card-bg: #12131a;
-      --border-color: rgba(255, 255, 255, 0.08);
-      --glass-bg: rgba(20, 20, 28, 0.68);
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --primary: #e11d48;
-      --primary-hover: #be123c;
-      --accent-blue: #38bdf8;
-      --text-main: #ffffff;
-      --text-muted: #a1a1aa;
-      --accent-yellow: #facc15;
-      --accent-green: #22c55e;
-      --accent-orange: #f97316;
-      --accent-purple: #a855f7;
-      --danger: #ef4444;
+      --bg:#06070a; --card:#12131c; --glass:rgba(18,19,28,0.82);
+      --border:rgba(255,255,255,0.1); --red:#e50914; --green:#22c55e;
+      --gold:#facc15; --blue:#00a8e1; --muted:#9ca3af;
     }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Inter', sans-serif; -webkit-tap-highlight-color:transparent; }
+    body { background:var(--bg); color:#fff; padding-bottom:65px; min-height:100vh; overflow-x:hidden; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
+    /* Top Bar */
+    .topbar {
+      position:sticky; top:0; z-index:200;
+      background:rgba(6,7,10,0.88); backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--border); padding:10px 14px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
     }
+    .logo { font-size:19px; font-weight:900; letter-spacing:-0.5px; display:flex; align-items:center; gap:6px; cursor:pointer; }
+    .logo-n { background:var(--red); color:#fff; width:24px; height:24px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; font-size:15px; font-weight:900; box-shadow:0 2px 10px rgba(229,9,20,0.6); }
+    .logo span { color:var(--red); }
+    .search-box { flex:1; max-width:300px; }
+    .search-box input { width:100%; padding:8px 14px; border-radius:999px; border:1px solid var(--border); background:#141622; color:#fff; font-size:12.5px; outline:none; }
+    .search-box input:focus { border-color:var(--red); }
 
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      padding-bottom: 85px;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+    /* Hero Spotlight Banner */
+    .hero { position:relative; width:100%; height:285px; overflow:hidden; display:flex; align-items:flex-end; background:#0d0e14; cursor:pointer; }
+    .hero-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(0.75); transition:transform 0.4s; }
+    .hero::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,7,10,0.2) 0%, rgba(6,7,10,0.65) 55%, #06070a 100%); }
+    .hero-content { position:relative; z-index:2; width:100%; max-width:1050px; margin:0 auto; padding:16px 14px; }
+    .hero-badge { display:inline-flex; align-items:center; gap:5px; background:rgba(229,9,20,0.92); color:#fff; font-size:10.5px; font-weight:900; padding:3px 9px; border-radius:5px; letter-spacing:0.5px; margin-bottom:7px; }
+    .hero-title { font-size:22px; font-weight:900; line-height:1.15; margin-bottom:5px; text-shadow:0 2px 12px rgba(0,0,0,0.9); }
+    .hero-meta { font-size:12px; color:#d1d5db; margin-bottom:10px; }
+    .hero-btns { display:flex; gap:8px; }
+    .h-btn-play { background:#fff; color:#000; border:none; padding:9px 18px; border-radius:8px; font-size:13px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+    .h-btn-info { background:rgba(255,255,255,0.18); backdrop-filter:blur(8px); color:#fff; border:1px solid rgba(255,255,255,0.2); padding:9px 15px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; }
 
-    /* Floating Glass Top Navigation */
-    .top-glass-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      z-index: 500;
-      background: linear-gradient(180deg, rgba(5, 5, 7, 0.92) 0%, rgba(5, 5, 7, 0.45) 70%, transparent 100%);
-      transition: background 0.3s ease;
-    }
-    .top-glass-header.scrolled {
-      background: rgba(5, 5, 7, 0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-color);
-    }
+    /* Provider / Category Strip */
+    .cats { display:flex; gap:8px; overflow-x:auto; padding:12px 14px 6px; scrollbar-width:none; max-width:1050px; margin:0 auto; }
+    .cats::-webkit-scrollbar { display:none; }
+    .cat-pill { background:var(--card); border:1px solid var(--border); color:#e5e7eb; padding:8px 14px; border-radius:999px; font-size:12px; font-weight:800; white-space:nowrap; cursor:pointer; display:inline-flex; align-items:center; gap:6px; transition:0.15s; }
+    .cat-pill.active { background:#fff; color:#000; border-color:#fff; }
+    .cat-pill.free.active { background:linear-gradient(135deg,#22c55e,#16a34a); color:#050507; border-color:transparent; }
+    .cat-pill.netflix.active { background:var(--red); color:#fff; border-color:var(--red); }
+    .cat-pill.prime.active { background:var(--blue); color:#fff; border-color:var(--blue); }
+    .n-dot { background:var(--red); color:#fff; font-size:10px; font-weight:900; width:16px; height:16px; border-radius:4px; display:inline-flex; align-items:center; justify-content:center; }
 
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 14.5px;
-      font-weight: 800;
-      color: #ffffff;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .brand-dot {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      background: linear-gradient(135deg, #e11d48, #9f1239);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-      box-shadow: 0 2px 10px rgba(225, 29, 72, 0.45);
-    }
+    /* Ad Slot */
+    .ad-slot { max-width:1050px; margin:8px auto 12px; padding:0 14px; }
+    .ad-box { background:#0c0d14; border:1px dashed rgba(255,255,255,0.14); border-radius:12px; padding:10px; min-height:58px; display:flex; align-items:center; justify-content:center; color:#9ca3af; font-size:12px; text-align:center; }
 
-    .glass-nav-pills {
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      padding: 3px;
-      border-radius: 999px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      flex: 1;
-      max-width: 56%;
-    }
-    .glass-nav-pills::-webkit-scrollbar { display: none; }
+    /* Movie Grid */
+    .container { max-width:1050px; margin:0 auto; padding:0 14px; }
+    .section-title { font-size:15.5px; font-weight:800; margin-bottom:11px; color:#f9fafb; display:flex; justify-content:space-between; align-items:center; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(142px, 1fr)); gap:12px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; cursor:pointer; position:relative; transition:transform 0.16s, border-color 0.16s; }
+    .card:active { transform:scale(0.96); }
+    .card img { width:100%; aspect-ratio:2/3; object-fit:cover; display:block; background:#191b26; }
 
-    .pill {
-      color: #d4d4d8;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .pill.active {
-      background: rgba(225, 29, 72, 0.9);
-      color: #ffffff;
-      font-weight: 700;
-      box-shadow: 0 2px 8px rgba(225, 29, 72, 0.4);
-    }
+    /* Corner Logos & Badges */
+    .brand-corner { position:absolute; top:7px; left:7px; z-index:3; display:flex; gap:4px; align-items:center; }
+    .n-corner { background:var(--red); color:#fff; font-weight:900; font-size:11px; width:20px; height:20px; border-radius:5px; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,0.7); }
+    .p-corner { background:var(--blue); color:#fff; font-weight:900; font-size:9.5px; padding:3px 6px; border-radius:5px; box-shadow:0 2px 8px rgba(0,0,0,0.7); }
+    .f-corner { background:var(--green); color:#050507; font-weight:900; font-size:9.5px; padding:3px 6px; border-radius:5px; box-shadow:0 2px 8px rgba(0,0,0,0.7); }
+    .rate-badge { position:absolute; top:7px; right:7px; z-index:3; background:rgba(0,0,0,0.82); backdrop-filter:blur(4px); color:var(--gold); font-size:10.5px; font-weight:800; padding:3px 6px; border-radius:6px; }
 
-    .top-right-actions {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-      position: relative;
-    }
-    .glass-icon-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: var(--glass-bg);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      color: #fff;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .req-btn-top {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #fff;
-      border: none;
-      padding: 5px 8px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
+    .unlock-overlay { position:absolute; inset:0; z-index:4; background:rgba(6,7,10,0.78); backdrop-filter:blur(3px); display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:10px; }
+    .card.unlocked .unlock-overlay { display:flex; }
+    .unlock-pill { background:linear-gradient(135deg,#22c55e,#16a34a); color:#050507; font-size:11.5px; font-weight:900; padding:8px 13px; border-radius:999px; box-shadow:0 4px 16px rgba(34,197,94,0.5); }
 
-    .dropdown-menu {
-      display: none;
-      position: absolute;
-      right: 0;
-      top: 40px;
-      background: #12131a;
-      border: 1px solid var(--glass-border);
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.85);
-      z-index: 1000;
-      width: 195px;
-      max-height: 68vh;
-      overflow-y: auto;
-    }
-    .dropdown-menu div {
-      padding: 10px 14px;
-      font-size: 13px;
-      color: #f1f5f9;
-      cursor: pointer;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }
-    .dropdown-menu div:hover { background: rgba(225, 29, 72, 0.15); }
+    .card-info { padding:8px 9px; }
+    .card-title { font-size:12.5px; font-weight:700; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .card-year { font-size:11px; color:var(--muted); margin-top:2px; }
 
-    /* Expandable Search Bar */
-    .search-bar-panel {
-      display: none;
-      position: fixed;
-      top: 54px;
-      left: 0;
-      width: 100%;
-      padding: 10px 12px;
-      background: rgba(10, 10, 14, 0.96);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-color);
-      z-index: 490;
-    }
-    .search-bar-panel.open { display: block; }
+    /* Detail View */
+    #detailView { display:none; max-width:860px; margin:0 auto; padding:12px 14px 40px; animation:fadeIn 0.2s ease; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+    .back-btn { background:#181a24; border:1px solid var(--border); color:#fff; padding:8px 15px; border-radius:999px; font-size:12.5px; font-weight:800; cursor:pointer; margin-bottom:12px; display:inline-flex; align-items:center; gap:6px; }
+    .trailer-box { width:100%; aspect-ratio:16/9; background:#000; border-radius:14px; overflow:hidden; border:1px solid var(--border); margin-bottom:14px; box-shadow:0 10px 30px rgba(0,0,0,0.6); }
+    .detail-head { display:flex; gap:14px; margin-bottom:14px; }
+    .detail-poster { width:112px; height:168px; border-radius:10px; object-fit:cover; flex-shrink:0; border:1px solid var(--border); }
+    .detail-meta h2 { font-size:19px; font-weight:900; line-height:1.22; margin-bottom:7px; }
+    .meta-box { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:12.5px; line-height:1.65; color:#d1d5db; }
 
-    .search-wrapper {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .search-box { position: relative; flex-grow: 1; }
-    .search-box input {
-      width: 100%;
-      padding: 9px 62px 9px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--glass-border);
-      background: #16161e;
-      color: #fff;
-      font-size: 13.5px;
-      outline: none;
-    }
-    .search-box input:focus { border-color: var(--primary); }
-    .clear-search-btn {
-      position: absolute;
-      right: 34px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.16);
-      border: none;
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 800;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .voice-btn {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: transparent;
-      border: none;
-      color: #e4e4e7;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    .user-search-stats-btn {
-      background: linear-gradient(135deg, #e11d48, #9f1239);
-      color: #fff;
-      border: none;
-      padding: 9px 11px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      display: flex;
-      align-items: center;
-      gap: 3px;
-    }
+    /* Watch / Streaming Logos Box */
+    .watch-card { background:linear-gradient(135deg,#121420,#16121a); border:1px solid rgba(34,197,94,0.4); border-radius:14px; padding:13px; margin:12px 0; }
+    .watch-title { font-size:13.5px; font-weight:800; color:var(--green); margin-bottom:9px; display:flex; align-items:center; justify-content:space-between; }
+    .prov-logos-wrap { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:11px; }
+    .prov-chip { display:inline-flex; align-items:center; gap:7px; background:#090a10; border:1px solid var(--border); padding:6px 10px; border-radius:10px; font-size:12px; font-weight:700; color:#fff; text-decoration:none; }
+    .prov-chip img { width:26px; height:26px; border-radius:6px; object-fit:cover; }
+    .prov-chip.free-chip { border-color:var(--green); background:rgba(34,197,94,0.12); }
 
-    /* Hero Banner Slider */
-    .hero-banner-wrap {
-      position: relative;
-      width: 100%;
-      height: 425px;
-      overflow: hidden;
-      background: #0a0a0f;
-      margin-bottom: 10px;
-    }
-    .hero-bg-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      transition: opacity 0.4s ease;
-    }
-    .hero-gradient {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(0deg, #050507 4%, rgba(5, 5, 7, 0.88) 28%, rgba(5, 5, 7, 0.35) 65%, rgba(5, 5, 7, 0.52) 100%),
-        linear-gradient(90deg, rgba(5, 5, 7, 0.85) 0%, rgba(5, 5, 7, 0.3) 55%, transparent 100%);
-    }
-    .hero-content {
-      position: absolute;
-      bottom: 22px;
-      left: 14px;
-      right: 14px;
-      z-index: 10;
-    }
-    .hero-type-tag {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      color: #d4d4d8;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-    .hero-title {
-      font-size: 25px;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.18;
-      margin-bottom: 7px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .hero-meta-line {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 7px;
-      font-size: 11.5px;
-      color: #d4d4d8;
-      font-weight: 600;
-    }
-    .hero-rating-pill {
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(8px);
-      padding: 2px 7px;
-      border-radius: 4px;
-      font-weight: 700;
-      color: #facc15;
-      font-size: 11px;
-    }
-    .hero-desc {
-      font-size: 12px;
-      line-height: 1.45;
-      color: #cbd5e1;
-      max-width: 92%;
-      margin-bottom: 13px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .hero-actions-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .hero-btns-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .btn-hero-play {
-      background: #e11d48;
-      color: #ffffff;
-      border: none;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.45);
-    }
-    .btn-hero-info {
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-      padding: 8px 15px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .hero-dots-pill {
-      background: rgba(20, 20, 28, 0.72);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 5px 8px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .hero-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.35);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .hero-dot.active {
-      width: 14px;
-      border-radius: 999px;
-      background: #e11d48;
-    }
+    .watch-now-btn { width:100%; padding:13px; border:none; border-radius:12px; background:linear-gradient(135deg,#e50914,#b91c1c); color:#fff; font-size:14.5px; font-weight:900; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; box-shadow:0 6px 20px rgba(229,9,20,0.4); }
+    .sponsored-bar { display:flex; align-items:center; justify-content:space-between; background:linear-gradient(90deg,#1c1118,#141520); border:1px solid rgba(250,204,21,0.35); border-radius:12px; padding:10px 12px; margin:12px 0 16px; text-decoration:none; color:#fff; }
+    .sp-tag { background:var(--gold); color:#000; font-size:9.5px; font-weight:900; padding:2px 6px; border-radius:4px; }
+    .sp-btn { background:var(--green); color:#050507; font-size:12px; font-weight:900; padding:6px 13px; border-radius:999px; }
 
-    /* Main Container */
-    .main-container {
-      padding: 0 12px;
-    }
-
-    /* Notice & Viral Button */
-    .welcome-notice-bar {
-      background: rgba(20, 21, 30, 0.9);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 10px;
-      padding: 9px 12px;
-      margin: 6px 0 10px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .welcome-notice-bar p { font-size: 11.5px; line-height: 1.4; color: #e2e8f0; }
-    .notice-close-btn {
-      background: rgba(255, 255, 255, 0.12);
-      border: none;
-      color: #fff;
-      font-size: 10.5px;
-      font-weight: bold;
-      padding: 4px 8px;
-      border-radius: 6px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .viral-btn-wrap { margin-bottom: 12px; }
-    .viral-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 10px;
-      background: linear-gradient(135deg, #e11d48, #f97316);
-      color: #fff;
-      font-weight: 800;
-      font-size: 13px;
-      border-radius: 999px;
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.3);
-    }
-
-    /* Section Header */
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 18px 0 10px 0;
-    }
-    .section-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: #f8fafc;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .see-all-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border-color);
-      color: #e4e4e7;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    /* Horizontal Carousel Row */
-    .horizontal-scroll-row {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      scrollbar-width: none;
-    }
-    .horizontal-scroll-row::-webkit-scrollbar { display: none; }
-    .horizontal-scroll-row .movie-card {
-      flex: 0 0 116px;
-    }
-    .horizontal-scroll-row .movie-poster-wrap {
-      height: 165px;
-    }
-
-    /* 3-Column Grid */
-    .movies-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 15px;
-    }
-    .movie-card {
-      background: transparent;
-      border-radius: 8px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.2s ease;
-    }
-    .movie-card:active { transform: scale(0.97); }
-
-    .movie-poster-wrap {
-      width: 100%;
-      height: 160px;
-      background: #12131a;
-      position: relative;
-      overflow: hidden;
-      border-radius: 8px;
-      border: 1px solid var(--border-color);
-    }
-    .movie-card.is-pinned .movie-poster-wrap {
-      border: 1px solid rgba(250, 204, 21, 0.55);
-    }
-    .movie-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Rating Badge Top-Left */
-    .card-rating-badge {
-      position: absolute;
-      top: 6px;
-      left: 6px;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(4px);
-      color: #ffffff;
-      font-size: 9.5px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      gap: 3px;
-    }
-    .card-rating-badge span { color: #facc15; }
-
-    .quality-badge {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      background: #16a34a;
-      color: #fff;
-      font-size: 8.5px;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 4px;
-      z-index: 3;
-    }
-    .series-badge { background: linear-gradient(135deg, #a855f7, #6366f1) !important; }
-    .featured-badge { background: linear-gradient(135deg, #e11d48, #f97316) !important; }
-    .adult-badge { background: linear-gradient(135deg, #dc2626, #991b1b) !important; }
-    .tmdb-part-badge { background: linear-gradient(135deg, #0284c7, #2563eb) !important; }
-    .current-part-badge { background: #e11d48 !important; }
-
-    .pin-badge {
-      position: absolute;
-      bottom: 6px;
-      right: 6px;
-      background: #f59e0b;
-      color: #000;
-      font-size: 8px;
-      font-weight: 900;
-      padding: 2px 5px;
-      border-radius: 3px;
-      z-index: 5;
-    }
-
-    .remove-cw-btn {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #fff;
-      font-size: 11px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 5;
-      cursor: pointer;
-    }
-
-    .movie-info {
-      padding: 6px 2px 2px 2px;
-    }
-    .movie-title {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #f4f4f5;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .movie-submeta {
-      font-size: 10px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .full-view-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 70px 0 14px 0;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-color);
-    }
-    .full-view-header h2 { font-size: 16px; color: #ffffff; font-weight: 800; }
-    .back-home-btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .pagination-bar {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 6px;
-      margin: 15px 0 25px 0;
-      flex-wrap: wrap;
-    }
-    .page-btn {
-      background: #14151c;
-      border: 1px solid var(--border-color);
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .page-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 60px;
-      background: rgba(10, 10, 14, 0.96);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border-color);
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      z-index: 999;
-      padding: 4px 0;
-    }
-    .nav-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      color: var(--text-muted);
-      font-size: 10.5px;
-      text-decoration: none;
-      cursor: pointer;
-      gap: 3px;
-    }
-    .nav-item.active { color: var(--primary); font-weight: bold; }
-    .nav-icon { font-size: 18px; }
-
-    /* Bottom Ad Section */
-    .bottom-ad-section {
-      margin: 22px 12px 10px 12px;
-      padding-top: 15px;
-      border-top: 1px solid var(--border-color);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .entry-ad-banner {
-      background: linear-gradient(135deg, #1f1024, #3b0a18);
-      border-radius: 10px;
-      padding: 12px;
-      text-align: center;
-      border: 1px dashed rgba(225, 29, 72, 0.6);
-      cursor: pointer;
-    }
-    .entry-ad-banner p { font-size: 13px; color: #f8fafc; font-weight: bold; }
-    .entry-ad-banner span {
-      background: #e11d48;
-      color: #fff;
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 4px;
-      margin-right: 6px;
-    }
-
-    .ad-box-wrap {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-      border-radius: 8px;
-      background: rgba(18, 19, 26, 0.6);
-    }
-
-    /* Movie Detail Page (Overlay) */
-    .cine-detail-view {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: #050507;
-      z-index: 2000;
-      overflow-y: auto;
-      display: none;
-      padding-bottom: 50px;
-      -webkit-overflow-scrolling: touch;
-    }
-    
-    .cine-top-nav {
-      position: sticky;
-      top: 0;
-      left: 0;
-      width: 100%;
-      background: rgba(5, 5, 7, 0.94);
-      backdrop-filter: blur(10px);
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      z-index: 2100;
-      border-bottom: 1px solid var(--border-color);
-    }
-    .cine-back-btn {
-      background: #16161e;
-      border: 1px solid var(--border-color);
-      color: #fff;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: bold;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .cine-hero-banner {
-      width: 100%;
-      height: 225px;
-      position: relative;
-      background-size: cover;
-      background-position: center;
-      overflow: hidden;
-    }
-    .cine-hero-banner::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(0deg, #050507 10%, rgba(5, 5, 7, 0.65) 60%, transparent 100%);
-    }
-
-    .cine-main-info {
-      padding: 0 14px;
-      margin-top: -68px;
-      position: relative;
-      z-index: 10;
-      display: flex;
-      gap: 14px;
-    }
-
-    .cine-poster {
-      width: 105px;
-      height: 148px;
-      border-radius: 8px;
-      object-fit: cover;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.9);
-      border: 1px solid var(--glass-border);
-      flex-shrink: 0;
-      background: #12131a;
-    }
-    .cine-text-info {
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding-bottom: 6px;
-      flex: 1;
-      min-width: 0;
-    }
-    .cine-title {
-      font-size: 16.5px;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.3;
-      margin-bottom: 6px;
-    }
-    .cine-badges-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 6px;
-    }
-    .cine-chip {
-      background: #16161e;
-      border: 1px solid var(--border-color);
-      color: #d4d4d8;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 4px;
-    }
-    .chip-yellow { color: #facc15; border-color: rgba(250, 204, 21, 0.3); }
-    .chip-blue { color: #fb7185; border-color: rgba(225, 29, 72, 0.4); }
-
-    .cine-details-desc-box {
-      font-size: 12px;
-      color: #e4e4e7;
-      line-height: 1.6;
-      background: #12131a;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 10px 12px;
-      margin-top: 6px;
-    }
-    .cine-details-desc-box div { margin-bottom: 3px; }
-
-    .cine-action-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding: 16px 14px 10px 14px;
-    }
-    .cine-btn {
-      padding: 11px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: none;
-      text-decoration: none;
-    }
-    .btn-watch-online {
-      grid-column: span 2;
-      background: linear-gradient(135deg, #e11d48, #be123c);
-      color: #fff;
-      font-size: 14px;
-      padding: 12px;
-      box-shadow: 0 4px 16px rgba(225, 29, 72, 0.4);
-    }
-    .btn-trailer {
-      background: #181820;
-      border: 1px solid var(--border-color);
-      color: #fff;
-    }
-    .btn-download {
-      background: linear-gradient(135deg, #16a34a, #15803d);
-      color: #fff;
-    }
-
-    .cast-section {
-      margin: 14px 14px 8px 14px;
-      text-align: left;
-      display: none;
-    }
-    .cast-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: #facc15;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .cast-list {
-      display: flex;
-      gap: 14px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      scrollbar-width: none;
-    }
-    .cast-list::-webkit-scrollbar { display: none; }
-    .actor-chip {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 72px;
-      flex-shrink: 0;
-    }
-    .actor-avatar {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      border: 2px solid #e11d48;
-      object-fit: cover;
-      background: #16161e;
-    }
-    .actor-name {
-      font-size: 10.5px;
-      color: #ffffff;
-      text-align: center;
-      margin-top: 6px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      width: 100%;
-      font-weight: 700;
-    }
-
-    .cine-player-wrap {
-      padding: 10px 14px;
-      display: none;
-    }
-    .cine-video-frame {
-      width: 100%;
-      height: 220px;
-      border-radius: 10px;
-      border: 1px solid var(--border-color);
-      background: #000;
-    }
-
-    /* Custom No-3-Dots Video Player Box */
-    .direct-video-box {
-      position: relative;
-      width: 100%;
-      height: 220px;
-      border-radius: 10px;
-      border: 1px solid var(--border-color);
-      background: #000;
-      overflow: hidden;
-      display: none;
-      user-select: none;
-    }
-    .direct-video-box:fullscreen {
-      width: 100vw;
-      height: 100vh;
-      border-radius: 0;
-      border: none;
-    }
-    .direct-video-box video {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #000;
-      display: block;
-    }
-    .direct-video-box video::-webkit-media-controls {
-      display: none !important;
-    }
-    .custom-video-controls {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      background: linear-gradient(transparent, rgba(0,0,0,0.92));
-      padding: 18px 10px 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      z-index: 25;
-    }
-    .cv-seek-wrap {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      padding: 4px 0;
-    }
-    .cv-seek {
-      width: 100%;
-      min-width: 0;
-      -webkit-appearance: none;
-      appearance: none;
-      background: rgba(255,255,255,0.28);
-      height: 6px;
-      border-radius: 999px;
-      outline: none;
-      cursor: pointer;
-      touch-action: none;
-    }
-    .cv-seek::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: #e11d48;
-      border: 2px solid #ffffff;
-      cursor: pointer;
-      box-shadow: 0 0 6px rgba(0,0,0,0.6);
-    }
-    .cv-controls-row {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .cv-left-group, .cv-right-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .cv-btn {
-      background: rgba(255,255,255,0.16);
-      border: none;
-      color: #fff;
-      min-width: 30px;
-      height: 28px;
-      padding: 0 7px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .cv-time {
-      font-size: 10.5px;
-      color: #e4e4e7;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .player-control-group {
-      margin-top: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .quality-switch-bar, .player-server-bar {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .quality-pill-btn {
-      background: #14151c;
-      color: #e4e4e7;
-      border: 1px solid var(--border-color);
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .quality-pill-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .server-btn {
-      background: #14151c;
-      color: #fff;
-      border: 1px solid var(--border-color);
-      padding: 5px 9px;
-      border-radius: 6px;
-      font-size: 10.5px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .server-btn.active { background: var(--primary); border-color: var(--primary); }
-
-    .cine-section-box {
-      margin: 12px 14px;
-      background: #12131a;
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 14px;
-    }
-    .cine-box-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: #facc15;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Related Parts Section inside Download Box */
-    .related-parts-wrap {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-color);
-      display: none;
-    }
-    .related-parts-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: #38bdf8;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .related-parts-row {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      scrollbar-width: none;
-    }
-    .related-parts-row::-webkit-scrollbar { display: none; }
-    .related-parts-row .movie-card {
-      flex: 0 0 108px;
-    }
-    .related-parts-row .movie-poster-wrap {
-      height: 152px;
-    }
-
-    .tg-feedback-alert {
-      background: rgba(225, 29, 72, 0.12);
-      border: 1px solid rgba(225, 29, 72, 0.45);
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 14px;
-      text-align: center;
-      display: none;
-    }
-    .tg-feedback-alert p {
-      font-size: 12.5px;
-      color: #e4e4e7;
-      line-height: 1.5;
-      margin-bottom: 10px;
-    }
-    .tg-alert-buttons {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .tg-cancel-btn {
-      flex: 1;
-      background: #27272a;
-      color: #fff;
-      border: none;
-      padding: 9px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .tg-req-btn {
-      flex: 1.4;
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #fff;
-      border: none;
-      padding: 9px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .ad-unlock-box {
-      background: #0a0a0f;
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 16px;
-      text-align: center;
-      margin-bottom: 12px;
-    }
-    .ad-step-btn {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
-      color: #fff;
-      background: linear-gradient(135deg, #e11d48, #be123c);
-      transition: all 0.2s ease;
-    }
-    .ad-step-btn:disabled {
-      background: #3f3f46;
-      cursor: not-allowed;
-      opacity: 0.85;
-    }
-
-    .quality-options-list { 
-      display: flex; 
-      flex-direction: column; 
-      gap: 10px; 
-    }
-    .quality-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 13px 15px;
-      background: #0a0a0f;
-      border: 1px solid rgba(225, 29, 72, 0.5);
-      color: #ffffff;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-    }
-    .quality-btn:active, .quality-btn:hover {
-      background: var(--primary);
-      border-color: var(--primary);
-    }
-    .indicator-light { width: 10px; height: 10px; border-radius: 50%; }
-    .light-blue { background-color: #22c55e; }
-
-    .social-ad-toast {
-      position: fixed;
-      bottom: 75px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: linear-gradient(135deg, #e11d48, #f97316);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 30px;
-      font-size: 12px;
-      font-weight: 800;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.8);
-      z-index: 9999;
-      display: none;
-      align-items: center;
-      gap: 8px;
-      animation: bounceToast 0.4s ease;
-      white-space: nowrap;
-    }
-    @keyframes bounceToast {
-      0% { transform: translate(-50%, 20px); opacity: 0; }
-      100% { transform: translate(-50%, 0); opacity: 1; }
-    }
-
-    .request-modal {
-      display: none;
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: rgba(0,0,0,0.85);
-      backdrop-filter: blur(6px);
-      z-index: 3000;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-    .request-box {
-      background: #12131a;
-      border: 1px solid var(--glass-border);
-      padding: 20px;
-      border-radius: 14px;
-      width: 100%;
-      max-width: 360px;
-      text-align: center;
-      position: relative;
-    }
-    .request-box h3 { font-size: 16px; color: #ffffff; margin-bottom: 8px; }
-    .request-box input {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border-color);
-      background: #0a0a0f;
-      color: #fff;
-      margin: 12px 0;
-      outline: none;
-    }
-    .req-submit-btn {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #fff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: bold;
-      cursor: pointer;
-      width: 100%;
-    }
-
-    .user-searches-list-wrap {
-      max-height: 320px;
-      overflow-y: auto;
-      text-align: left;
-      margin-top: 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .user-search-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #0a0a0f;
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border-color);
-      cursor: pointer;
-    }
-    .search-count-pill {
-      background: #f59e0b;
-      color: #000;
-      font-weight: 800;
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 12px;
-    }
+    .cast-row { display:flex; gap:12px; overflow-x:auto; padding:6px 0 14px; scrollbar-width:none; }
+    .cast-row::-webkit-scrollbar { display:none; }
+    .cast-item { width:72px; flex-shrink:0; text-align:center; }
+    .cast-item img { width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid var(--border); background:#191b26; }
+    .cast-item p { font-size:11px; color:#d1d5db; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .scenes-row { display:flex; gap:10px; overflow-x:auto; padding-bottom:16px; scrollbar-width:none; }
+    .scenes-row img { height:128px; border-radius:10px; object-fit:cover; border:1px solid var(--border); }
+    .load-more { width:100%; margin-top:16px; padding:12px; border-radius:999px; background:var(--card); border:1px solid var(--border); color:#fff; font-weight:800; cursor:pointer; }
   </style>
 </head>
 <body>
 
-  <div class="social-ad-toast" id="socialAdToast">
-    <span>📢 বিজ্ঞাপনে মাত্র ১ বার ক্লিক করে ব্যাক আসুন!</span>
-    <span onclick="this.parentElement.style.display='none'" style="cursor:pointer; font-weight:900;">✕</span>
-  </div>
-
-  <!-- Top Floating Glass Header -->
-  <header class="top-glass-header" id="topGlassHeader">
-    <div class="brand-logo" onclick="goHome()">
-      <div class="brand-dot">▶</div>
-      <span>CineVibeBD</span>
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="logo" onclick="backToHome()">
+      <span class="logo-n">N</span> CineVibe<span>EN</span>
     </div>
-
-    <div class="glass-nav-pills">
-      <div class="pill active" onclick="selectCategory('All', event)">All</div>
-      <div class="pill" onclick="selectCategory('Series', event)">Series</div>
-      <div class="pill" onclick="selectCategory('Trending', event)">Trending</div>
-      <div class="pill" onclick="selectCategory('Bangla', event)">Bangla</div>
-      <div class="pill" onclick="selectCategory('Hindi', event)">Hindi</div>
-      <div class="pill" onclick="selectCategory('Bollywood', event)">Bollywood</div>
-      <div class="pill" onclick="selectCategory('Hollywood', event)">Hollywood</div>
-    </div>
-
-    <div class="top-right-actions">
-      <button class="req-btn-top" onclick="openRequestModal()">📩 রিকোয়েস্ট</button>
-      <button class="glass-icon-btn" onclick="toggleSearchPanel()" title="Search">🔍</button>
-      <button class="glass-icon-btn" onclick="toggleMenu(event)" title="Menu">⋮</button>
-      <div class="dropdown-menu" id="dropdownMenu">
-        <div onclick="selectCategory('All', event)">🌐 All Movies</div>
-        <div onclick="selectCategory('Series', event)">📺 Web Series</div>
-        <div onclick="selectCategory('Trending', event)">🔥 Trending</div>
-        <div onclick="selectCategory('18+ Adult', event)">🔞 18+ Adult</div>
-        <div onclick="selectCategory('Action', event)">💥 Action</div>
-        <div onclick="selectCategory('Action &amp; Adventure', event)">⚔️ Action &amp; Adventure</div>
-        <div onclick="selectCategory('Adventure', event)">🧭 Adventure</div>
-        <div onclick="selectCategory('Animation', event)">🎨 Animation</div>
-        <div onclick="selectCategory('Bangla', event)">🇧🇩 Bangla</div>
-        <div onclick="selectCategory('Bangla Dubbed', event)">🎙️ Bangla Dubbed</div>
-        <div onclick="selectCategory('Bollywood', event)">⚡ Bollywood</div>
-        <div onclick="selectCategory('Comedy', event)">😂 Comedy</div>
-        <div onclick="selectCategory('Crime', event)">🕵️ Crime</div>
-        <div onclick="selectCategory('Drama', event)">🎭 Drama</div>
-        <div onclick="selectCategory('Family', event)">👨‍👩‍👧 Family</div>
-        <div onclick="selectCategory('Fantasy', event)">🪄 Fantasy</div>
-        <div onclick="selectCategory('History', event)">📜 History</div>
-        <div onclick="selectCategory('Horror', event)">👻 Horror</div>
-        <div onclick="selectCategory('Ramayanal', event)">🏹 Ramayanal</div>
-        <div onclick="selectCategory('Music', event)">🎵 Music</div>
-        <div onclick="selectCategory('chelor F', event)">🎬 chelor F</div>
-        <div onclick="selectCategory('Mystery', event)">🔍 Mystery</div>
-        <div onclick="selectCategory('Reality', event)">📺 Reality</div>
-        <div onclick="selectCategory('Romance', event)">❤️ Romance</div>
-        <div onclick="selectCategory('Sci-Fi &amp; Fantasy', event)">🛸 Sci-Fi &amp; Fantasy</div>
-        <div onclick="selectCategory('Science Fiction', event)">🚀 Science Fiction</div>
-        <div onclick="selectCategory('South Indian', event)">🔥 South Indian</div>
-        <div onclick="selectCategory('Thriller', event)">🔪 Thriller</div>
-        <div onclick="selectCategory('War', event)">🎖️ War</div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Expandable Search Bar -->
-  <div class="search-bar-panel" id="searchBarPanel">
-    <div class="search-wrapper">
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="যেকোনো মুভির নাম লিখুন..." oninput="toggleClearBtn(); handleSearch();" onkeyup="toggleClearBtn()">
-        <button class="clear-search-btn" id="clearSearchBtn" onclick="clearSearchInput()" title="মুছে ফেলুন">✕</button>
-        <button class="voice-btn" onclick="startVoiceSearch()" title="Voice Search">🎙️</button>
-      </div>
-      <button class="user-search-stats-btn" onclick="openUserSearchesModal()" title="সবচেয়ে বেশি সার্চ করা মুভি">
-        🔥 ইউজারের সার্চ
-      </button>
+    <div class="search-box">
+      <input type="text" id="qInput" placeholder="Search free & trending movies..." onkeydown="if(event.key==='Enter') searchMovies()">
     </div>
   </div>
 
-  <!-- Hero Featured Banner -->
-  <section class="hero-banner-wrap" id="heroBannerSection">
-    <img id="heroBgImg" class="hero-bg-img" src="" alt="Featured Movie" onerror="handleImageError(this)">
-    <div class="hero-gradient"></div>
-    <div class="hero-content">
-      <div class="hero-type-tag" id="heroTypeTag">MOVIE</div>
-      <h1 class="hero-title" id="heroTitle">CineVibeBD</h1>
-      <div class="hero-meta-line">
-        <span class="hero-rating-pill" id="heroRatingPill">★ 7.8</span>
-        <span id="heroGenresText">HD Movies &amp; Web Series</span>
-      </div>
-      <p class="hero-desc" id="heroDescText">মুভি লোড হচ্ছে... অনুগ্রহ করে অপেক্ষা করুন।</p>
-      <div class="hero-actions-row">
-        <div class="hero-btns-left">
-          <button class="btn-hero-play" onclick="playHeroMovie()">▶ Play</button>
-          <button class="btn-hero-info" onclick="openHeroInfo()">ⓘ More Info</button>
+  <!-- Home View -->
+  <div id="homeView">
+    <!-- Hero Banner -->
+    <div class="hero" id="heroBanner" onclick="heroClick()">
+      <img class="hero-bg" id="heroBg" src="" alt="">
+      <div class="hero-content">
+        <div class="hero-badge" id="heroBadge"><span style="font-weight:900;">N</span> FEATURED TODAY</div>
+        <div class="hero-title" id="heroTitle">Loading Featured Movie...</div>
+        <div class="hero-meta" id="heroMeta">⭐ IMDb • Streaming Now</div>
+        <div class="hero-btns">
+          <button class="h-btn-play">▶ Watch Now</button>
+          <button class="h-btn-info">ℹ Details & Cast</button>
         </div>
-        <div class="hero-dots-pill" id="heroDotsContainer"></div>
       </div>
     </div>
-  </section>
 
-  <div class="main-container" id="homeSectionsContainer">
-    <div class="welcome-notice-bar" id="topWelcomeNotice">
-      <p>📢 <b>প্রিয় দর্শক:</b> আপনি যেকোনো মুভি দেখতে সার্চ বক্সে নাম দিয়ে সার্চ করুন। যদি না পান তাহলে <b>মুভি রিকোয়েস্ট</b> বক্সে মুভির নাম লিখে রিকোয়েস্ট করুন।</p>
-      <button class="notice-close-btn" onclick="closeNotice()">বুঝেছি ✕</button>
+    <!-- Categories -->
+    <div class="cats">
+      <button class="cat-pill free active" onclick="loadCategory('free', this)">🆓 Free Full Movies</button>
+      <button class="cat-pill netflix" onclick="loadCategory('netflix', this)"><span class="n-dot">N</span> Netflix</button>
+      <button class="cat-pill" onclick="loadCategory('trending', this)">🔥 Trending</button>
+      <button class="cat-pill prime" onclick="loadCategory('prime', this)">🔵 Prime Video</button>
+      <button class="cat-pill" onclick="loadCategory('disney', this)">✨ Disney+</button>
+      <button class="cat-pill" onclick="loadCategory('apple', this)">🍏 Apple TV+</button>
+      <button class="cat-pill" onclick="loadCategory('upcoming', this)">📅 Upcoming</button>
     </div>
 
-    <div class="viral-btn-wrap">
-      <a href="https://t.me/supersp49" target="_blank" class="viral-btn" onclick="openSafeUrl('https://t.me/supersp49'); return false;">
-        🔥 Viral Video Link (Click Here) 🔞
+    <!-- Adsterra Banner Slot 1 -->
+    <div class="ad-slot">
+      <div class="ad-box" id="topAdSlot">
+        <!-- এখানে চাইলে Adsterra 320x50 / 728x90 Banner কোড বসান -->
+        <span>🎬 Watch Free Legal Movies, Official Trailers & Streaming Guides</span>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="section-title">
+        <span id="gridTitle">🆓 Free Full Movies (Tubi / Pluto / YouTube)</span>
+        <span style="font-size:11px;color:#22c55e;">Auto-Updated</span>
+      </div>
+      <div class="grid" id="movieGrid"></div>
+      <button class="load-more" id="loadMoreBtn" onclick="loadMore()">Load More Movies</button>
+    </div>
+  </div>
+
+  <!-- Detail View -->
+  <div id="detailView">
+    <button class="back-btn" onclick="backToHome()">⬅ Back to Movies</button>
+    <div class="trailer-box" id="trailerBox"></div>
+
+    <div class="detail-head">
+      <img class="detail-poster" id="dPoster" src="" alt="">
+      <div class="detail-meta" style="flex:1; min-width:0;">
+        <h2 id="dTitle"></h2>
+        <div class="meta-box" id="dMeta"></div>
+      </div>
+    </div>
+
+    <!-- Adsterra Banner Slot 2 -->
+    <div class="ad-slot" style="padding:0; margin:10px 0;">
+      <div class="ad-box">
+        <!-- এখানে Adsterra 320x50 Banner কোড বসান -->
+        <span>⚡ Streaming Verified in HD</span>
+      </div>
+    </div>
+
+    <!-- Streaming & Watch Box with Real Logos -->
+    <div class="watch-card">
+      <div class="watch-title">
+        <span>📺 Where to Watch / Stream</span>
+        <span style="font-size:11px;color:#d1d5db;">USA Verified</span>
+      </div>
+      <div class="prov-logos-wrap" id="provLogosWrap">
+        <span style="font-size:12px;color:#9ca3af;">Loading platforms...</span>
+      </div>
+      <a class="watch-now-btn" id="watchNowLink" href="#" target="_blank" rel="nofollow">
+        ▶ Watch Movie on Official Platform ➔
       </a>
     </div>
 
-    <!-- Continue Watching with Refresh Button -->
-    <div id="continueWatchingBlock" style="display: none;">
-      <div class="section-header">
-        <span class="section-title">Continue Watching</span>
-        <button class="see-all-btn" onclick="clearContinueWatching()" title="Continue Watching পরিষ্কার করুন">🔄 রিফ্রেশ</button>
+    <!-- Sponsored Direct Link Bar -->
+    <a class="sponsored-bar" id="sponsoredDirectLink" href="#" target="_blank" rel="nofollow">
+      <div>
+        <span class="sp-tag">SPONSORED</span>
+        <div style="font-size:12.5px;font-weight:700;margin-top:3px;">🎁 Unlock Fast HD Streaming Deals & Offers</div>
       </div>
-      <div class="horizontal-scroll-row" id="continueWatchingRow"></div>
-    </div>
+      <span class="sp-btn">Open ➔</span>
+    </a>
 
-    <!-- Trending & Featured Horizontal Carousel -->
-    <div id="trendingSection" style="display: none;">
-      <div class="section-header">
-        <span class="section-title">🔥 Trending Now</span>
-        <button class="see-all-btn" onclick="openSeeAll('trending')">SEE ALL ➔</button>
-      </div>
-      <div class="horizontal-scroll-row" id="trendingList"></div>
-    </div>
+    <div class="section-title">🎭 Top Cast & Actors</div>
+    <div class="cast-row" id="castRow"></div>
 
-    <!-- Recently Added 3-Column Grid (Below Trending Now) -->
-    <div id="recentSectionBlock">
-      <div class="section-header">
-        <span class="section-title">🆕 Recently Added</span>
-      </div>
-      <div class="movies-grid" id="recentMoviesGrid">
-        <div style="grid-column: span 3; text-align: center; padding: 40px 10px; color: #a1a1aa; font-size: 14px;">
-          মুভি লোড হচ্ছে... অনুগ্রহ করে অপেক্ষা করুন ⏳
-        </div>
-      </div>
-      <div class="pagination-bar" id="homePaginationBar" style="display: none;"></div>
-    </div>
+    <div class="section-title">📸 Movie Scenes</div>
+    <div class="scenes-row" id="scenesRow"></div>
 
-    <!-- Web Series Horizontal Carousel (Replaced Pinned Movies) -->
-    <div id="seriesSectionBlock" style="display: none;">
-      <div class="section-header">
-        <span class="section-title">📺 Web Series</span>
-        <button class="see-all-btn" onclick="openSeeAll('series')">SEE ALL ➔</button>
-      </div>
-      <div class="horizontal-scroll-row" id="seriesMoviesGrid"></div>
-    </div>
-
-    <!-- Bangla Movies Horizontal Carousel -->
-    <div id="banglaSectionBlock" style="display: none;">
-      <div class="section-header">
-        <span class="section-title">🇧🇩 Bangla Movies</span>
-        <button class="see-all-btn" onclick="openSeeAll('bangla')">SEE ALL ➔</button>
-      </div>
-      <div class="horizontal-scroll-row" id="banglaMoviesGrid"></div>
-    </div>
-
-    <!-- 18+ Adult Horizontal Carousel -->
-    <div id="adultSectionBlock" style="display: none;">
-      <div class="section-header">
-        <span class="section-title">🔞 18+ Adult</span>
-        <button class="see-all-btn" onclick="openSeeAll('adult')">SEE ALL ➔</button>
-      </div>
-      <div class="horizontal-scroll-row" id="adultMoviesGrid"></div>
-    </div>
+    <div class="section-title" style="margin-top:10px;">🔥 More Like This</div>
+    <div class="grid" id="similarGrid"></div>
   </div>
-
-  <div class="main-container" id="fullListViewBlock" style="display: none;">
-    <div class="full-view-header">
-      <h2 id="fullViewTitle">All Collections</h2>
-      <button class="back-home-btn" onclick="goHome()">🔙 Back to Home</button>
-    </div>
-    <div class="movies-grid" id="fullListGrid"></div>
-    <div class="pagination-bar" id="fullListPaginationBar" style="display: none;"></div>
-  </div>
-
-  <!-- Ads Section (Smartlink + Banner 300x250 + Native Banner) -->
-  <div class="bottom-ad-section">
-    <!-- Smartlink Sponsor Banner -->
-    <div class="entry-ad-banner" onclick="openEntryAd()">
-      <p><span>SPONSOR</span> Check out sponsored offers 🎁</p>
-    </div>
-
-    <!-- Banner 300x250 -->
-    <div class="ad-box-wrap" id="ad300x250Wrap">
-      <script>
-        atOptions = {
-          'key' : '6ca0efc6f46a904645aa70e1f122ac83',
-          'format' : 'iframe',
-          'height' : 250,
-          'width' : 300,
-          'params' : {}
-        };
-      </script>
-      <script src="https://bancadeltempoidea.org/22/6ca0efc6f46a904645aa70e1f122ac83"></script>
-    </div>
-
-    <!-- Native Banner -->
-    <div class="ad-box-wrap" id="nativeBannerWrap">
-      <script async="async" data-cfasync="false" src="https://bancadeltempoidea.org/21/19c38cb1841363cc1dfde284c96474d6"></script>
-      <div id="container-19c38cb1841363cc1dfde284c96474d6"></div>
-    </div>
-  </div>
-
-  <!-- Movie Detail Page (Overlay) -->
-  <div class="cine-detail-view" id="cineDetailView">
-    <div class="cine-top-nav">
-      <button class="cine-back-btn" onclick="closeCineDetail()">⬅️ Back</button>
-      <span style="font-size: 13px; font-weight: 800; color: #ffffff;">▶ CineVibeBD</span>
-      <button class="cine-back-btn" onclick="copyMovieShareLink()">🔗 Share</button>
-    </div>
-
-    <div class="cine-hero-banner" id="cineHeroBanner"></div>
-
-    <div class="cine-main-info">
-      <img src="" id="cinePosterImg" class="cine-poster" alt="Movie Poster" onerror="handleImageError(this)">
-      <div class="cine-text-info">
-        <h2 class="cine-title" id="cineMovieTitle">Movie Title</h2>
-        <div class="cine-badges-wrap">
-          <span class="cine-chip chip-yellow" id="cineRatingChip">⭐ 7.8</span>
-          <span class="cine-chip chip-blue" id="cineQualityChip">WEB-DL</span>
-        </div>
-        <div class="cine-details-desc-box" id="cineDetailsDescBox"></div>
-      </div>
-    </div>
-
-    <div class="cine-action-grid">
-      <button class="cine-btn btn-watch-online" onclick="playOnlineMovie()">
-        ▶️ Watch Full Movie (সরাসরি ফুল সিনেমা দেখুন)
-      </button>
-      <button class="cine-btn btn-trailer" onclick="playOfficialTrailer()">
-        🎬 Watch Trailer
-      </button>
-      <button class="cine-btn btn-download" onclick="scrollToDownload()">
-        📥 Download Options
-      </button>
-    </div>
-
-    <div class="cast-section" id="castSection">
-      <div class="cast-title">🎭 Top Cast &amp; Actors</div>
-      <div class="cast-list" id="castList"></div>
-    </div>
-
-    <div class="cine-player-wrap" id="cinePlayerWrap">
-      <div id="trailerStatusMsg" style="display:none; background:rgba(225,29,72,0.14); border:1px solid rgba(225,29,72,0.4); color:#facc15; font-size:12px; font-weight:700; padding:8px 12px; border-radius:8px; margin-bottom:8px; text-align:center;"></div>
-      <iframe class="cine-video-frame" id="cineVideoPlayer" src="" allowfullscreen allow="autoplay; encrypted-media"></iframe>
-
-      <!-- ৩-ডট ছাড়া কাস্টম ভিডিও প্লেয়ার -->
-      <div class="direct-video-box" id="directVideoBox" oncontextmenu="return false;">
-        <video id="cineDirectVideo" playsinline preload="metadata" controlsList="nodownload noplaybackrate" disablePictureInPicture disableRemotePlayback oncontextmenu="return false;" onclick="toggleCustomVideoPlay()"></video>
-        <div class="custom-video-controls" id="customVideoControls">
-          <div class="cv-seek-wrap">
-            <input type="range" class="cv-seek" id="customSeekBar" min="0" max="100" step="0.1" value="0">
-          </div>
-          <div class="cv-controls-row">
-            <div class="cv-left-group">
-              <button class="cv-btn" id="customPlayBtn" onclick="toggleCustomVideoPlay()">▶</button>
-              <button class="cv-btn" onclick="skipCustomVideo(-10)" title="10 সেকেন্ড পিছনে">⏪ 10s</button>
-              <button class="cv-btn" onclick="skipCustomVideo(10)" title="10 সেকেন্ড সামনে">10s ⏩</button>
-              <span class="cv-time" id="customTimeText">00:00 / 00:00</span>
-            </div>
-            <div class="cv-right-group">
-              <button class="cv-btn" id="customMuteBtn" onclick="toggleCustomVideoMute()">🔊</button>
-              <button class="cv-btn" id="customFsBtn" onclick="toggleCustomVideoFullscreen()">⛶</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <div id="directExternalBar" style="display:none; margin-top:8px; text-align:center;">
-        <button id="btnDirectExternalOpen" class="quality-pill-btn" style="background:rgba(56,189,248,0.15); border-color:rgba(56,189,248,0.5); color:#38bdf8; padding:6px 14px;">
-          🔗 ভিডিও প্লে না হলে সরাসরি ব্রাউজারে দেখুন
-        </button>
-      </div>
-
-      <div class="player-control-group">
-        <div class="quality-switch-bar" id="qualitySwitchBar">
-          <button class="quality-pill-btn active" onclick="switchStreamQuality('1080')">1080p FHD</button>
-          <button class="quality-pill-btn" onclick="switchStreamQuality('720')">720p HD</button>
-          <button class="quality-pill-btn" onclick="switchStreamQuality('480')">480p SD</button>
-          <button class="quality-pill-btn" onclick="switchStreamQuality('360')">360p Low</button>
-        </div>
-
-        <div class="player-server-bar" id="serverSelectionBar">
-          <button class="server-btn active" id="btnServer1" onclick="switchOnlineServer(1)">সার্ভার ১</button>
-          <button class="server-btn" id="btnServer2" onclick="switchOnlineServer(2)">সার্ভার ২</button>
-          <button class="server-btn" id="btnServer3" onclick="switchOnlineServer(3)">সার্ভার ৩</button>
-          <button class="server-btn" id="btnServer4" onclick="switchOnlineServer(4)">সার্ভার ৪</button>
-          <button class="server-btn" id="btnServer5" onclick="switchOnlineServer(5)">সার্ভার ৫</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="cine-section-box" id="downloadSectionBox">
-      <div class="cine-box-title">
-        <span>📥 Download Options:</span>
-      </div>
-
-      <!-- টেলিগ্রাম রিটার্ন নোটিশ -->
-      <div class="tg-feedback-alert" id="tgFeedbackAlert">
-        <p>📢 <b>টেলিগ্রামে মুভিটি পাননি?</b><br>যদি টেলিগ্রামে মুভিটি না পেয়ে থাকেন তাহলে নিচের রিকোয়েস্ট বাটনে ক্লিক করুন, এডমিন সাথে সাথে আপলোড করে দিবে। আর পেয়ে থাকলে বাতিল করুন।</p>
-        <div class="tg-alert-buttons">
-          <button class="tg-cancel-btn" onclick="dismissTgFeedback()">বাতিল করুন ✕</button>
-          <button class="tg-req-btn" onclick="sendAutoDetailRequest()">📩 মুভি রিকোয়েস্ট করুন</button>
-        </div>
-      </div>
-
-      <div class="ad-unlock-box" id="adUnlockBox">
-        <p id="adStepNotice" style="font-size:12.5px; color:#cbd5e1; margin-bottom:12px;">
-          ডাউনলোড লিংক আনলক করতে নিচের বাটনে ক্লিক করুন:
-        </p>
-        <button class="ad-step-btn" id="adStepBtn" onclick="handleAdUnlockStep()">
-          🚀 ১ ক্লিকে ডাউনলোড লিংক আনলক করুন (স্টেপ ১/২)
-        </button>
-      </div>
-
-      <div class="quality-options-list" id="qualityContainer" style="display: none;"></div>
-
-      <!-- মুভির সব পার্ট (ডাউনলোড আনলক বাটনের নিচে) -->
-      <div class="related-parts-wrap" id="relatedPartsSection">
-        <div class="related-parts-title">🎞️ এই মুভির সব পার্ট (All Parts)</div>
-        <div class="related-parts-row" id="relatedPartsRow"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- শিটের বাইরের মুভির জন্য Watch Full Movie নোটিশ -->
-  <div class="request-modal" id="nonSheetWatchModal">
-    <div class="request-box" style="border-color: rgba(225, 29, 72, 0.6);">
-      <div style="font-size: 36px; margin-bottom: 6px;">🎬</div>
-      <h3 style="color:#facc15;">ভিডিও এখনো আপলোড হয় নি</h3>
-      <p style="font-size:13px; color:#e2e8f0; line-height:1.6; margin:12px 0 16px 0;">
-        দুঃখিত! এই মুভিটির ভিডিও এখনো সাইটে আপলোড হয় নি। তবে আপনি এটি আমাদের <b>টেলিগ্রামে</b> দেখতে পারবেন। নিচের বাটনে ক্লিক করে আনলক করুন:
-      </p>
-      <button class="req-submit-btn" style="background: linear-gradient(135deg, #e11d48, #be123c);" onclick="goToUnlockFromWatchMsg()">
-        🔓 আনলক করতে ক্লিক করুন
-      </button>
-      <button style="background:transparent; border:none; color:#94a3b8; margin-top:12px; cursor:pointer;" onclick="closeNonSheetWatchModal()">বন্ধ করুন</button>
-    </div>
-  </div>
-
-  <div class="request-modal" id="autoTelegramNoticeModal">
-    <div class="request-box" style="border-color:#f59e0b;">
-      <h3 style="color:#f59e0b;">⚠️ টেলিগ্রাম মুভি নোটিশ</h3>
-      <p style="font-size:13px; color:#e2e8f0; line-height:1.6; margin:12px 0;">
-        সরি এই মুভি আপনি টেলিগ্রামে দেখতে পারবেন আর যদি টেলিগ্রামে না দেখতে পান তাহলে মুভি নাম দিয়ে রিকুয়েষ্ট করুন এডমিনের কাছে টেলিগ্রামে দেখতে চাইলে ক্লিক করুন এখানে:
-      </p>
-      <button class="req-submit-btn" style="background: linear-gradient(135deg, #0284c7, #2563eb);" id="btnForwardTelegramBot">
-        ✈️ টেলিগ্রামে দেখতে ক্লিক করুন (@IMDBReview_bot)
-      </button>
-      <button style="background:transparent; border:none; color:#94a3b8; margin-top:12px; cursor:pointer;" onclick="closeTelegramNoticeModal()">বন্ধ করুন</button>
-    </div>
-  </div>
-
-  <div class="request-modal" id="userSearchesModal">
-    <div class="request-box" style="max-width: 400px;">
-      <h3>🔥 ইউজারের সার্চ করা মুভি</h3>
-      <p style="font-size:11.5px; color:#94a3b8;">সবচেয়ে বেশি সার্চ করা মুভি তালিকা:</p>
-      <div class="user-searches-list-wrap" id="userSearchesList"></div>
-      <button style="background:transparent; border:none; color:#94a3b8; margin-top:14px; cursor:pointer; font-weight:bold;" onclick="closeUserSearchesModal()">বন্ধ করুন ✕</button>
-    </div>
-  </div>
-
-  <div class="request-modal" id="reqModal">
-    <div class="request-box">
-      <h3>📩 মুভি রিকোয়েস্ট পাঠান</h3>
-      <p style="font-size:12px; color:#cbd5e1;">যে মুভিটি দেখতে চান তার নাম লিখুন। ছবি ও তথ্যসহ এডমিনের কাছে চলে যাবে।</p>
-      <input type="text" id="reqMovieInput" placeholder="মুভির নাম ও সাল লিখুন...">
-      <button class="req-submit-btn" onclick="submitMovieRequest()">এডমিনকে পাঠান 🚀</button>
-      <button style="background:transparent; border:none; color:#94a3b8; margin-top:10px; cursor:pointer;" onclick="closeRequestModal()">বন্ধ করুন</button>
-    </div>
-  </div>
-
-  <nav class="bottom-nav">
-    <div class="nav-item active" onclick="goHome()">
-      <span class="nav-icon">🏠</span>
-      <span>Home</span>
-    </div>
-    <div class="nav-item" onclick="openSeeAll('trending')">
-      <span class="nav-icon">🔥</span>
-      <span>Trending</span>
-    </div>
-    <div class="nav-item" onclick="selectCategory('Series')">
-      <span class="nav-icon">📺</span>
-      <span>Series</span>
-    </div>
-    <div class="nav-item" onclick="openRequestModal()">
-      <span class="nav-icon">📩</span>
-      <span>Request</span>
-    </div>
-    <div class="nav-item" onclick="openNotificationNotice()">
-      <span class="nav-icon">🔔</span>
-      <span>Notice</span>
-    </div>
-  </nav>
 
   <script>
-    const GOOGLE_SHEET_ID = "1RtUsHpLyk3NoxLCPSb8u4iqBqwMqtfUmWYMkD8tPWeU";
-    const TMDB_API_KEY = "8265bd1679663a7ea12ac168da84d2e8";
-    const ADMIN_EMAIL = "blogor6@gmail.com";
-    const ENTRY_AD_URL = "https://directyp.org/4/4efb0f438c711d6932662cc00c8e4d56";
+    // =================================================================
+    // ⚙️ শুধু নিচের ১টি জায়গায় আপনার Adsterra Direct Link বসান:
+    // =================================================================
+    const ADSTERRA_DIRECT_LINK = 'https://www.google.com'; // <-- এখানে আপনার Adsterra Direct Link দিন!
+    const MAX_AD_CLICKS_PER_VISIT = 2; // প্রতি ভিজিটরে সর্বোচ্চ ২ বার অ্যাড ওপেন হবে
+    // =================================================================
 
-    const CUSTOM_TRAILER_API = "";
+    const TMDB_KEY = '8265bd1679663a7ea12ac168da84d2e8';
+    let currentCat = 'free';
+    let currentPage = 1;
+    let currentMovies = [];
+    let heroMovieId = null;
+    let navDepth = 0; // ফোনের ব্যাক বাটন ট্র্যাক করার জন্য
 
-    const NON_SHEET_AD1_URL = "https://asiafilm.org/4/a555ec6bc7d6af27618f9ba45943fffd";
-    const NON_SHEET_AD2_URL = "https://asiafilm.org/4/a555ec6bc7d6af27618f9ba45943fffd";
+    document.getElementById('sponsoredDirectLink').href = ADSTERRA_DIRECT_LINK;
 
-    const GENRE_MAP = {
-      28: "Action", 12: "Adventure", 16: "Animation", 35: "Comedy", 80: "Crime",
-      99: "Documentary", 18: "Drama", 10751: "Family", 14: "Fantasy", 36: "History",
-      27: "Horror", 10402: "Music", 9648: "Mystery", 10749: "Romance", 878: "Sci-Fi",
-      10770: "TV Movie", 53: "Thriller", 10752: "War", 37: "Western",
-      10759: "Action & Adventure", 10762: "Kids", 10764: "Reality", 10765: "Sci-Fi & Fantasy"
-    };
-
-    const ACCURATE_LANG_MAP = {
-      hi: "Hindi (हिंदी)", en: "English", bn: "Bengali (বাংলা)",
-      ta: "Tamil (தமிழ்)", te: "Telugu (తెలుగు)", ml: "Malayalam (മലയാളം)",
-      kn: "Kannada (ಕನ್ನಡ)", ko: "Korean (한국어)", ja: "Japanese (日本語)",
-      zh: "Chinese (中文)", es: "Spanish (Español)", tr: "Turkish (Türkçe)"
-    };
-
-    let allMovies = [];
-    let seriesMovies = [];
-    let banglaMovies = [];
-    let adultMovies = [];
-    let heroMovies = [];
-    let currentHeroIndex = 0;
-    let heroAutoTimer = null;
-
-    let currentMovie = null;
-    let currentRelatedParts = [];
-    let activeCategory = 'All';
-
-    const itemsPerPage = 21;
-    const urlParams = new URLSearchParams(window.location.search);
-    let homePage = parseInt(urlParams.get('page')) || parseInt(localStorage.getItem('cine_current_page')) || 1;
-    let fullListPage = 1;
-    let fullListCurrentMovies = [];
-
-    let currentUnlockStep = 1;
-    let stepCountdownTimer = null;
-    let previousScrollPosition = 0;
-    const actorPhotoCache = {};
-
-    const isInsideTelegram = !!(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData);
-    const tg = isInsideTelegram ? window.Telegram.WebApp : null;
-    if (tg) {
-      try { tg.ready(); tg.expand(); } catch (e) {}
-    }
-
-    window.addEventListener('scroll', () => {
-      const header = document.getElementById('topGlassHeader');
-      if (window.scrollY > 40) header.classList.add('scrolled');
-      else header.classList.remove('scrolled');
+    /* === ফোনের Hardware/Swipe Back বাটন সাপোর্ট === */
+    window.addEventListener('popstate', (e) => {
+      if (e.state && e.state.view === 'detail' && e.state.id) {
+        renderMovieDetail(e.state.id);
+      } else {
+        showHomeOnly();
+      }
     });
 
-    function toggleSearchPanel() {
-      const panel = document.getElementById('searchBarPanel');
-      panel.classList.toggle('open');
-      if (panel.classList.contains('open')) {
-        setTimeout(() => document.getElementById('searchInput').focus(), 100);
-      }
+    function navigateToMovie(id) {
+      navDepth++;
+      history.pushState({ view: 'detail', id }, '', `?id=${id}`);
+      renderMovieDetail(id);
     }
 
-    function toggleClearBtn() {
-      const input = document.getElementById('searchInput');
-      const btn = document.getElementById('clearSearchBtn');
-      if (btn) btn.style.display = input.value.length > 0 ? 'flex' : 'none';
-    }
-
-    function clearSearchInput() {
-      const input = document.getElementById('searchInput');
-      input.value = '';
-      toggleClearBtn();
-      goHome();
-    }
-
-    function isAdultMovie(m) {
-      if (!m) return false;
-      const b = (m.badge || '').toLowerCase();
-      const c = (m.category || '').toLowerCase();
-      return b.includes('18+') || b.includes('adult') || c.includes('18+') || c.includes('adult');
-    }
-
-    function applyCustomSortOrder(list) {
-      const fixedItems = [];
-      const normalItems = [];
-
-      list.forEach(m => {
-        if (m.sortOrder && m.sortOrder >= 1) {
-          fixedItems.push(m);
-        } else {
-          normalItems.push(m);
-        }
-      });
-
-      if (fixedItems.length === 0) return list;
-
-      fixedItems.sort((a, b) => a.sortOrder - b.sortOrder);
-      const result = new Array(list.length).fill(null);
-
-      fixedItems.forEach(item => {
-        let idx = Math.min(Math.max(item.sortOrder - 1, 0), result.length - 1);
-        while (idx < result.length && result[idx] !== null) {
-          idx++;
-        }
-        if (idx >= result.length) {
-          idx = result.indexOf(null);
-        }
-        if (idx !== -1) result[idx] = item;
-      });
-
-      let nIdx = 0;
-      for (let i = 0; i < result.length; i++) {
-        if (result[i] === null && nIdx < normalItems.length) {
-          result[i] = normalItems[nIdx++];
-        }
-      }
-
-      return result.filter(Boolean);
-    }
-
-    function monitorSocialBarAd() {
-      let toastShown = false;
-      const observer = new MutationObserver((mutations) => {
-        if (toastShown) return;
-        for (const mutation of mutations) {
-          for (const node of mutation.addedNodes) {
-            if (node.nodeType === 1 && !node.closest('#ad300x250Wrap') && !node.closest('#nativeBannerWrap')) {
-              const isSocialAd = node.matches?.("iframe[src*='bancadeltempoidea'], div[class*='bancadeltempoidea']") ||
-                                 node.querySelector?.("iframe[src*='bancadeltempoidea']");
-              if (isSocialAd) {
-                toastShown = true;
-                const toast = document.getElementById('socialAdToast');
-                if (toast) {
-                  toast.style.display = 'flex';
-                  setTimeout(() => { toast.style.display = 'none'; }, 7000);
-                }
-                observer.disconnect();
-                return;
-              }
-            }
-          }
-        }
-      });
-      observer.observe(document.body, { childList: true, subtree: true });
-    }
-    monitorSocialBarAd();
-
-    function closeNotice() {
-      document.getElementById('topWelcomeNotice').style.display = 'none';
-    }
-
-    function handleImageError(img) {
-      img.onerror = null;
-      img.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140"><rect width="100%" height="100%" fill="%2312131a"/><text x="50%" y="50%" fill="%23e11d48" font-size="12" font-family="sans-serif" font-weight="bold" text-anchor="middle" dy=".3em">🎬 HD Movie</text></svg>';
-    }
-
-    function openSafeUrl(url) {
-      if (!url || url === '#' || !/^https?:\/\//i.test(url)) return;
-      if (tg && tg.openLink) {
-        tg.openLink(url);
+    function backToHome() {
+      if (navDepth > 0) {
+        navDepth--;
+        history.back();
       } else {
-        window.open(url, '_blank', 'noopener,noreferrer');
+        history.replaceState({ view: 'home' }, '', window.location.pathname);
+        showHomeOnly();
       }
     }
 
-    function openEntryAd() {
-      openSafeUrl(ENTRY_AD_URL);
+    function showHomeOnly() {
+      document.getElementById('detailView').style.display = 'none';
+      document.getElementById('homeView').style.display = 'block';
+      document.getElementById('trailerBox').innerHTML = '';
+      window.scrollTo(0, 0);
     }
 
-    function parseMultipleLinks(cellValue, defaultLabel) {
-      if (!cellValue) return [];
-      const str = String(cellValue).trim();
-      const items = str.split(/,|\n/);
-      let results = [];
-      items.forEach((item, idx) => {
-        const clean = item.trim();
-        if (!clean) return;
-        if (clean.includes('|')) {
-          const parts = clean.split('|');
-          results.push({ link: parts[0].trim(), label: parts[1].trim() });
-        } else if (/^https?:\/\//i.test(clean)) {
-          results.push({ link: clean, label: items.length > 1 ? `Episode ${idx + 1}` : defaultLabel });
-        }
-      });
-      return results;
-    }
-
-    function getCellVal(c, index) {
-      if (!c || !c[index] || c[index].v === null || c[index].v === undefined) return '';
-      return String(c[index].v).trim();
-    }
-
-    function recordUserSearchQuery(query) {
-      if (!query || query.length < 2) return;
-      let cleanQuery = query.trim();
-      let searchData = JSON.parse(localStorage.getItem('cine_user_searches') || '{}');
-      searchData[cleanQuery] = (searchData[cleanQuery] || 0) + 1;
-      localStorage.setItem('cine_user_searches', JSON.stringify(searchData));
-    }
-
-    function openUserSearchesModal() {
-      const container = document.getElementById('userSearchesList');
-      container.innerHTML = '';
-      const searchData = JSON.parse(localStorage.getItem('cine_user_searches') || '{}');
-      const sortedQueries = Object.keys(searchData).sort((a, b) => searchData[b] - searchData[a]);
-
-      if (sortedQueries.length === 0) {
-        container.innerHTML = '<p style="text-align:center; color:#94a3b8; padding:20px 0;">কোনো সার্চ ডাটা পাওয়া যায়নি!</p>';
-      } else {
-        sortedQueries.forEach(query => {
-          const item = document.createElement('div');
-          item.className = 'user-search-item';
-          item.onclick = () => {
-            closeUserSearchesModal();
-            document.getElementById('searchBarPanel').classList.add('open');
-            document.getElementById('searchInput').value = query;
-            toggleClearBtn();
-            handleSearch();
-          };
-          item.innerHTML = `
-            <span style="font-size:12.5px; font-weight:700; color:#fff;">🎬 ${query}</span>
-            <span class="search-count-pill">${searchData[query]} বার সার্চ</span>
-          `;
-          container.appendChild(item);
-        });
-      }
-      document.getElementById('userSearchesModal').style.display = 'flex';
-    }
-
-    function closeUserSearchesModal() {
-      document.getElementById('userSearchesModal').style.display = 'none';
-    }
-
-    function formatMovieDetailsHTML(rating, genre, language, quality, resolution, relDate) {
-      return `
-        <div>⭐ <b>IMDb:</b> ${rating || '7.5'}/10</div>
-        <div>🎬 <b>Genre:</b> ${genre || 'Action, Drama'}</div>
-        <div>🗣️ <b>Language:</b> ${language}</div>
-        <div>📺 <b>Quality:</b> ${quality || '1080p WEB-DL'}</div>
-        <div>🖥️ <b>Resolution:</b> ${resolution || '1920x1080 FHD'}</div>
-        <div>📅 <b>Released date:</b> ${relDate || '2026'}</div>
-      `;
-    }
-
-    function detectAccurateLanguage(title, category, tmdbLang) {
-      const t = title.toLowerCase();
-      const c = category.toLowerCase();
-
-      if (t.includes('hindi') || c.includes('hindi') || c.includes('bollywood')) return "Hindi (हिंदी)";
-      if (t.includes('bangla') || t.includes('bengali') || c.includes('bangla')) return "Bengali (বাংলা)";
-      if (t.includes('tamil') || c.includes('tamil')) return "Tamil (தமிழ்)";
-      if (t.includes('telugu') || c.includes('telugu')) return "Telugu (తెలుగు)";
-      if (t.includes('english') || c.includes('hollywood')) return "English";
-
-      if (tmdbLang && ACCURATE_LANG_MAP[tmdbLang]) {
-        if (c.includes('bangla') && tmdbLang !== 'bn') return "Bengali (বাংলা)";
-        return ACCURATE_LANG_MAP[tmdbLang];
-      }
-
-      if (c.includes('bangla')) return "Bengali (বাংলা)";
-      return "Hindi (हिंदी)";
-    }
-
-    function cleanTitleForSearch(rawTitle) {
-      return rawTitle
-        .replace(/\(\s*\d{4}\s*\)|\[\s*\d{4}\s*\]/g, '')
-        .replace(/\b(19\d{2}|20\d{2}|480p|720p|1080p|2160p|4k|hd|fhd|uhd|web-dl|webrip|hdrip|hdtv|cam|hdcam|dvdrip|bluray|brrip|x264|x265|hevc|aac|full\s*movie|dual\s*audio|multi\s*audio|hindi|bangla|bengali|tamil|telugu|malayalam|kannada|english|dubbed|subbed|esub|uncut|unrated|natok|movie|film)\b/gi, '')
-        .replace(/\b(season|episode|ep|s\d+|e\d+)\b.*$/gi, '')
-        .replace(/[-_|()[\]]+/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function extractBaseFranchiseTitle(rawTitle) {
-      let t = cleanTitleForSearch(rawTitle);
-      t = t.replace(/\b(part|chapter|vol|volume)\s*\d+\b/gi, '')
-           .replace(/\s+\d+$/, '')
-           .replace(/\s+(i|ii|iii|iv|v|vi)$/i, '')
-           .replace(/[:\-–]+$/, '')
-           .trim();
-      return t;
-    }
-
-    function normStr(s) {
-      return (s || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
-    }
-
-    function scoreCandidate(cleanedQuery, extractedYear, item) {
-      const qNorm = normStr(cleanedQuery);
-      if (!qNorm) return -1;
-      const qWords = qNorm.split(' ').filter(Boolean);
-
-      const candidates = [item.title, item.name, item.original_title, item.original_name, item.trackName]
-        .map(normStr)
-        .filter(Boolean);
-
-      let bestTitleScore = -1;
-      for (const c of candidates) {
-        if (c === qNorm) {
-          bestTitleScore = Math.max(bestTitleScore, 100);
-        } else {
-          const cWords = c.split(' ').filter(Boolean);
-          const allQInC = qWords.every(w => cWords.includes(w));
-          const allCInQ = cWords.every(w => qWords.includes(w));
-          if (allQInC && cWords.length <= qWords.length + 3) {
-            bestTitleScore = Math.max(bestTitleScore, 70 - Math.abs(cWords.length - qWords.length) * 5);
-          } else if (allCInQ && qWords.length >= 2) {
-            bestTitleScore = Math.max(bestTitleScore, 55);
-          }
-        }
-      }
-
-      if (bestTitleScore < 0) return -1;
-
-      let totalScore = bestTitleScore;
-      const rel = item.release_date || item.first_air_date || item.releaseDate || '';
-      if (extractedYear && rel) {
-        const itemYear = parseInt(rel.split('-')[0], 10);
-        const targetYear = parseInt(extractedYear, 10);
-        if (itemYear === targetYear) totalScore += 50;
-        else if (Math.abs(itemYear - targetYear) <= 1) totalScore += 20;
-        else if (Math.abs(itemYear - targetYear) > 2) return -1;
-      }
-
-      totalScore += Math.min(item.popularity || 0, 20);
-      return totalScore;
-    }
-
-    function findBestTmdbMatch(results, cleanedTitle, extractedYear, isBanglaCat) {
-      const validMedia = (results || []).filter(item => item.media_type === 'movie' || item.media_type === 'tv');
-      if (validMedia.length === 0) return null;
-
-      let bestItem = null;
-      let bestScore = -1;
-
-      for (const item of validMedia) {
-        if (isBanglaCat && item.original_language === 'en') continue;
-        const score = scoreCandidate(cleanedTitle, extractedYear, item);
-        if (score > bestScore) {
-          bestScore = score;
-          bestItem = item;
-        }
-      }
-
-      return bestScore >= 45 ? bestItem : null;
-    }
-
-    async function completeSheetMovieDetails(movie) {
-      const rawTitle = movie.title;
-      let extractedYear = "";
-      const yearMatch = rawTitle.match(/\b(19\d{2}|20\d{2})\b/);
-      if (yearMatch) extractedYear = yearMatch[1];
-
-      let cleanTitle = cleanTitleForSearch(rawTitle);
-      if (!cleanTitle) cleanTitle = rawTitle;
-
-      try {
-        const queryUrl = `https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(cleanTitle)}`;
-        const res = await fetch(queryUrl);
-        const data = await res.json();
-        
-        const isBanglaCat = movie.category.toLowerCase().includes('bangla');
-        let bestMatch = findBestTmdbMatch(data.results, cleanTitle, extractedYear, isBanglaCat);
-
-        if (bestMatch) {
-          movie.tmdbId = bestMatch.id;
-          movie.mediaType = bestMatch.media_type || (bestMatch.first_air_date ? 'tv' : 'movie');
-          movie.originalLanguage = bestMatch.original_language || '';
-
-          if (!movie.image || movie.image.length < 5) {
-            movie.image = bestMatch.poster_path ? `https://image.tmdb.org/t/p/w500${bestMatch.poster_path}` : '';
-          }
-          if (!movie.backdrop || movie.backdrop === movie.image) {
-            movie.backdrop = bestMatch.backdrop_path ? `https://image.tmdb.org/t/p/original${bestMatch.backdrop_path}` : movie.image;
-          }
-
-          const tmdbRating = (bestMatch.vote_average && bestMatch.vote_average > 0) ? bestMatch.vote_average.toFixed(1) : '7.5';
-          const finalRating = movie.hasExplicitRating ? movie.explicitRating : tmdbRating;
-          movie.rating = `⭐ ${finalRating}`;
-
-          const genres = (bestMatch.genre_ids || []).map(id => GENRE_MAP[id]).filter(Boolean).slice(0, 3).join(' · ') || 'Action · Drama';
-          
-          const actualLang = detectAccurateLanguage(rawTitle, movie.category, bestMatch.original_language);
-          const relDate = bestMatch.release_date || bestMatch.first_air_date || (extractedYear ? `${extractedYear}-01-01` : '2026');
-
-          movie.year = relDate.split('-')[0] || '2026';
-          movie.genreText = genres;
-          movie.overview = bestMatch.overview || `${actualLang} · Watch & Download HD Movie on CineVibeBD.`;
-          movie.details = formatMovieDetailsHTML(finalRating, genres.replace(/ · /g, ', '), actualLang, '1080p WEB-DL', '1920x1080 FHD', relDate);
-        } else {
-          movie.tmdbId = null;
-          const finalRating = movie.hasExplicitRating ? movie.explicitRating : '7.5';
-          movie.rating = `⭐ ${finalRating}`;
-          const actualLang = detectAccurateLanguage(rawTitle, movie.category, null);
-          const relDate = extractedYear ? `${extractedYear}-05-15` : '2026';
-          movie.year = extractedYear || '2026';
-          movie.genreText = 'Drama · Thriller';
-          movie.overview = `${actualLang} · Watch & Download HD Movie on CineVibeBD.`;
-          movie.details = formatMovieDetailsHTML(finalRating, 'Drama, Thriller', actualLang, '1080p WEB-DL', '1920x1080 FHD', relDate);
-        }
-      } catch (e) {
-        movie.tmdbId = null;
-        const finalRating = movie.hasExplicitRating ? movie.explicitRating : '7.5';
-        movie.rating = `⭐ ${finalRating}`;
-        const actualLang = detectAccurateLanguage(rawTitle, movie.category, null);
-        movie.year = extractedYear || '2026';
-        movie.genreText = 'Action · Drama';
-        movie.overview = `${actualLang} · Watch & Download HD Movie on CineVibeBD.`;
-        movie.details = formatMovieDetailsHTML(finalRating, 'Action, Drama', actualLang, '1080p WEB-DL', '1920x1080 FHD', '2026');
-      }
-
-      if (!movie.image) {
-        movie.image = `https://via.placeholder.com/300x450/12131a/e11d48?text=${encodeURIComponent(movie.title)}`;
-      }
-      if (!movie.backdrop) movie.backdrop = movie.image;
-      return movie;
-    }
-
-    function updateMovieBuckets() {
-      seriesMovies = allMovies.filter(m => m.isSeries && !isAdultMovie(m));
-      banglaMovies = allMovies.filter(m => !isAdultMovie(m) && (m.category.toLowerCase().includes('bangla') || m.details?.toLowerCase().includes('bengali')));
-      adultMovies = allMovies.filter(m => isAdultMovie(m));
-    }
-
-    function fetchMoviesFromSheet() {
-      const cached = localStorage.getItem('cine_movies_cache_v6');
-      if (cached) {
-        try {
-          allMovies = JSON.parse(cached);
-          updateMovieBuckets();
-          initHeroSlider(allMovies.filter(m => !isAdultMovie(m)));
-          renderContinueWatching();
-          renderTrendingSlider(allMovies);
-          renderHomeSections();
-          checkDirectMovieLink();
-        } catch(e) {}
-      }
-
-      const url = "https://docs.google.com/spreadsheets/d/" + GOOGLE_SHEET_ID + "/gviz/tq?tqx=out:json&t=" + new Date().getTime();
-
-      fetch(url)
-        .then(res => res.text())
-        .then(async data => {
-          const startIdx = data.indexOf('{');
-          const endIdx = data.lastIndexOf('}');
-          if (startIdx === -1 || endIdx === -1) throw new Error("Invalid sheet response");
-
-          const json = JSON.parse(data.substring(startIdx, endIdx + 1));
-          const rows = json.table?.rows || [];
-
-          let rawMovies = [];
-          for (let i = 0; i < rows.length; i++) {
-            const c = rows[i]?.c;
-            if (!c) continue;
-
-            const titleStr = getCellVal(c, 0);
-            if (!titleStr || titleStr.toLowerCase() === 'title') continue;
-
-            const categoryVal = getCellVal(c, 1) || 'All';
-            const rawRatingCol = getCellVal(c, 2);
-            let explicitRating = "";
-            let hasExplicitRating = false;
-            let isPinned = false;
-
-            if (rawRatingCol) {
-              if (rawRatingCol.toLowerCase().includes('yes')) isPinned = true;
-              const numMatch = rawRatingCol.replace(/yes/gi, '').match(/(\d+(?:\.\d+)?)/);
-              if (numMatch) {
-                const parsed = parseFloat(numMatch[1]);
-                if (parsed > 0 && parsed <= 10) {
-                  explicitRating = parsed.toFixed(1);
-                  hasExplicitRating = true;
-                }
-              }
-            }
-
-            const rawImg = getCellVal(c, 3);
-            const ad1 = getCellVal(c, 4) || ENTRY_AD_URL;
-            const ad2 = getCellVal(c, 5) || ENTRY_AD_URL;
-
-            const isSeries = categoryVal.toLowerCase().includes('series') || titleStr.toLowerCase().includes('season');
-
-            const linksG = parseMultipleLinks(getCellVal(c, 6), "📥 Download 480p [SD]");
-            const linksH = parseMultipleLinks(getCellVal(c, 7), "📥 Download 720p [HD]");
-            const linksI = parseMultipleLinks(getCellVal(c, 8), "📥 Download 1080p [FHD]");
-            const linksJ = parseMultipleLinks(getCellVal(c, 9), "⚡ Download Fast Server");
-            const linksM = parseMultipleLinks(getCellVal(c, 12), "🎬 Episode");
-            const allParsedLinks = [...linksG, ...linksH, ...linksI, ...linksJ, ...linksM];
-
-            const badgeTag = getCellVal(c, 10) || (isSeries ? 'SERIES' : '1080p');
-            const rawSortOrder = getCellVal(c, 11);
-            const parsedSortOrder = parseInt(rawSortOrder, 10);
-            const sortOrder = (!isNaN(parsedSortOrder) && parsedSortOrder > 0) ? parsedSortOrder : null;
-
-            const castNames = getCellVal(c, 13);
-            const trailerLink = getCellVal(c, 14);
-            const customWatchLink = getCellVal(c, 15);
-            const isTrending = categoryVal.toLowerCase().includes('trending') || isPinned;
-
-            let movieObj = {
-              id: i + 1,
-              title: titleStr,
-              category: categoryVal,
-              rating: `⭐ ${hasExplicitRating ? explicitRating : '7.5'}`,
-              explicitRating: explicitRating,
-              hasExplicitRating: hasExplicitRating,
-              image: rawImg,
-              backdrop: rawImg,
-              ad1: ad1,
-              ad2: ad2,
-              badge: badgeTag,
-              sortOrder: sortOrder,
-              details: '',
-              links: allParsedLinks,
-              pinned: isPinned,
-              trending: isTrending,
-              isSeries: isSeries,
-              castNames: castNames,
-              trailerUrl: trailerLink,
-              customWatchUrl: customWatchLink,
-              isFromSheet: true
-            };
-
-            rawMovies.push(movieObj);
-          }
-
-          rawMovies.reverse();
-          rawMovies = applyCustomSortOrder(rawMovies);
-
-          for (let m of rawMovies) {
-            await completeSheetMovieDetails(m);
-          }
-
-          allMovies = rawMovies;
-          updateMovieBuckets();
-
-          localStorage.setItem('cine_movies_cache_v6', JSON.stringify(allMovies));
-
-          initHeroSlider(allMovies.filter(m => !isAdultMovie(m)));
-          renderContinueWatching();
-          renderTrendingSlider(allMovies);
-          renderHomeSections();
-          checkDirectMovieLink();
-        })
-        .catch(err => console.error(err));
-    }
-
-    /* Hero Banner Slider Logic */
-    function initHeroSlider(movies) {
-      if (!movies || movies.length === 0) return;
-      const featured = movies.filter(m => m.pinned || m.trending);
-      heroMovies = (featured.length > 0 ? featured : movies).slice(0, 7);
-      currentHeroIndex = 0;
-
-      const dotsWrap = document.getElementById('heroDotsContainer');
-      dotsWrap.innerHTML = '';
-      heroMovies.forEach((_, idx) => {
-        const dot = document.createElement('div');
-        dot.className = `hero-dot ${idx === 0 ? 'active' : ''}`;
-        dot.onclick = () => {
-          currentHeroIndex = idx;
-          updateHeroView();
-          restartHeroAutoPlay();
-        };
-        dotsWrap.appendChild(dot);
-      });
-
-      updateHeroView();
-      restartHeroAutoPlay();
-    }
-
-    function updateHeroView() {
-      const m = heroMovies[currentHeroIndex];
-      if (!m) return;
-      document.getElementById('heroBgImg').src = m.backdrop || m.image;
-      document.getElementById('heroTypeTag').innerText = m.isSeries ? `SERIES · ${m.badge || 'HD'}` : `MOVIE · ${m.badge || 'HD'}`;
-      document.getElementById('heroTitle').innerText = m.title;
-      document.getElementById('heroRatingPill').innerText = `★ ${String(m.rating || '7.5').replace(/[⭐★]/g, '').trim()}`;
-      document.getElementById('heroGenresText').innerText = m.genreText || m.category || 'HD Movie';
-      document.getElementById('heroDescText').innerText = m.overview || 'Watch & Download HD Movie on CineVibeBD.';
-
-      document.querySelectorAll('.hero-dot').forEach((d, idx) => {
-        d.classList.toggle('active', idx === currentHeroIndex);
-      });
-    }
-
-    function restartHeroAutoPlay() {
-      clearInterval(heroAutoTimer);
-      if (heroMovies.length <= 1) return;
-      heroAutoTimer = setInterval(() => {
-        currentHeroIndex = (currentHeroIndex + 1) % heroMovies.length;
-        updateHeroView();
-      }, 5000);
-    }
-
-    function playHeroMovie() {
-      const m = heroMovies[currentHeroIndex];
-      if (!m) return;
-      openCineDetail(m.id);
-      setTimeout(() => playOnlineMovie(), 200);
-    }
-
-    function openHeroInfo() {
-      const m = heroMovies[currentHeroIndex];
-      if (m) openCineDetail(m.id);
-    }
-
-    /* Continue Watching Logic */
-    function saveToContinueWatching(movie) {
-      if (!movie) return;
-      let list = JSON.parse(localStorage.getItem('cinevibebd_cw') || '[]');
-      list = list.filter(item => item.id !== movie.id);
-      list.unshift(movie);
-      list = list.slice(0, 10);
-      localStorage.setItem('cinevibebd_cw', JSON.stringify(list));
-      renderContinueWatching();
-    }
-
-    function removeContinueWatching(id, event) {
-      event.stopPropagation();
-      let list = JSON.parse(localStorage.getItem('cinevibebd_cw') || '[]');
-      list = list.filter(item => item.id !== id);
-      localStorage.setItem('cinevibebd_cw', JSON.stringify(list));
-      renderContinueWatching();
-    }
-
-    function clearContinueWatching() {
-      localStorage.removeItem('cinevibebd_cw');
-      renderContinueWatching();
-      if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
-    }
-
-    function renderContinueWatching() {
-      const block = document.getElementById('continueWatchingBlock');
-      const row = document.getElementById('continueWatchingRow');
-      const list = JSON.parse(localStorage.getItem('cinevibebd_cw') || '[]');
-
-      if (list.length === 0) {
-        block.style.display = 'none';
+    /* === ২-ক্লিক স্মার্ট অ্যাড সিস্টেম === */
+    function handleMovieClick(movieId, cardEl) {
+      const adClicks = Number(sessionStorage.getItem('cv_ad_clicks') || '0');
+      const unlocked = sessionStorage.getItem('cv_unlock_' + movieId) === '1';
+
+      if (!unlocked && adClicks < MAX_AD_CLICKS_PER_VISIT && ADSTERRA_DIRECT_LINK && !ADSTERRA_DIRECT_LINK.includes('google.com')) {
+        sessionStorage.setItem('cv_unlock_' + movieId, '1');
+        sessionStorage.setItem('cv_ad_clicks', String(adClicks + 1));
+        if (cardEl) cardEl.classList.add('unlocked');
+        window.open(ADSTERRA_DIRECT_LINK, '_blank');
         return;
       }
+      navigateToMovie(movieId);
+    }
 
-      block.style.display = 'block';
-      row.innerHTML = list.map(m => {
-        const cleanRate = String(m.rating || '7.5').replace(/[⭐★]/g, '').trim();
-        const yearStr = m.year || '2026';
+    function heroClick() {
+      if (heroMovieId) handleMovieClick(heroMovieId, null);
+    }
+
+    /* === মুভি লোডিং === */
+    async function loadCategory(cat, btnEl) {
+      currentCat = cat; currentPage = 1; currentMovies = [];
+      document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const titles = {
+        free: '🆓 Free Full Movies (Tubi / Pluto / YouTube)',
+        netflix: '🔴 Popular on Netflix',
+        trending: '🔥 Trending Worldwide Today',
+        prime: '🔵 Popular on Amazon Prime Video',
+        disney: '✨ Popular on Disney+',
+        apple: '🍏 Popular on Apple TV+',
+        upcoming: '📅 Upcoming Releases'
+      };
+      document.getElementById('gridTitle').innerText = titles[cat] || 'Movies';
+      await fetchMovies(false);
+    }
+
+    async function loadMore() { currentPage++; await fetchMovies(true); }
+
+    async function fetchMovies(append) {
+      let url = `https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_KEY}&watch_region=US&with_watch_monetization_types=free|ads&sort_by=popularity.desc&page=${currentPage}`;
+      if (currentCat === 'netflix') url = `https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_KEY}&watch_region=US&with_watch_providers=8&sort_by=popularity.desc&page=${currentPage}`;
+      else if (currentCat === 'prime') url = `https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_KEY}&watch_region=US&with_watch_providers=9&sort_by=popularity.desc&page=${currentPage}`;
+      else if (currentCat === 'disney') url = `https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_KEY}&watch_region=US&with_watch_providers=337&sort_by=popularity.desc&page=${currentPage}`;
+      else if (currentCat === 'apple') url = `https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_KEY}&watch_region=US&with_watch_providers=350&sort_by=popularity.desc&page=${currentPage}`;
+      else if (currentCat === 'trending') url = `https://api.themoviedb.org/3/trending/movie/day?api_key=${TMDB_KEY}&page=${currentPage}`;
+      else if (currentCat === 'upcoming') url = `https://api.themoviedb.org/3/movie/upcoming?api_key=${TMDB_KEY}&region=US&page=${currentPage}`;
+
+      const data = await (await fetch(url)).json();
+      const list = (data.results || []).filter(m => m.poster_path);
+      currentMovies = append ? currentMovies.concat(list) : list;
+
+      if (!append && currentMovies.length > 0) updateHero(currentMovies[0]);
+      renderGrid(currentMovies, 'movieGrid');
+    }
+
+    function updateHero(m) {
+      heroMovieId = m.id;
+      const img = m.backdrop_path || m.poster_path;
+      document.getElementById('heroBg').src = `https://image.tmdb.org/t/p/w780${img}`;
+      document.getElementById('heroTitle').innerText = m.title || 'Featured Movie';
+      const year = (m.release_date || '2026').split('-')[0];
+      const rate = m.vote_average ? Number(m.vote_average).toFixed(1) : '8.0';
+      document.getElementById('heroBadge').innerHTML = currentCat === 'free' ? '🆓 WATCH 100% FREE' : (currentCat === 'prime' ? '🔵 PRIME VIDEO' : '<span>N</span> NETFLIX & STREAMING');
+      document.getElementById('heroMeta').innerText = `⭐ ${rate}/10  •  ${year}  •  HD Streaming Info`;
+    }
+
+    async function searchMovies() {
+      const q = document.getElementById('qInput').value.trim();
+      if (!q) return loadCategory('free', document.querySelector('.cat-pill.free'));
+      showHomeOnly();
+      document.getElementById('gridTitle').innerText = `🔍 Search: "${q}"`;
+      const data = await (await fetch(`https://api.themoviedb.org/3/search/movie?api_key=${TMDB_KEY}&query=${encodeURIComponent(q)}`)).json();
+      currentMovies = (data.results || []).filter(m => m.poster_path);
+      if (currentMovies.length > 0) updateHero(currentMovies[0]);
+      renderGrid(currentMovies, 'movieGrid');
+    }
+
+    function getCornerBadgeHtml() {
+      if (currentCat === 'free') return `<span class="n-corner">N</span><span class="f-corner">FREE</span>`;
+      if (currentCat === 'prime') return `<span class="p-corner">prime</span>`;
+      if (currentCat === 'disney') return `<span class="p-corner" style="background:#113ccf;">Disney+</span>`;
+      if (currentCat === 'apple') return `<span class="p-corner" style="background:#111;">TV+</span>`;
+      return `<span class="n-corner">N</span>`;
+    }
+
+    function renderGrid(list, targetId) {
+      const box = document.getElementById(targetId);
+      const badgeHtml = targetId === 'movieGrid' ? getCornerBadgeHtml() : '<span class="n-corner">N</span>';
+      box.innerHTML = list.map(m => {
+        const year = (m.release_date || '2026').split('-')[0];
+        const rate = m.vote_average ? Number(m.vote_average).toFixed(1) : 'HD';
+        const unlocked = sessionStorage.getItem('cv_unlock_' + m.id) === '1';
         return `
-          <div class="movie-card" onclick="openCineDetail(${m.id})">
-            <div class="movie-poster-wrap">
-              <div class="card-rating-badge"><span>★</span> ${cleanRate}</div>
-              <button class="remove-cw-btn" onclick="removeContinueWatching(${m.id}, event)" title="Remove">✕</button>
-              <img src="${m.image}" alt="${m.title}" loading="lazy" onerror="handleImageError(this)">
+          <div class="card ${unlocked ? 'unlocked' : ''}" onclick="handleMovieClick(${m.id}, this)">
+            <div class="brand-corner">${badgeHtml}</div>
+            <span class="rate-badge">⭐ ${rate}</span>
+            <img src="https://image.tmdb.org/t/p/w342${m.poster_path}" loading="lazy" alt="">
+            <div class="unlock-overlay">
+              <div class="unlock-pill">🔓 Ready!<br>Tap Again</div>
             </div>
-            <div class="movie-info">
-              <div class="movie-title" title="${m.title}">${m.title}</div>
-              <div class="movie-submeta">${yearStr} · ${m.isSeries ? 'Series' : 'Movie'}</div>
+            <div class="card-info">
+              <div class="card-title">${m.title}</div>
+              <div class="card-year">${year} • HD</div>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join('');
     }
 
-    function createMovieCardHTML(m, forceBadge = null) {
-      const pinTag = m.pinned ? '<div class="pin-badge">📌</div>' : '';
-      const displayBadge = forceBadge !== null ? forceBadge : m.badge;
-      let badgeClass = '';
-      if (forceBadge === 'FEATURED') {
-        badgeClass = 'featured-badge';
-      } else if (isAdultMovie(m)) {
-        badgeClass = 'adult-badge';
-      } else if (m.isSeries) {
-        badgeClass = 'series-badge';
-      }
+    /* === ডিটেইল পেজ === */
+    async function renderMovieDetail(id) {
+      window.scrollTo(0, 0);
+      document.getElementById('homeView').style.display = 'none';
+      document.getElementById('detailView').style.display = 'block';
 
-      const posterSrc = m.image ? m.image : 'https://via.placeholder.com/300x450/12131a/e11d48?text=' + encodeURIComponent(m.title);
-      const cleanRate = String(m.rating || '7.5').replace(/[⭐★]/g, '').trim();
-      const yearStr = m.year || '2026';
+      const d = await (await fetch(`https://api.themoviedb.org/3/movie/${id}?api_key=${TMDB_KEY}&append_to_response=videos,credits,images,watch/providers,similar`)).json();
+      const year = (d.release_date || '2026').split('-')[0];
+      const rate = d.vote_average ? Number(d.vote_average).toFixed(1) : 'N/A';
+      const genres = (d.genres || []).map(g => g.name).join(', ') || 'Drama';
 
-      return `
-        <div class="movie-card ${m.pinned ? 'is-pinned' : ''}" onclick="openCineDetail(${m.id})">
-          ${pinTag}
-          <div class="movie-poster-wrap">
-            <div class="card-rating-badge"><span>★</span> ${cleanRate}</div>
-            ${displayBadge ? `<span class="quality-badge ${badgeClass}">${displayBadge}</span>` : ''}
-            <img src="${posterSrc}" alt="${m.title}" loading="lazy" onerror="handleImageError(this)">
-          </div>
-          <div class="movie-info">
-            <div class="movie-title" title="${m.title}">${m.title}</div>
-            <div class="movie-submeta">${yearStr} · ${m.isSeries ? 'Series' : 'Movie'}</div>
-          </div>
-        </div>
+      document.getElementById('dTitle').innerText = `${d.title} (${year})`;
+      document.getElementById('dPoster').src = d.poster_path ? `https://image.tmdb.org/t/p/w342${d.poster_path}` : '';
+      document.getElementById('dMeta').innerHTML = `
+        ⭐ <b>IMDb:</b> ${rate}/10<br>
+        🎬 <b>Genre:</b> ${genres}<br>
+        🗣️ <b>Language:</b> ${(d.original_language || 'en').toUpperCase()}<br>
+        📅 <b>Release:</b> ${d.release_date || 'TBA'}<br>
+        ⏱️ <b>Runtime:</b> ${d.runtime ? d.runtime + ' min' : 'Full Movie'}
       `;
-    }
 
-    function renderHomeSections() {
-      const seriesBlock = document.getElementById('seriesSectionBlock');
-      const seriesGrid = document.getElementById('seriesMoviesGrid');
-      if (seriesMovies.length > 0) {
-        seriesBlock.style.display = 'block';
-        seriesGrid.innerHTML = seriesMovies.slice(0, 10).map(m => createMovieCardHTML(m)).join('');
-      } else {
-        seriesBlock.style.display = 'none';
-      }
+      const yt = (d.videos?.results || []).find(v => v.site === 'YouTube' && v.type === 'Trailer') || (d.videos?.results || []).find(v => v.site === 'YouTube');
+      document.getElementById('trailerBox').innerHTML = yt
+        ? `<iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/${yt.key}" frameborder="0" allowfullscreen></iframe>`
+        : `<img src="https://image.tmdb.org/t/p/w780${d.backdrop_path || d.poster_path}" style="width:100%;height:100%;object-fit:cover;">`;
 
-      const banglaBlock = document.getElementById('banglaSectionBlock');
-      const banglaGrid = document.getElementById('banglaMoviesGrid');
-      if (banglaMovies.length > 0) {
-        banglaBlock.style.display = 'block';
-        banglaGrid.innerHTML = banglaMovies.slice(0, 10).map(m => createMovieCardHTML(m)).join('');
-      } else {
-        banglaBlock.style.display = 'none';
-      }
+      // Real Streaming Logos (Netflix, Tubi, Prime, YouTube etc.)
+      const us = d['watch/providers']?.results?.US || {};
+      const watchPageLink = us.link || `https://www.youtube.com/results?search_query=${encodeURIComponent(d.title + ' full movie')}`;
+      const freeProvs = [...(us.free || []), ...(us.ads || [])];
+      const subProvs = us.flatrate || [];
 
-      const adultBlock = document.getElementById('adultSectionBlock');
-      const adultGrid = document.getElementById('adultMoviesGrid');
-      if (adultMovies.length > 0) {
-        adultBlock.style.display = 'block';
-        adultGrid.innerHTML = adultMovies.slice(0, 10).map(m => createMovieCardHTML(m)).join('');
-      } else {
-        adultBlock.style.display = 'none';
-      }
-
-      renderRecentMovies();
-    }
-
-    function renderRecentMovies() {
-      const recentGrid = document.getElementById('recentMoviesGrid');
-      const seriesBlock = document.getElementById('seriesSectionBlock');
-      const banglaBlock = document.getElementById('banglaSectionBlock');
-      const adultBlock = document.getElementById('adultSectionBlock');
-      const trendingSec = document.getElementById('trendingSection');
-      const heroSec = document.getElementById('heroBannerSection');
-      const cwBlock = document.getElementById('continueWatchingBlock');
-
-      if (homePage > 1) {
-        if (seriesBlock) seriesBlock.style.display = 'none';
-        if (banglaBlock) banglaBlock.style.display = 'none';
-        if (adultBlock) adultBlock.style.display = 'none';
-        if (trendingSec) trendingSec.style.display = 'none';
-        if (heroSec) heroSec.style.display = 'none';
-        if (cwBlock) cwBlock.style.display = 'none';
-        document.getElementById('homeSectionsContainer').style.paddingTop = '65px';
-      } else {
-        if (heroSec) heroSec.style.display = 'block';
-        document.getElementById('homeSectionsContainer').style.paddingTop = '0';
-        renderContinueWatching();
-        if (seriesMovies.length > 0) seriesBlock.style.display = 'block';
-        if (banglaMovies.length > 0) banglaBlock.style.display = 'block';
-        if (adultMovies.length > 0) adultBlock.style.display = 'block';
-        if (allMovies.some(m => (m.trending || m.pinned) && !isAdultMovie(m))) trendingSec.style.display = 'block';
-      }
-
-      const recentSource = allMovies.filter(m => !isAdultMovie(m));
-      const start = (homePage - 1) * itemsPerPage;
-      const end = start + itemsPerPage;
-      const paged = recentSource.slice(start, end);
-
-      recentGrid.innerHTML = paged.map(m => createMovieCardHTML(m)).join('');
-
-      renderPagination(recentSource.length, homePage, 'homePaginationBar', (p) => {
-        homePage = p;
-        localStorage.setItem('cine_current_page', p);
-        const newUrl = window.location.pathname + '?page=' + p;
-        window.history.replaceState({ path: newUrl }, '', newUrl);
-
-        renderRecentMovies();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      const logosBox = document.getElementById('provLogosWrap');
+      let chipsHtml = '';
+      freeProvs.forEach(p => {
+        chipsHtml += `<a class="prov-chip free-chip" href="${watchPageLink}" target="_blank" rel="nofollow"><img src="https://image.tmdb.org/t/p/w92${p.logo_path}"><span>${p.provider_name} (FREE)</span></a>`;
       });
-    }
-
-    function openSeeAll(type) {
-      document.getElementById('heroBannerSection').style.display = 'none';
-      document.getElementById('homeSectionsContainer').style.display = 'none';
-      document.getElementById('fullListViewBlock').style.display = 'block';
-      fullListPage = 1;
-
-      if (type === 'series') {
-        document.getElementById('fullViewTitle').innerText = '📺 Web Series Collections';
-        fullListCurrentMovies = [...seriesMovies];
-      } else if (type === 'bangla') {
-        document.getElementById('fullViewTitle').innerText = '🇧🇩 Bangla Collections';
-        fullListCurrentMovies = [...banglaMovies];
-      } else if (type === 'adult') {
-        document.getElementById('fullViewTitle').innerText = '🔞 18+ Adult Collections';
-        fullListCurrentMovies = [...adultMovies];
-      } else if (type === 'trending') {
-        document.getElementById('fullViewTitle').innerText = '🔥 Trending & Featured';
-        fullListCurrentMovies = allMovies.filter(m => (m.trending || m.pinned) && !isAdultMovie(m));
-      }
-
-      renderFullListPage(type === 'trending' ? 'FEATURED' : null);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function renderFullListPage(forceBadge = null) {
-      const grid = document.getElementById('fullListGrid');
-      grid.innerHTML = '';
-
-      if (fullListCurrentMovies.length === 0) {
-        grid.innerHTML = '<p style="grid-column: span 3; text-align: center; color: #94a3b8; padding: 40px;">কোনো মুভি পাওয়া যায়নি!</p>';
-        document.getElementById('fullListPaginationBar').style.display = 'none';
-        return;
-      }
-
-      const start = (fullListPage - 1) * itemsPerPage;
-      const end = start + itemsPerPage;
-      const paged = fullListCurrentMovies.slice(start, end);
-
-      grid.innerHTML = paged.map(m => createMovieCardHTML(m, forceBadge)).join('');
-
-      renderPagination(fullListCurrentMovies.length, fullListPage, 'fullListPaginationBar', (p) => {
-        fullListPage = p;
-        renderFullListPage(forceBadge);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    }
-
-    function goHome() {
-      closeCineDetail();
-      document.getElementById('fullListViewBlock').style.display = 'none';
-      document.getElementById('heroBannerSection').style.display = 'block';
-      document.getElementById('homeSectionsContainer').style.display = 'block';
-      document.getElementById('searchBarPanel').classList.remove('open');
-      homePage = 1;
-      localStorage.setItem('cine_current_page', 1);
-      window.history.replaceState({}, '', window.location.pathname);
-      renderRecentMovies();
-      document.getElementById('searchInput').value = '';
-      toggleClearBtn();
-      selectCategoryPill('All');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function renderPagination(totalItems, currentPage, barId, onPageChange) {
-      const bar = document.getElementById(barId);
-      const totalPages = Math.ceil(totalItems / itemsPerPage);
-
-      if (totalPages <= 1) {
-        bar.style.display = 'none';
-        return;
-      }
-
-      bar.style.display = 'flex';
-      bar.innerHTML = '';
-
-      const prev = document.createElement('button');
-      prev.className = 'page-btn';
-      prev.innerText = '◀ Prev';
-      prev.disabled = (currentPage === 1);
-      prev.onclick = () => onPageChange(currentPage - 1);
-      bar.appendChild(prev);
-
-      for (let i = 1; i <= Math.min(totalPages, 6); i++) {
-        const btn = document.createElement('button');
-        btn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
-        btn.innerText = i;
-        btn.onclick = () => onPageChange(i);
-        bar.appendChild(btn);
-      }
-
-      const next = document.createElement('button');
-      next.className = 'page-btn';
-      next.innerText = 'Next ▶';
-      next.disabled = (currentPage === totalPages);
-      next.onclick = () => onPageChange(currentPage + 1);
-      bar.appendChild(next);
-    }
-
-    function renderTrendingSlider(list) {
-      const container = document.getElementById('trendingList');
-      const section = document.getElementById('trendingSection');
-      const trendingItems = list.filter(m => (m.trending || m.pinned) && !isAdultMovie(m));
-
-      if (trendingItems.length === 0) {
-        section.style.display = 'none';
-        return;
-      }
-
-      section.style.display = 'block';
-      container.innerHTML = trendingItems.map(m => createMovieCardHTML(m, 'FEATURED')).join('');
-    }
-
-    function buildExternalMovieObj(item, fallbackYear) {
-      const isTv = item.media_type === 'tv' || !!item.first_air_date;
-      const releaseDate = item.release_date || item.first_air_date || (fallbackYear ? `${fallbackYear}-01-01` : '2026');
-      const year = releaseDate ? releaseDate.split('-')[0] : '2026';
-      const titleName = item.title || item.name;
-      const ratingVal = (item.vote_average && item.vote_average > 0) ? item.vote_average.toFixed(1) : '7.5';
-      const genres = (item.genre_ids || []).map(id => GENRE_MAP[id]).filter(Boolean).slice(0, 3).join(', ') || 'Action, Drama';
-      const actualLang = ACCURATE_LANG_MAP[item.original_language] || "Hindi (हिंदी)";
-
-      return {
-        id: item.id,
-        tmdbId: item.id,
-        mediaType: isTv ? 'tv' : 'movie',
-        originalLanguage: item.original_language || '',
-        title: titleName,
-        category: isTv ? 'Series' : 'Movie',
-        rating: `⭐ ${ratingVal}`,
-        year: year,
-        overview: item.overview || `${actualLang} · Watch & Download HD Movie`,
-        image: item.poster_path ? `https://image.tmdb.org/t/p/w500${item.poster_path}` : '',
-        backdrop: (item.backdrop_path || item.poster_path) ? `https://image.tmdb.org/t/p/original${item.backdrop_path || item.poster_path}` : '',
-        badge: isTv ? 'SERIES' : `${year} HD`,
-        details: formatMovieDetailsHTML(ratingVal, genres, actualLang, '1080p WEB-DL', '1920x1080 FHD', releaseDate),
-        links: [],
-        ad1: NON_SHEET_AD1_URL,
-        ad2: NON_SHEET_AD2_URL,
-        isSeries: isTv,
-        isFromSheet: false
-      };
-    }
-
-    async function fetchTmdbForCategory(cat) {
-      const c = cat.toLowerCase();
-      let urls = [];
-
-      if (c === '18+ adult') {
-        urls.push(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_genres=10749,53&sort_by=popularity.desc&certification_country=US&certification=R`);
-      } else if (c === 'action') {
-        urls.push(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_genres=28&sort_by=popularity.desc`);
-      } else if (c === 'action & adventure') {
-        urls.push(`https://api.themoviedb.org/3/discover/tv?api_key=${TMDB_API_KEY}&with_genres=10759&sort_by=popularity.desc`);
-        urls.push(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_genres=28,12&sort_by=popularity.desc`);
-      } else if (c === 'adventure') {
-        urls.push(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_genres=12&sort_by=popularity.desc`);
-      } else if (c === 'animation') {
-        urls.push(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_genres=16&sort_by=popularity.desc`);
-      } else if (c === 'bangla' || c === 'bangla dubbed') {
-        urls.push(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_original_language=bn&sort_by=popularity.desc`);
-      } else if (c === 'bollywood' || c === 'hindi') {
-        urls.push(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_original_language=hi&sort_by=popularity.desc`);
-      } else if (c === 'hollywood') {
-        urls.push(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_original_language=en&sort_by=popularity.desc`);
-      } else if (c === 'comedy') {
-        urls.push(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_genres=35&sort_by=popularity.desc`);
-      } else if (c === 'crime') {
-        urls.push(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_genres=80&sort_by=popularity.desc`);
-      } else if (c === 'drama') {
-        urls.push(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_genres=18&sort_by=popularity.desc`);
-      } else if (c === 'family') {
-        urls.push(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_genres=10751&sort_by=popularity.desc`);
-      } else if (c === 'fantasy') {
-        urls.push(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_genres=14&sort_by=popularity.desc`);
-      } else if (c === 'history') {
-        urls.push(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_genres=36&sort_by=popularity.desc`);
-      } else if (c === 'horror') {
-        urls.push(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_genres=27&sort_by=popularity.desc`);
-      } else if (c === 'ramayanal') {
-        urls.push(`https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&query=Ramayan`);
-      } else if (c === 'music') {
-        urls.push(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_genres=10402&sort_by=popularity.desc`);
-      } else if (c === 'chelor f') {
-        urls.push(`https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&query=Bachelor`);
-      } else if (c === 'mystery') {
-        urls.push(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_genres=9648&sort_by=popularity.desc`);
-      } else if (c === 'reality') {
-        urls.push(`https://api.themoviedb.org/3/discover/tv?api_key=${TMDB_API_KEY}&with_genres=10764&sort_by=popularity.desc`);
-      } else if (c === 'romance') {
-        urls.push(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_genres=10749&sort_by=popularity.desc`);
-      } else if (c === 'sci-fi & fantasy') {
-        urls.push(`https://api.themoviedb.org/3/discover/tv?api_key=${TMDB_API_KEY}&with_genres=10765&sort_by=popularity.desc`);
-        urls.push(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_genres=878,14&sort_by=popularity.desc`);
-      } else if (c === 'science fiction') {
-        urls.push(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_genres=878&sort_by=popularity.desc`);
-      } else if (c === 'south indian') {
-        urls.push(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_original_language=ta|te|ml|kn&sort_by=popularity.desc`);
-      } else if (c === 'thriller') {
-        urls.push(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_genres=53&sort_by=popularity.desc`);
-      } else if (c === 'war') {
-        urls.push(`https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_API_KEY}&with_genres=10752&sort_by=popularity.desc`);
-      } else if (c === 'series') {
-        urls.push(`https://api.themoviedb.org/3/discover/tv?api_key=${TMDB_API_KEY}&sort_by=popularity.desc`);
-      } else if (c === 'trending') {
-        urls.push(`https://api.themoviedb.org/3/trending/all/week?api_key=${TMDB_API_KEY}`);
-      } else {
-        urls.push(`https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(cat)}`);
-      }
-
-      let combined = [];
-      for (const u of urls) {
-        try {
-          const res = await fetch(u);
-          const data = await res.json();
-          const items = (data.results || [])
-            .filter(item => item.poster_path && item.media_type !== 'person')
-            .map(item => {
-              const isTvEndpoint = u.includes('/discover/tv');
-              const enriched = { ...item, media_type: item.media_type || (isTvEndpoint ? 'tv' : 'movie') };
-              const obj = buildExternalMovieObj(enriched, '');
-              if (c === '18+ adult') obj.badge = '18+ Adult';
-              return obj;
-            });
-          combined = combined.concat(items);
-        } catch (e) {}
-      }
-      return combined;
-    }
-
-    let searchDebounce;
-    function handleSearch() {
-      clearTimeout(searchDebounce);
-      const q = document.getElementById('searchInput').value.trim();
-      if (!q) {
-        goHome();
-        return;
-      }
-
-      searchDebounce = setTimeout(async () => {
-        document.getElementById('heroBannerSection').style.display = 'none';
-        document.getElementById('homeSectionsContainer').style.display = 'none';
-        document.getElementById('fullListViewBlock').style.display = 'block';
-        document.getElementById('fullViewTitle').innerText = `"${q}" সার্চ ফলাফল:`;
-        fullListPage = 1;
-
-        let searchYear = "";
-        const yMatch = q.match(/\b(19\d{2}|20\d{2})\b/);
-        if (yMatch) searchYear = yMatch[1];
-        
-        let cleanQuery = q.replace(/\b(19\d{2}|20\d{2})\b/g, '').trim();
-        if (!cleanQuery) cleanQuery = q;
-
-        const localMatches = allMovies.filter(m => 
-          m.title.toLowerCase().includes(q.toLowerCase()) || 
-          m.title.toLowerCase().includes(cleanQuery.toLowerCase())
-        );
-
-        if (localMatches.length > 0) {
-          fullListCurrentMovies = localMatches;
-          renderFullListPage();
-        } else {
-          recordUserSearchQuery(q);
-
-          try {
-            let tmdbQueryUrl = `https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(cleanQuery)}`;
-            if (searchYear) tmdbQueryUrl += `&year=${searchYear}`;
-
-            let res = await fetch(tmdbQueryUrl);
-            let data = await res.json();
-
-            if (!data.results || data.results.length === 0) {
-              res = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(cleanQuery)}`);
-              data = await res.json();
-            }
-            
-            let results = (data.results || [])
-              .filter(item => (item.media_type === 'movie' || item.media_type === 'tv') && item.poster_path)
-              .map(item => buildExternalMovieObj(item, searchYear));
-
-            fullListCurrentMovies = results;
-            renderFullListPage();
-
-          } catch (err) {
-            fullListCurrentMovies = [];
-            renderFullListPage();
-          }
-        }
-      }, 350);
-    }
-
-    function openCineDetail(id) {
-      const cwList = JSON.parse(localStorage.getItem('cinevibebd_cw') || '[]');
-      const movieObj = allMovies.find(m => m.id === id) ||
-                       fullListCurrentMovies.find(m => m.id === id) ||
-                       heroMovies.find(m => m.id === id) ||
-                       cwList.find(m => m.id === id);
-      if (!movieObj) return;
-      openCineDetailWithObj(movieObj);
-    }
-
-    function openRelatedPart(idx) {
-      const partObj = currentRelatedParts[idx];
-      if (!partObj) return;
-      openCineDetailWithObj(partObj);
-    }
-
-    function openCineDetailWithObj(movieObj) {
-      if (!movieObj) return;
-      currentMovie = movieObj;
-
-      if (document.getElementById('cineDetailView').style.display !== 'block') {
-        previousScrollPosition = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
-      }
-      localStorage.setItem('last_opened_id', currentMovie.id);
-      saveToContinueWatching(currentMovie);
-
-      const posterSrc = currentMovie.image || 'https://via.placeholder.com/300';
-      const backdropSrc = currentMovie.backdrop || posterSrc;
-      document.getElementById('cineHeroBanner').style.backgroundImage = `url('${backdropSrc}')`;
-      document.getElementById('cinePosterImg').src = posterSrc;
-
-      document.getElementById('cineMovieTitle').innerText = currentMovie.title;
-      document.getElementById('cineRatingChip').innerText = `⭐ ${String(currentMovie.rating || '7.5').replace(/[⭐★]/g, '').trim()}`;
-      document.getElementById('cineQualityChip').innerText = currentMovie.badge;
-      
-      document.getElementById('cineDetailsDescBox').innerHTML = currentMovie.details;
-
-      resetPlayerElements();
-      document.getElementById('cinePlayerWrap').style.display = 'none';
-
-      loadCastInfoWithRealPhotos(currentMovie);
-      loadRelatedParts(currentMovie);
-
-      currentUnlockStep = 1;
-      clearInterval(stepCountdownTimer);
-      document.getElementById('qualityContainer').style.display = 'none';
-
-      const tgAlert = document.getElementById('tgFeedbackAlert');
-      const unlockBox = document.getElementById('adUnlockBox');
-
-      if (currentMovie.isFromSheet) {
-        tgAlert.style.display = 'none';
-        unlockBox.style.display = 'block';
-      } else {
-        const wasTelegramClicked = sessionStorage.getItem('tg_clicked_' + currentMovie.id);
-        if (wasTelegramClicked) {
-          tgAlert.style.display = 'block';
-          unlockBox.style.display = 'none';
-        } else {
-          tgAlert.style.display = 'none';
-          unlockBox.style.display = 'block';
-        }
-      }
-
-      document.getElementById('adStepBtn').disabled = false;
-      document.getElementById('adStepBtn').innerText = '🚀 ১ ক্লিকে ডাউনলোড লিংক আনলক করুন (স্টেপ ১/২)';
-      document.getElementById('adStepNotice').innerText = 'ডাউনলোড লিংক আনলক করতে নিচের বাটনে ক্লিক করুন:';
-
-      const detailView = document.getElementById('cineDetailView');
-      detailView.style.display = 'block';
-      detailView.scrollTop = 0;
-
-      if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
-      if (tg?.BackButton) {
-        tg.BackButton.show();
-        tg.BackButton.onClick(closeCineDetail);
-      }
-    }
-
-    async function resJsonSafe(res) {
-      try { return await res.json(); } catch(e) { return null; }
-    }
-
-    function findSheetMatchForPart(partTmdbId, partTitle) {
-      const pNorm = normStr(cleanTitleForSearch(partTitle));
-      return allMovies.find(m =>
-        (partTmdbId && m.tmdbId && m.tmdbId === partTmdbId) ||
-        normStr(cleanTitleForSearch(m.title)) === pNorm
-      ) || null;
-    }
-
-    async function loadRelatedParts(movie) {
-      const section = document.getElementById('relatedPartsSection');
-      const row = document.getElementById('relatedPartsRow');
-      section.style.display = 'none';
-      row.innerHTML = '';
-      currentRelatedParts = [];
-
-      const partsMap = new Map();
-      const addPart = (partObj) => {
-        if (!partObj || !partObj.title) return;
-        const key = partObj.tmdbId ? `tmdb_${partObj.tmdbId}` : `title_${normStr(cleanTitleForSearch(partObj.title))}`;
-        if (!partsMap.has(key)) {
-          partsMap.set(key, partObj);
-        } else if (partObj.isFromSheet && !partsMap.get(key).isFromSheet) {
-          partsMap.set(key, partObj);
-        }
-      };
-
-      const baseTitle = extractBaseFranchiseTitle(movie.title);
-      const baseNorm = normStr(baseTitle);
-
-      if (baseNorm.length >= 3) {
-        allMovies.forEach(m => {
-          const mBase = normStr(extractBaseFranchiseTitle(m.title));
-          if (mBase === baseNorm) {
-            addPart(m);
-          }
-        });
-      }
-
-      let tmdbId = movie.tmdbId;
-      if (!tmdbId && !movie.isSeries) {
-        try {
-          const cleaned = cleanTitleForSearch(movie.title) || movie.title;
-          const sRes = await fetch(`https://api.themoviedb.org/3/search/movie?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(cleaned)}`);
-          const sData = await resJsonSafe(sRes);
-          const hit = (sData?.results || []).find(r => normStr(r.title) === normStr(cleaned));
-          if (hit) tmdbId = hit.id;
-        } catch (e) {}
-      }
-
-      if (tmdbId && !movie.isSeries) {
-        try {
-          const mRes = await fetch(`https://api.themoviedb.org/3/movie/${tmdbId}?api_key=${TMDB_API_KEY}`);
-          const mData = await resJsonSafe(mRes);
-          if (mData?.belongs_to_collection?.id) {
-            const colRes = await fetch(`https://api.themoviedb.org/3/collection/${mData.belongs_to_collection.id}?api_key=${TMDB_API_KEY}`);
-            const colData = await resJsonSafe(colRes);
-            for (const p of (colData?.parts || [])) {
-              if (!p.poster_path) continue;
-              const sheetMatch = findSheetMatchForPart(p.id, p.title);
-              addPart(sheetMatch || buildExternalMovieObj({ ...p, media_type: 'movie' }, ''));
-            }
-          }
-        } catch (e) {}
-      }
-
-      if (baseNorm.length >= 3 && partsMap.size <= 1) {
-        try {
-          const searchEndpoint = movie.isSeries ? 'tv' : 'movie';
-          const bRes = await fetch(`https://api.themoviedb.org/3/search/${searchEndpoint}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(baseTitle)}`);
-          const bData = await resJsonSafe(bRes);
-          for (const item of (bData?.results || [])) {
-            if (!item.poster_path) continue;
-            const itemTitle = item.title || item.name || '';
-            const itemBase = normStr(extractBaseFranchiseTitle(itemTitle));
-            if (itemBase === baseNorm) {
-              const sheetMatch = findSheetMatchForPart(item.id, itemTitle);
-              addPart(sheetMatch || buildExternalMovieObj({ ...item, media_type: searchEndpoint }, ''));
-            }
-          }
-        } catch (e) {}
-      }
-
-      addPart(movie);
-
-      const finalParts = Array.from(partsMap.values()).sort((a, b) => {
-        const yA = parseInt(a.year || '9999', 10);
-        const yB = parseInt(b.year || '9999', 10);
-        if (yA !== yB) return yA - yB;
-        return a.title.localeCompare(b.title);
+      subProvs.forEach(p => {
+        chipsHtml += `<a class="prov-chip" href="${watchPageLink}" target="_blank" rel="nofollow"><img src="https://image.tmdb.org/t/p/w92${p.logo_path}"><span>${p.provider_name}</span></a>`;
       });
 
-      if (finalParts.length < 2) {
-        section.style.display = 'none';
-        return;
+      logosBox.innerHTML = chipsHtml || `<span style="font-size:12px;color:#d1d5db;">🎬 Check official theaters & OTT streaming options below.</span>`;
+      const wBtn = document.getElementById('watchNowLink');
+      wBtn.href = watchPageLink;
+      wBtn.innerText = freeProvs.length ? `🆓 Watch Full Movie Free on ${freeProvs[0].provider_name} ➔` : `▶ Watch on Official Streaming Platforms ➔`;
+
+      // Cast
+      document.getElementById('castRow').innerHTML = (d.credits?.cast || []).slice(0, 10).map(c => `
+        <div class="cast-item">
+          <img src="${c.profile_path ? 'https://image.tmdb.org/t/p/w185' + c.profile_path : 'https://via.placeholder.com/80?text=Cast'}" loading="lazy">
+          <p>${c.name}</p>
+        </div>`).join('');
+
+      // Scenes
+      const scenes = (d.images?.backdrops || []).slice(0, 6);
+      document.getElementById('scenesRow').innerHTML = scenes.length
+        ? scenes.map(s => `<img src="https://image.tmdb.org/t/p/w500${s.file_path}" loading="lazy">`).join('')
+        : (d.backdrop_path ? `<img src="https://image.tmdb.org/t/p/w780${d.backdrop_path}">` : '');
+
+      // Similar
+      renderGrid((d.similar?.results || []).filter(m => m.poster_path).slice(0, 8), 'similarGrid');
+    }
+
+    // Init
+    (async function init() {
+      history.replaceState({ view: 'home' }, '', window.location.href);
+      const params = new URLSearchParams(window.location.search);
+      const idParam = params.get('id');
+      const qParam = params.get('q');
+
+      await loadCategory('free', document.querySelector('.cat-pill.free'));
+      if (idParam && /^\d+$/.test(idParam)) {
+        navigateToMovie(idParam);
+      } else if (qParam) {
+        document.getElementById('qInput').value = qParam;
+        await searchMovies();
       }
-
-      currentRelatedParts = finalParts;
-      section.style.display = 'block';
-      row.innerHTML = finalParts.map((p, idx) => {
-        const isCurrent = (p.id === movie.id && p.isFromSheet === movie.isFromSheet) ||
-                          (p.tmdbId && movie.tmdbId && p.tmdbId === movie.tmdbId);
-        const cleanRate = String(p.rating || '7.5').replace(/[⭐★]/g, '').trim();
-        const yearStr = p.year || '2026';
-        const posterSrc = p.image || 'https://via.placeholder.com/300x450/12131a/e11d48?text=' + encodeURIComponent(p.title);
-
-        let badgeHtml = '';
-        if (isCurrent) {
-          badgeHtml = '<span class="quality-badge current-part-badge">NOW</span>';
-        } else if (p.isFromSheet) {
-          badgeHtml = `<span class="quality-badge">${p.badge || 'SHEET'}</span>`;
-        } else {
-          badgeHtml = '<span class="quality-badge tmdb-part-badge">TMDB</span>';
-        }
-
-        return `
-          <div class="movie-card ${p.isFromSheet ? 'is-pinned' : ''}" onclick="openRelatedPart(${idx})">
-            <div class="movie-poster-wrap">
-              <div class="card-rating-badge"><span>★</span> ${cleanRate}</div>
-              ${badgeHtml}
-              <img src="${posterSrc}" alt="${p.title}" loading="lazy" onerror="handleImageError(this)">
-            </div>
-            <div class="movie-info">
-              <div class="movie-title" title="${p.title}">${p.title}</div>
-              <div class="movie-submeta">${yearStr} · ${p.isFromSheet ? 'শিটে আছে' : 'বাইরের লিংক'}</div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    /* কাস্টম ৩-ডট ছাড়া ভিডিও প্লেয়ার কন্ট্রোল */
-    function formatVideoTime(sec) {
-      if (!sec || isNaN(sec)) return '00:00';
-      sec = Math.floor(sec);
-      const h = Math.floor(sec / 3600);
-      const m = Math.floor((sec % 3600) / 60);
-      const s = sec % 60;
-      const mm = String(m).padStart(2, '0');
-      const ss = String(s).padStart(2, '0');
-      return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
-    }
-
-    let isUserSeeking = false;
-    function updateSeekBarFill(seekBar, pct) {
-      if (!seekBar) return;
-      seekBar.style.background = `linear-gradient(to right, #e11d48 0%, #e11d48 ${pct}%, rgba(255,255,255,0.28) ${pct}%, rgba(255,255,255,0.28) 100%)`;
-    }
-
-    function initCustomVideoEvents() {
-      const video = document.getElementById('cineDirectVideo');
-      const playBtn = document.getElementById('customPlayBtn');
-      const seekBar = document.getElementById('customSeekBar');
-      const timeText = document.getElementById('customTimeText');
-      const muteBtn = document.getElementById('customMuteBtn');
-      if (!video) return;
-
-      video.onplay = () => { if (playBtn) playBtn.innerText = '⏸'; };
-      video.onpause = () => { if (playBtn) playBtn.innerText = '▶'; };
-      video.onvolumechange = () => { if (muteBtn) muteBtn.innerText = video.muted ? '🔇' : '🔊'; };
-
-      const syncTimeUI = () => {
-        if (!video.duration || isNaN(video.duration)) return;
-        const pct = Math.min(100, Math.max(0, (video.currentTime / video.duration) * 100));
-        if (!isUserSeeking && seekBar) {
-          seekBar.value = pct;
-          updateSeekBarFill(seekBar, pct);
-        }
-        if (timeText) timeText.innerText = `${formatVideoTime(video.currentTime)} / ${formatVideoTime(video.duration)}`;
-      };
-
-      video.onloadedmetadata = syncTimeUI;
-      video.ondurationchange = syncTimeUI;
-      video.ontimeupdate = syncTimeUI;
-
-      if (seekBar) {
-        const startSeek = () => { isUserSeeking = true; };
-        const endSeek = () => {
-          if (video.duration && !isNaN(video.duration)) {
-            video.currentTime = (parseFloat(seekBar.value) / 100) * video.duration;
-          }
-          isUserSeeking = false;
-        };
-
-        seekBar.addEventListener('touchstart', startSeek, { passive: true });
-        seekBar.addEventListener('mousedown', startSeek);
-        seekBar.addEventListener('input', () => {
-          const pct = parseFloat(seekBar.value) || 0;
-          updateSeekBarFill(seekBar, pct);
-          if (video.duration && !isNaN(video.duration)) {
-            const targetTime = (pct / 100) * video.duration;
-            video.currentTime = targetTime;
-            if (timeText) timeText.innerText = `${formatVideoTime(targetTime)} / ${formatVideoTime(video.duration)}`;
-          }
-        });
-        seekBar.addEventListener('change', endSeek);
-        seekBar.addEventListener('touchend', endSeek);
-        seekBar.addEventListener('mouseup', endSeek);
-      }
-    }
-    initCustomVideoEvents();
-
-    function skipCustomVideo(seconds) {
-      const video = document.getElementById('cineDirectVideo');
-      if (!video || !video.duration || isNaN(video.duration)) return;
-      video.currentTime = Math.min(video.duration, Math.max(0, video.currentTime + seconds));
-    }
-
-    function toggleCustomVideoPlay() {
-      const video = document.getElementById('cineDirectVideo');
-      if (!video) return;
-      if (video.paused) video.play().catch(() => {});
-      else video.pause();
-    }
-
-    function toggleCustomVideoMute() {
-      const video = document.getElementById('cineDirectVideo');
-      if (!video) return;
-      video.muted = !video.muted;
-    }
-
-    function toggleCustomVideoFullscreen() {
-      const box = document.getElementById('directVideoBox');
-      const video = document.getElementById('cineDirectVideo');
-      if (!box) return;
-      if (document.fullscreenElement || document.webkitFullscreenElement) {
-        if (document.exitFullscreen) document.exitFullscreen();
-        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-      } else {
-        if (box.requestFullscreen) box.requestFullscreen().catch(() => {});
-        else if (box.webkitRequestFullscreen) box.webkitRequestFullscreen();
-        else if (video && video.webkitEnterFullscreen) video.webkitEnterFullscreen();
-      }
-    }
-
-    function resetPlayerElements() {
-      const iframePlayer = document.getElementById('cineVideoPlayer');
-      const directBox = document.getElementById('directVideoBox');
-      const directVideo = document.getElementById('cineDirectVideo');
-      const statusMsg = document.getElementById('trailerStatusMsg');
-      const externalBar = document.getElementById('directExternalBar');
-      const qualityBar = document.getElementById('qualitySwitchBar');
-      const seekBar = document.getElementById('customSeekBar');
-      const timeText = document.getElementById('customTimeText');
-      const playBtn = document.getElementById('customPlayBtn');
-
-      if (iframePlayer) {
-        iframePlayer.src = '';
-        iframePlayer.style.display = 'block';
-      }
-      if (directBox) {
-        directBox.style.display = 'none';
-      }
-      if (directVideo) {
-        directVideo.onerror = null;
-        try { directVideo.pause(); } catch(e) {}
-        directVideo.removeAttribute('src');
-        directVideo.load();
-      }
-      if (seekBar) {
-        seekBar.value = 0;
-        updateSeekBarFill(seekBar, 0);
-      }
-      if (timeText) timeText.innerText = '00:00 / 00:00';
-      if (playBtn) playBtn.innerText = '▶';
-      if (statusMsg) statusMsg.style.display = 'none';
-      if (externalBar) externalBar.style.display = 'none';
-      if (qualityBar) qualityBar.style.display = 'flex';
-    }
-
-    function closeCineDetail() {
-      localStorage.removeItem('last_opened_id');
-      clearInterval(stepCountdownTimer);
-      resetPlayerElements();
-      document.getElementById('cineDetailView').style.display = 'none';
-      if (tg?.BackButton) tg.BackButton.hide();
-
-      window.scrollTo({
-        top: previousScrollPosition,
-        behavior: 'auto'
-      });
-    }
-
-    async function loadCastInfoWithRealPhotos(movie) {
-      const castSection = document.getElementById('castSection');
-      const castList = document.getElementById('castList');
-      castList.innerHTML = '';
-      castSection.style.display = 'none';
-
-      if (movie.castNames && movie.castNames.trim()) {
-        const names = movie.castNames.split(/,|\n/).map(n => n.trim()).filter(Boolean);
-        castSection.style.display = 'block';
-        for (let name of names) {
-          const chip = document.createElement('div');
-          chip.className = 'actor-chip';
-          chip.innerHTML = `
-            <img class="actor-avatar" src="https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=e11d48&color=fff&size=128" alt="${name}" loading="lazy">
-            <span class="actor-name">${name}</span>
-          `;
-          castList.appendChild(chip);
-          fetchActorRealProfilePic(name, chip);
-        }
-        return;
-      }
-
-      let tmdbId = movie.tmdbId;
-      let mediaType = movie.mediaType || (movie.isSeries ? 'tv' : 'movie');
-
-      if (tmdbId) {
-        try {
-          const endpoint = mediaType === 'tv' ? 'tv' : 'movie';
-          const res = await fetch(`https://api.themoviedb.org/3/${endpoint}/${tmdbId}/credits?api_key=${TMDB_API_KEY}`);
-          const data = await res.json();
-          const cast = (data.cast || []).filter(c => c.profile_path).slice(0, 10);
-          
-          if (cast.length > 0) {
-            cast.forEach(actor => {
-              const chip = document.createElement('div');
-              chip.className = 'actor-chip';
-              chip.innerHTML = `
-                <img class="actor-avatar" src="https://image.tmdb.org/t/p/w200${actor.profile_path}" alt="${actor.name}" loading="lazy">
-                <span class="actor-name">${actor.name}</span>
-              `;
-              castList.appendChild(chip);
-            });
-            castSection.style.display = 'block';
-          }
-        } catch (err) {}
-      }
-    }
-
-    async function fetchActorRealProfilePic(actorName, chipElement) {
-      if (actorPhotoCache[actorName]) {
-        chipElement.querySelector('img').src = actorPhotoCache[actorName];
-        return;
-      }
-      try {
-        const res = await fetch(`https://api.themoviedb.org/3/search/person?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(actorName)}`);
-        const data = await res.json();
-        if (data.results && data.results[0] && data.results[0].profile_path) {
-          const photoUrl = `https://image.tmdb.org/t/p/w200${data.results[0].profile_path}`;
-          actorPhotoCache[actorName] = photoUrl;
-          chipElement.querySelector('img').src = photoUrl;
-        }
-      } catch(e) {}
-    }
-
-    function handleAdUnlockStep() {
-      const btn = document.getElementById('adStepBtn');
-      const notice = document.getElementById('adStepNotice');
-
-      if (currentUnlockStep === 1) {
-        const ad1Link = currentMovie.isFromSheet
-          ? (currentMovie.ad1 || ENTRY_AD_URL)
-          : (currentMovie.ad1 || NON_SHEET_AD1_URL);
-        openSafeUrl(ad1Link);
-
-        let timeLeft = 10;
-        btn.disabled = true;
-        btn.innerText = `⏳ অপেক্ষা করুন (${timeLeft}s)...`;
-        notice.innerText = 'অ্যাডটি ওপেন হয়েছে। ১০ সেকেন্ড অপেক্ষা করুন...';
-
-        stepCountdownTimer = setInterval(() => {
-          timeLeft--;
-          if (timeLeft > 0) {
-            btn.innerText = `⏳ অপেক্ষা করুন (${timeLeft}s)...`;
-          } else {
-            clearInterval(stepCountdownTimer);
-            currentUnlockStep = 2;
-            btn.disabled = false;
-            btn.innerText = '🚀 ২য় ক্লিকে কনফার্ম করুন (স্টেপ ২/২)';
-            notice.innerText = 'স্টেপ ১ সম্পন্ন হয়েছে! এবার নিচের বাটনে ক্লিক করুন:';
-          }
-        }, 1000);
-
-      } else if (currentUnlockStep === 2) {
-        const ad2Link = currentMovie.isFromSheet
-          ? (currentMovie.ad2 || ENTRY_AD_URL)
-          : (currentMovie.ad2 || NON_SHEET_AD2_URL);
-        openSafeUrl(ad2Link);
-
-        let timeLeft = 10;
-        btn.disabled = true;
-        btn.innerText = `⏳ অপেক্ষা করুন (${timeLeft}s)...`;
-        notice.innerText = 'অ্যাডটি ওপেন হয়েছে। ১০ সেকেন্ড পর ডাউনলোড লিংক দেখতে পাবেন...';
-
-        stepCountdownTimer = setInterval(() => {
-          timeLeft--;
-          if (timeLeft > 0) {
-            btn.innerText = `⏳ অপেক্ষা করুন (${timeLeft}s)...`;
-          } else {
-            clearInterval(stepCountdownTimer);
-            currentUnlockStep = 3;
-            btn.disabled = false;
-            btn.innerText = '🔓 ৩য় ক্লিকে ডাউনলোড কোয়ালিটি দেখুন';
-            notice.innerText = 'সব স্টেপ সম্পন্ন! নিচের বাটনে ক্লিক করে কোয়ালিটি লিংক দেখুন:';
-          }
-        }, 1000);
-
-      } else if (currentUnlockStep === 3) {
-        if (currentMovie.isFromSheet) {
-          document.getElementById('adUnlockBox').style.display = 'none';
-          renderDownloadButtons();
-          document.getElementById('qualityContainer').style.display = 'flex';
-        } else {
-          openTelegramNoticeModal(currentMovie.title);
-        }
-      }
-    }
-
-    function renderDownloadButtons() {
-      const container = document.getElementById('qualityContainer');
-      container.innerHTML = '';
-
-      let linksToRender = [];
-
-      if (currentMovie.links && currentMovie.links.length > 0) {
-        linksToRender = currentMovie.links;
-      } else {
-        const cleanTitle = encodeURIComponent(currentMovie.title.replace(/\(\d{4}\)/g, '').trim());
-        const id = currentMovie.tmdbId || 'latest';
-        linksToRender = [
-          { label: "📥 1080p Full HD [High Speed Server]", link: `https://dl.vidsrc.vip/movie/${id}` },
-          { label: "📥 720p HD [Fast Direct MP4 Stream]", link: `https://webtor.io/search?query=${cleanTitle}` },
-          { label: "📥 480p SD [Mobile Friendly • 450 MB]", link: `https://dl.vidsrc.vip/movie/${id}` },
-          { label: "✈️ Telegram Direct File (1-Click Download)", link: `https://t.me/supersp49` }
-        ];
-      }
-
-      linksToRender.forEach(q => {
-        let finalLink = q.link.trim();
-        if (!/^https?:\/\//i.test(finalLink)) {
-          finalLink = 'https://' + finalLink;
-        }
-
-        const qBtn = document.createElement('div');
-        qBtn.className = 'quality-btn';
-        
-        qBtn.onclick = function() {
-          if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-          openSafeUrl(finalLink);
-        };
-
-        qBtn.innerHTML = `
-          <span>${q.label}</span>
-          <span class="indicator-light light-blue"></span>
-        `;
-        container.appendChild(qBtn);
-      });
-    }
-
-    function dismissTgFeedback() {
-      if (currentMovie) {
-        sessionStorage.removeItem('tg_clicked_' + currentMovie.id);
-      }
-      document.getElementById('tgFeedbackAlert').style.display = 'none';
-      document.getElementById('adUnlockBox').style.display = 'block';
-
-      currentUnlockStep = 1;
-      clearInterval(stepCountdownTimer);
-      const btn = document.getElementById('adStepBtn');
-      btn.disabled = false;
-      btn.innerText = '🚀 ১ ক্লিকে ডাউনলোড লিংক আনলক করুন (স্টেপ ১/২)';
-      document.getElementById('adStepNotice').innerText = 'ডাউনলোড লিংক আনলক করতে নিচের বাটনে ক্লিক করুন:';
-    }
-
-    async function sendAutoDetailRequest() {
-      if (!currentMovie) return;
-      
-      const reqPayload = {
-        Subject: `🚨 অটো মুভি রিকোয়েস্ট: ${currentMovie.title}`,
-        "মুভির নাম": currentMovie.title,
-        "পোস্টার ছবি": currentMovie.image || "N/A",
-        "মুভির রেটিং": currentMovie.rating,
-        "তারিখ ও সময়": new Date().toLocaleString()
-      };
-
-      try {
-        fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
-          method: "POST",
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(reqPayload)
-        });
-      } catch(e) {}
-
-      sessionStorage.removeItem('tg_clicked_' + currentMovie.id);
-      document.getElementById('tgFeedbackAlert').style.display = 'none';
-      document.getElementById('adUnlockBox').style.display = 'block';
-
-      currentUnlockStep = 1;
-      clearInterval(stepCountdownTimer);
-      const btn = document.getElementById('adStepBtn');
-      btn.disabled = false;
-      btn.innerText = '🚀 ১ ক্লিকে ডাউনলোড লিংক আনলক করুন (স্টেপ ১/২)';
-      document.getElementById('adStepNotice').innerText = 'ডাউনলোড লিংক আনলক করতে নিচের বাটনে ক্লিক করুন:';
-
-      alert(`✅ ধন্যবাদ! "${currentMovie.title}" মুভিটির ছবি ও বিস্তারিত তথ্য এডমিনের কাছে পাঠানো হয়েছে। খুব দ্রুত আপলোড করা হবে!`);
-    }
-
-    function openTelegramNoticeModal(movieTitle) {
-      const modal = document.getElementById('autoTelegramNoticeModal');
-      const botBtn = document.getElementById('btnForwardTelegramBot');
-      
-      botBtn.onclick = function() {
-        if (currentMovie) {
-          sessionStorage.setItem('tg_clicked_' + currentMovie.id, 'true');
-        }
-        const safeQuery = encodeURIComponent(movieTitle.replace(/\s+/g, '_'));
-        const botUrl = `https://t.me/IMDBReview_bot?start=${safeQuery}`;
-        openSafeUrl(botUrl);
-        closeTelegramNoticeModal();
-
-        document.getElementById('tgFeedbackAlert').style.display = 'block';
-        document.getElementById('adUnlockBox').style.display = 'none';
-      };
-
-      modal.style.display = 'flex';
-    }
-
-    function closeTelegramNoticeModal() {
-      document.getElementById('autoTelegramNoticeModal').style.display = 'none';
-    }
-
-    function closeNonSheetWatchModal() {
-      document.getElementById('nonSheetWatchModal').style.display = 'none';
-    }
-
-    function goToUnlockFromWatchMsg() {
-      closeNonSheetWatchModal();
-      const tgAlert = document.getElementById('tgFeedbackAlert');
-      const unlockBox = document.getElementById('adUnlockBox');
-      const qualityContainer = document.getElementById('qualityContainer');
-
-      if (tgAlert) tgAlert.style.display = 'none';
-      if (qualityContainer) qualityContainer.style.display = 'none';
-      if (unlockBox) unlockBox.style.display = 'block';
-
-      currentUnlockStep = 1;
-      clearInterval(stepCountdownTimer);
-      const btn = document.getElementById('adStepBtn');
-      btn.disabled = false;
-      btn.innerText = '🚀 ১ ক্লিকে ডাউনলোড লিংক আনলক করুন (স্টেপ ১/২)';
-      document.getElementById('adStepNotice').innerText = 'টেলিগ্রামে মুভিটি দেখতে নিচের আনলক বাটনে ক্লিক করুন:';
-
-      document.getElementById('downloadSectionBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-
-    function loadCustomUrlIntoPlayer(rawUrl) {
-      let url = rawUrl.trim();
-      if (!/^https?:\/\//i.test(url)) {
-        url = 'https://' + url;
-      }
-
-      const iframePlayer = document.getElementById('cineVideoPlayer');
-      const directBox = document.getElementById('directVideoBox');
-      const directVideo = document.getElementById('cineDirectVideo');
-      const externalBar = document.getElementById('directExternalBar');
-      const externalBtn = document.getElementById('btnDirectExternalOpen');
-      const statusMsg = document.getElementById('trailerStatusMsg');
-
-      resetPlayerElements();
-
-      if (url.includes('youtube.com') || url.includes('youtu.be')) {
-        const ytMatch = url.match(/(?:youtu\.be\/|watch\?v=|embed\/|shorts\/|v=)([\w-]{11})/);
-        if (ytMatch) {
-          iframePlayer.style.display = 'block';
-          iframePlayer.src = `https://www.youtube-nocookie.com/embed/${ytMatch[1]}?autoplay=1&rel=0&modestbranding=1`;
-          return;
-        }
-      }
-
-      if (url.includes('drive.google.com')) {
-        const gdMatch = url.match(/\/file\/d\/([^\/?#]+)|[?&]id=([^&]+)/);
-        if (gdMatch) {
-          const fileId = gdMatch[1] || gdMatch[2];
-          iframePlayer.style.display = 'block';
-          iframePlayer.src = `https://drive.google.com/file/d/${fileId}/preview`;
-          return;
-        }
-      }
-
-      const isKnownEmbed = /embed|player|vidsrc|autoembed|multiembed|smashystream|streamtape|dood|mixdrop|filemoon|voe\.sx|ok\.ru|dailymotion|vimeo/i.test(url);
-      const isDirectVideoHost = /\.(mp4|m4v|webm|ogg|mkv|mov)(\?.*)?$/i.test(url) ||
-                                /r2\.dev|r2\.cloudflarestorage\.com|workers\.dev|firebasestorage|digitaloceanspaces|b-cdn\.net|backblazeb2/i.test(url);
-
-      if (isDirectVideoHost && !isKnownEmbed) {
-        iframePlayer.style.display = 'none';
-        directBox.style.display = 'block';
-        if (externalBar) externalBar.style.display = 'none';
-        directVideo.onerror = () => {
-          directVideo.onerror = null;
-          if (statusMsg) {
-            statusMsg.innerText = '⚠️ এই ভিডিওটি এই ডিভাইসের ব্রাউজারে সাপোর্ট করছে না।';
-            statusMsg.style.display = 'block';
-          }
-        };
-        directVideo.src = url;
-        directVideo.play().catch(() => {});
-        return;
-      }
-
-      if (externalBar && externalBtn) {
-        externalBar.style.display = 'block';
-        externalBtn.onclick = () => openSafeUrl(url);
-      }
-      iframePlayer.style.display = 'block';
-      iframePlayer.src = url;
-    }
-
-    let currentServerIndex = 1;
-    function playOnlineMovie() {
-      if (!currentMovie) return;
-      const playerWrap = document.getElementById('cinePlayerWrap');
-      const customUrl = (currentMovie.customWatchUrl || '').trim();
-
-      if (!currentMovie.isFromSheet && !customUrl) {
-        document.getElementById('nonSheetWatchModal').style.display = 'flex';
-        return;
-      }
-
-      if (customUrl && (/^https?:\/\//i.test(customUrl) || /^www\./i.test(customUrl))) {
-        document.getElementById('serverSelectionBar').style.display = 'none';
-        document.getElementById('qualitySwitchBar').style.display = 'none';
-        loadCustomUrlIntoPlayer(customUrl);
-        playerWrap.style.display = 'block';
-        playerWrap.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
-
-      resetPlayerElements();
-      document.getElementById('serverSelectionBar').style.display = 'flex';
-      document.getElementById('qualitySwitchBar').style.display = 'flex';
-      switchOnlineServer(1);
-      playerWrap.style.display = 'block';
-      playerWrap.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function switchOnlineServer(num) {
-      if (!currentMovie) return;
-      currentServerIndex = num;
-      const player = document.getElementById('cineVideoPlayer');
-      const directBox = document.getElementById('directVideoBox');
-      const directVideo = document.getElementById('cineDirectVideo');
-      if (directBox) directBox.style.display = 'none';
-      if (directVideo) {
-        directVideo.onerror = null;
-        try { directVideo.pause(); } catch(e) {}
-      }
-      player.style.display = 'block';
-
-      const tmdbId = currentMovie.tmdbId || currentMovie.id;
-      const type = currentMovie.isSeries ? 'tv' : 'movie';
-
-      document.querySelectorAll('.server-btn').forEach((b, i) => {
-        b.classList.toggle('active', i === (num - 1));
-      });
-
-      if (num === 1) player.src = `https://vidsrc.xyz/embed/${type}/${tmdbId}`;
-      else if (num === 2) player.src = `https://autoembed.co/${type}/tmdb/${tmdbId}`;
-      else if (num === 3) player.src = `https://multiembed.mov/?video_id=${tmdbId}&tmdb=1`;
-      else if (num === 4) player.src = `https://vidsrc.cc/v2/embed/${type}/${tmdbId}`;
-      else if (num === 5) player.src = `https://player.smashystream.com/embed/${type}/${tmdbId}`;
-    }
-
-    function switchStreamQuality(res) {
-      document.querySelectorAll('.quality-pill-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.innerText.includes(res));
-      });
-
-      if (currentMovie.customWatchUrl && currentMovie.customWatchUrl.includes('quality/')) {
-        const updated = currentMovie.customWatchUrl.replace(/quality\/\d+/, `quality/${res}`);
-        document.getElementById('cineVideoPlayer').src = updated;
-      } else {
-        switchOnlineServer(currentServerIndex);
-      }
-    }
-
-    async function fetchAdFreeMp4ForYouTubeKey(videoKey) {
-      const streamEndpoints = [];
-      if (CUSTOM_TRAILER_API && CUSTOM_TRAILER_API.trim()) {
-        streamEndpoints.push(`${CUSTOM_TRAILER_API.replace(/\/$/, '')}/api/stream/${videoKey}`);
-      }
-      streamEndpoints.push(
-        `https://pipedapi.kavin.rocks/streams/${videoKey}`,
-        `https://pipedapi.adminforge.de/streams/${videoKey}`
-      );
-
-      for (const apiUrl of streamEndpoints) {
-        try {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 3000);
-          const res = await fetch(apiUrl, { signal: controller.signal });
-          clearTimeout(timer);
-
-          if (!res.ok) continue;
-          const data = await res.json();
-          const directUrl = data.mp4Url || (data.videoStreams || []).find(s => !s.videoOnly && s.url && (s.format === 'MPEG_4' || /mp4/i.test(s.mimeType || '')))?.url;
-          if (directUrl) return directUrl;
-        } catch (e) {}
-      }
-      return null;
-    }
-
-    async function tryItunesExactTrailer(cleanedTitle, extractedYear) {
-      try {
-        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(cleanedTitle)}&media=movie&country=IN&limit=10`);
-        const data = await res.json();
-        const qNorm = normStr(cleanedTitle);
-        const hit = (data.results || []).find(item => {
-          if (!item.previewUrl || !/\.(m4v|mp4)/i.test(item.previewUrl)) return false;
-          const tNorm = normStr(item.trackName);
-          if (tNorm !== qNorm) return false;
-          if (extractedYear && item.releaseDate) {
-            const itemYear = parseInt(item.releaseDate.split('-')[0], 10);
-            if (Math.abs(itemYear - parseInt(extractedYear, 10)) > 2) return false;
-          }
-          return true;
-        });
-        return hit ? hit.previewUrl : null;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    async function playExactTrailerKey(videoKey, labelText) {
-      const iframePlayer = document.getElementById('cineVideoPlayer');
-      const directBox = document.getElementById('directVideoBox');
-      const directVideo = document.getElementById('cineDirectVideo');
-      const statusMsg = document.getElementById('trailerStatusMsg');
-
-      const mp4Url = await fetchAdFreeMp4ForYouTubeKey(videoKey);
-      if (mp4Url) {
-        iframePlayer.style.display = 'none';
-        directBox.style.display = 'block';
-        directVideo.onerror = () => {
-          directVideo.onerror = null;
-          directBox.style.display = 'none';
-          iframePlayer.style.display = 'block';
-          iframePlayer.src = `https://www.youtube-nocookie.com/embed/${videoKey}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3`;
-        };
-        directVideo.src = mp4Url;
-        directVideo.play().catch(() => {});
-      } else {
-        directBox.style.display = 'none';
-        iframePlayer.style.display = 'block';
-        iframePlayer.src = `https://www.youtube-nocookie.com/embed/${videoKey}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3`;
-      }
-
-      statusMsg.innerText = labelText;
-      statusMsg.style.display = 'block';
-    }
-
-    async function playOfficialTrailer() {
-      if (!currentMovie) return;
-      const playerWrap = document.getElementById('cinePlayerWrap');
-      const player = document.getElementById('cineVideoPlayer');
-      const directBox = document.getElementById('directVideoBox');
-      const directVideo = document.getElementById('cineDirectVideo');
-      const statusMsg = document.getElementById('trailerStatusMsg');
-      const qualityBar = document.getElementById('qualitySwitchBar');
-
-      resetPlayerElements();
-      document.getElementById('serverSelectionBar').style.display = 'none';
-      if (qualityBar) qualityBar.style.display = 'none';
-      statusMsg.innerText = `⏳ "${currentMovie.title}"-এর ট্রেলার লোড হচ্ছে...`;
-      statusMsg.style.display = 'block';
-      playerWrap.style.display = 'block';
-      playerWrap.scrollIntoView({ behavior: 'smooth' });
-
-      if (currentMovie.trailerUrl && /^https?:\/\//i.test(currentMovie.trailerUrl.trim())) {
-        const tUrl = currentMovie.trailerUrl.trim();
-        if (tUrl.includes('youtube') || tUrl.includes('youtu.be')) {
-          const match = tUrl.match(/(?:youtu\.be\/|watch\?v=|embed\/|shorts\/|v=)([\w-]{11})/);
-          if (match) {
-            await playExactTrailerKey(match[1], `🎬 ${currentMovie.title} — Official Trailer`);
-            return;
-          }
-        } else {
-          loadCustomUrlIntoPlayer(tUrl);
-          return;
-        }
-      }
-
-      const cleanedTitle = cleanTitleForSearch(currentMovie.title) || currentMovie.title;
-      const yearMatch = currentMovie.title.match(/\b(19\d{2}|20\d{2})\b/);
-      const extractedYear = yearMatch ? yearMatch[1] : (currentMovie.year || '');
-
-      let tmdbId = currentMovie.tmdbId;
-      let type = currentMovie.mediaType || (currentMovie.isSeries ? 'tv' : 'movie');
-
-      if (!tmdbId) {
-        try {
-          const sRes = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(cleanedTitle)}`);
-          const sData = await resJsonSafe(sRes);
-          const hit = findBestTmdbMatch(sData?.results, cleanedTitle, extractedYear, currentMovie.category.toLowerCase().includes('bangla'));
-          if (hit) {
-            tmdbId = hit.id;
-            type = hit.media_type;
-            currentMovie.tmdbId = tmdbId;
-            currentMovie.mediaType = type;
-          }
-        } catch (e) {}
-      }
-
-      const exactItunesUrl = await tryItunesExactTrailer(cleanedTitle, extractedYear);
-      if (exactItunesUrl) {
-        player.style.display = 'none';
-        directBox.style.display = 'block';
-        directVideo.onerror = null;
-        directVideo.src = exactItunesUrl;
-        directVideo.play().catch(() => {});
-        statusMsg.innerText = `🎬 ${currentMovie.title} — Official Trailer (Ad-Free)`;
-        return;
-      }
-
-      if (tmdbId) {
-        try {
-          const res = await fetch(`https://api.themoviedb.org/3/${type}/${tmdbId}/videos?api_key=${TMDB_API_KEY}&include_video_language=hi,bn,en,ta,te,ml,kn,ko,ja,null`);
-          const data = await res.json();
-          const videos = (data.results || []).filter(v => v.site === 'YouTube' && v.key);
-
-          const pickedTrailer =
-            videos.find(v => (v.iso_639_1 === 'hi' || /hindi|हिन्दी|हिंदी/i.test(v.name || '')) && v.type === 'Trailer') ||
-            videos.find(v => v.type === 'Trailer') ||
-            videos.find(v => (v.iso_639_1 === 'hi' || /hindi/i.test(v.name || '')) && v.type === 'Teaser') ||
-            videos.find(v => v.type === 'Teaser') ||
-            videos[0];
-
-          if (pickedTrailer) {
-            await playExactTrailerKey(pickedTrailer.key, `🎬 ${currentMovie.title} — Official Trailer`);
-            return;
-          }
-        } catch (e) {}
-      }
-
-      player.style.display = 'none';
-      statusMsg.innerText = `⚠️ দুঃখিত! "${currentMovie.title}" মুভিটির ট্রেলার পাওয়া যায়নি। তবে নিচ থেকে ফুল মুভি দেখতে পারবেন।`;
-    }
-
-    function scrollToDownload() {
-      document.getElementById('downloadSectionBox').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    async function selectCategory(cat, event) {
-      if (event) event.stopPropagation();
-      activeCategory = cat;
-      document.getElementById('dropdownMenu').style.display = 'none';
-      selectCategoryPill(cat);
-
-      if (cat === 'All') {
-        goHome();
-        return;
-      }
-
-      document.getElementById('heroBannerSection').style.display = 'none';
-      document.getElementById('homeSectionsContainer').style.display = 'none';
-      document.getElementById('fullListViewBlock').style.display = 'block';
-      document.getElementById('fullViewTitle').innerText = `${cat} Collections`;
-      fullListPage = 1;
-
-      const cLower = cat.toLowerCase();
-      let localMatches = [];
-
-      if (cLower === 'trending') {
-        localMatches = allMovies.filter(m => (m.trending || m.pinned) && !isAdultMovie(m));
-      } else if (cLower === 'series') {
-        localMatches = allMovies.filter(m => m.isSeries && !isAdultMovie(m));
-      } else if (cLower === '18+ adult') {
-        localMatches = allMovies.filter(m => isAdultMovie(m));
-      } else {
-        localMatches = allMovies.filter(m => {
-          if (isAdultMovie(m)) return false;
-          const hay = `${m.category} ${m.genreText || ''} ${m.details || ''} ${m.badge || ''} ${m.title}`.toLowerCase();
-          return hay.includes(cLower);
-        });
-      }
-
-      const forceBadge = (cLower === 'trending') ? 'FEATURED' : null;
-      fullListCurrentMovies = [...localMatches];
-
-      if (fullListCurrentMovies.length > 0) {
-        renderFullListPage(forceBadge);
-      } else {
-        document.getElementById('fullListGrid').innerHTML = '<p style="grid-column: span 3; text-align: center; color: #94a3b8; padding: 40px;">লোড হচ্ছে... ⏳</p>';
-        document.getElementById('fullListPaginationBar').style.display = 'none';
-      }
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-
-      if (localMatches.length < itemsPerPage) {
-        const externalItems = await fetchTmdbForCategory(cat);
-        if (activeCategory.toLowerCase() !== cLower) return;
-
-        const existingKeys = new Set(
-          localMatches.map(m => m.tmdbId ? `tmdb_${m.tmdbId}` : `t_${normStr(cleanTitleForSearch(m.title))}`)
-        );
-
-        const uniqueExternal = [];
-        for (const ext of externalItems) {
-          const k1 = ext.tmdbId ? `tmdb_${ext.tmdbId}` : '';
-          const k2 = `t_${normStr(cleanTitleForSearch(ext.title))}`;
-          if ((k1 && existingKeys.has(k1)) || existingKeys.has(k2)) continue;
-          if (k1) existingKeys.add(k1);
-          existingKeys.add(k2);
-          uniqueExternal.push(ext);
-        }
-
-        fullListCurrentMovies = [...localMatches, ...uniqueExternal];
-        renderFullListPage(forceBadge);
-      }
-    }
-
-    function selectCategoryPill(cat) {
-      document.querySelectorAll('.pill').forEach(pill => {
-        if (pill.innerText.trim().toLowerCase() === cat.toLowerCase()) pill.classList.add('active');
-        else pill.classList.remove('active');
-      });
-    }
-
-    function toggleMenu(event) {
-      if (event) event.stopPropagation();
-      const menu = document.getElementById('dropdownMenu');
-      menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
-    }
-
-    document.addEventListener('click', () => {
-      const menu = document.getElementById('dropdownMenu');
-      if (menu) menu.style.display = 'none';
-    });
-
-    function checkDirectMovieLink() {
-      const movieId = urlParams.get('id') || localStorage.getItem('last_opened_id');
-      if (movieId) {
-        const found = allMovies.find(m => m.id == movieId);
-        if (found) openCineDetail(parseInt(movieId));
-      }
-    }
-
-    function copyMovieShareLink() {
-      if (!currentMovie) return;
-      const shareUrl = window.location.origin + window.location.pathname + '?id=' + currentMovie.id;
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(shareUrl).then(() => alert("✅ Link copied:\n\n" + shareUrl));
-      } else {
-        prompt("Copy this share link:", shareUrl);
-      }
-    }
-
-    function startVoiceSearch() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        alert("Your browser does not support voice search.");
-        return;
-      }
-      const recognition = new SpeechRecognition();
-      recognition.lang = 'en-US';
-      recognition.start();
-      const input = document.getElementById('searchInput');
-      input.placeholder = "Listening... 🎙️";
-      recognition.onresult = function(event) {
-        input.value = event.results[0][0].transcript;
-        toggleClearBtn();
-        handleSearch();
-      };
-    }
-
-    function openNotificationNotice() {
-      alert("🔔 CineVibeBD Notice:\n\nনতুন মুভি এবং সিরিজ আপডেট করা হচ্ছে!");
-    }
-
-    function openRequestModal() {
-      document.getElementById('reqModal').style.display = 'flex';
-    }
-
-    function closeRequestModal() {
-      document.getElementById('reqModal').style.display = 'none';
-    }
-
-    async function submitMovieRequest() {
-      const input = document.getElementById('reqMovieInput');
-      const movieName = input.value.trim();
-      if (!movieName) {
-        alert("দয়া করে মুভির নাম লিখুন!");
-        return;
-      }
-
-      recordUserSearchQuery(movieName);
-
-      let posterLink = "N/A";
-      try {
-        const res = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(movieName)}`);
-        const data = await res.json();
-        if (data.results && data.results[0] && data.results[0].poster_path) {
-          posterLink = `https://image.tmdb.org/t/p/w500${data.results[0].poster_path}`;
-        }
-      } catch(e) {}
-
-      try {
-        fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
-          method: "POST",
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            Subject: `🚨 মুভি রিকোয়েস্ট: ${movieName}`,
-            "মুভির নাম": movieName,
-            "পোস্টার লিংক": posterLink,
-            "তারিখ ও সময়": new Date().toLocaleString()
-          })
-        });
-      } catch (e) {}
-
-      closeRequestModal();
-      input.value = '';
-      alert(`✅ ধন্যবাদ! আপনার "${movieName}" মুভির রিকোয়েস্ট পোস্টার ছবি সহ সফলভাবে এডমিনের কাছে পৌঁছেছে।`);
-    }
-
-    fetchMoviesFromSheet();
+    })();
   </script>
 
-  <!-- Social Bar Ad (Loads after main content for smooth UX) -->
-  <script data-cfasync="false" src="https://bancadeltempoidea.org/14/3c12a21d984165afb2e8c2dc456ef1d8"></script>
+  <!-- এখানে আপনার Adsterra Social Bar কোড পেস্ট করুন -->
 </body>
-  </html>
+</html>
