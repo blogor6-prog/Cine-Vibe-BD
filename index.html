@@ -3,265 +3,377 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>CineVibeEN — Free Movies, Netflix & Streaming Hub</title>
-  <meta name="theme-color" content="#050507">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <title>IMDb Style — Ratings, Reviews, Celebrities & Trailers</title>
+  <meta name="theme-color" content="#000000">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg:#06070a; --card:#12131c; --glass:rgba(18,19,28,0.82);
-      --border:rgba(255,255,255,0.1); --red:#e50914; --green:#22c55e;
-      --gold:#facc15; --blue:#00a8e1; --muted:#9ca3af;
+      --bg:#000000; --sec:#121212; --card:#1a1a1a; --card2:#242424;
+      --border:rgba(255,255,255,0.12); --gold:#f5c518; --blue:#5799ef;
+      --green:#22c55e; --red:#e50914; --muted:#b3b3b3;
     }
-    * { box-sizing:border-box; margin:0; padding:0; font-family:'Inter', sans-serif; -webkit-tap-highlight-color:transparent; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Roboto', sans-serif; -webkit-tap-highlight-color:transparent; }
     body { background:var(--bg); color:#fff; padding-bottom:65px; min-height:100vh; overflow-x:hidden; }
 
-    /* Top Bar */
+    /* IMDb Top Bar */
     .topbar {
-      position:sticky; top:0; z-index:200;
-      background:rgba(6,7,10,0.88); backdrop-filter:blur(14px);
-      border-bottom:1px solid var(--border); padding:10px 14px;
-      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      position:sticky; top:0; z-index:200; background:#121212;
+      border-bottom:1px solid var(--border); padding:8px 12px;
+      display:flex; align-items:center; gap:8px;
     }
-    .logo { font-size:19px; font-weight:900; letter-spacing:-0.5px; display:flex; align-items:center; gap:6px; cursor:pointer; }
-    .logo-n { background:var(--red); color:#fff; width:24px; height:24px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; font-size:15px; font-weight:900; box-shadow:0 2px 10px rgba(229,9,20,0.6); }
-    .logo span { color:var(--red); }
-    .search-box { flex:1; max-width:300px; }
-    .search-box input { width:100%; padding:8px 14px; border-radius:999px; border:1px solid var(--border); background:#141622; color:#fff; font-size:12.5px; outline:none; }
-    .search-box input:focus { border-color:var(--red); }
+    .imdb-logo { background:var(--gold); color:#000; font-weight:900; font-size:15px; padding:4px 8px; border-radius:4px; letter-spacing:-0.5px; cursor:pointer; flex-shrink:0; }
+    .search-bar { flex:1; display:flex; background:#fff; border-radius:5px; overflow:hidden; }
+    .search-bar input { width:100%; border:none; padding:7px 10px; font-size:13px; color:#000; outline:none; }
+    .search-bar button { background:#fff; border:none; padding:0 10px; cursor:pointer; font-size:14px; }
+    .wl-nav { background:transparent; border:1px solid var(--border); color:#fff; padding:6px 9px; border-radius:5px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; }
 
-    /* Hero Spotlight Banner */
-    .hero { position:relative; width:100%; height:285px; overflow:hidden; display:flex; align-items:flex-end; background:#0d0e14; cursor:pointer; }
-    .hero-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(0.75); transition:transform 0.4s; }
-    .hero::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,7,10,0.2) 0%, rgba(6,7,10,0.65) 55%, #06070a 100%); }
-    .hero-content { position:relative; z-index:2; width:100%; max-width:1050px; margin:0 auto; padding:16px 14px; }
-    .hero-badge { display:inline-flex; align-items:center; gap:5px; background:rgba(229,9,20,0.92); color:#fff; font-size:10.5px; font-weight:900; padding:3px 9px; border-radius:5px; letter-spacing:0.5px; margin-bottom:7px; }
-    .hero-title { font-size:22px; font-weight:900; line-height:1.15; margin-bottom:5px; text-shadow:0 2px 12px rgba(0,0,0,0.9); }
-    .hero-meta { font-size:12px; color:#d1d5db; margin-bottom:10px; }
-    .hero-btns { display:flex; gap:8px; }
-    .h-btn-play { background:#fff; color:#000; border:none; padding:9px 18px; border-radius:8px; font-size:13px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
-    .h-btn-info { background:rgba(255,255,255,0.18); backdrop-filter:blur(8px); color:#fff; border:1px solid rgba(255,255,255,0.2); padding:9px 15px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; }
+    .notice-bar { display:none; background:linear-gradient(90deg,#f5c518,#eab308); color:#000; font-size:12px; font-weight:700; text-align:center; padding:6px 10px; }
 
-    /* Provider / Category Strip */
-    .cats { display:flex; gap:8px; overflow-x:auto; padding:12px 14px 6px; scrollbar-width:none; max-width:1050px; margin:0 auto; }
+    /* IMDb Hero + Up Next */
+    .hero-wrap { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr; gap:10px; padding:10px 12px; }
+    @media(min-width:768px){ .hero-wrap { grid-template-columns:2fr 1fr; } }
+    .hero { position:relative; aspect-ratio:16/9; max-height:360px; width:100%; border-radius:8px; overflow:hidden; background:#111; cursor:pointer; }
+    .hero-bg { width:100%; height:100%; object-fit:cover; filter:brightness(0.75); }
+    .hero::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 35%, rgba(0,0,0,0.95) 100%); }
+    .hero-bottom { position:absolute; bottom:12px; left:12px; right:12px; z-index:2; display:flex; align-items:flex-end; gap:12px; }
+    .hero-poster { width:72px; height:108px; object-fit:cover; border-radius:4px; border:1px solid rgba(255,255,255,0.3); flex-shrink:0; }
+    .hero-play-btn { width:44px; height:44px; border-radius:50%; background:rgba(0,0,0,0.7); border:2px solid #fff; color:#fff; font-size:16px; display:inline-flex; align-items:center; justify-content:center; margin-bottom:6px; }
+    .hero-title { font-size:18px; font-weight:700; line-height:1.2; }
+    .hero-sub { font-size:12px; color:var(--muted); margin-top:3px; }
+
+    .up-next { background:var(--sec); border-radius:8px; padding:10px; border:1px solid var(--border); }
+    .up-next h3 { color:var(--gold); font-size:14px; font-weight:700; margin-bottom:8px; }
+    .up-item { display:flex; gap:10px; align-items:center; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.06); cursor:pointer; }
+    .up-item:last-child { border-bottom:none; }
+    .up-item img { width:42px; height:62px; object-fit:cover; border-radius:4px; }
+
+    /* Categories */
+    .cats { display:flex; gap:8px; overflow-x:auto; padding:6px 12px 10px; max-width:1100px; margin:0 auto; scrollbar-width:none; }
     .cats::-webkit-scrollbar { display:none; }
-    .cat-pill { background:var(--card); border:1px solid var(--border); color:#e5e7eb; padding:8px 14px; border-radius:999px; font-size:12px; font-weight:800; white-space:nowrap; cursor:pointer; display:inline-flex; align-items:center; gap:6px; transition:0.15s; }
-    .cat-pill.active { background:#fff; color:#000; border-color:#fff; }
-    .cat-pill.free.active { background:linear-gradient(135deg,#22c55e,#16a34a); color:#050507; border-color:transparent; }
-    .cat-pill.netflix.active { background:var(--red); color:#fff; border-color:var(--red); }
-    .cat-pill.prime.active { background:var(--blue); color:#fff; border-color:var(--blue); }
-    .n-dot { background:var(--red); color:#fff; font-size:10px; font-weight:900; width:16px; height:16px; border-radius:4px; display:inline-flex; align-items:center; justify-content:center; }
+    .cat-pill { background:var(--card); border:1px solid var(--border); color:#fff; padding:6px 13px; border-radius:999px; font-size:12px; font-weight:700; white-space:nowrap; cursor:pointer; }
+    .cat-pill.active { background:var(--gold); color:#000; border-color:var(--gold); }
 
-    /* Ad Slot */
-    .ad-slot { max-width:1050px; margin:8px auto 12px; padding:0 14px; }
-    .ad-box { background:#0c0d14; border:1px dashed rgba(255,255,255,0.14); border-radius:12px; padding:10px; min-height:58px; display:flex; align-items:center; justify-content:center; color:#9ca3af; font-size:12px; text-align:center; }
+    /* Ad Container */
+    .ad-wrap { max-width:1100px; margin:6px auto 12px; padding:0 12px; text-align:center; }
+    .ad-inner { background:var(--sec); border-radius:6px; overflow:hidden; min-height:10px; }
 
-    /* Movie Grid */
-    .container { max-width:1050px; margin:0 auto; padding:0 14px; }
-    .section-title { font-size:15.5px; font-weight:800; margin-bottom:11px; color:#f9fafb; display:flex; justify-content:space-between; align-items:center; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(142px, 1fr)); gap:12px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; cursor:pointer; position:relative; transition:transform 0.16s, border-color 0.16s; }
-    .card:active { transform:scale(0.96); }
-    .card img { width:100%; aspect-ratio:2/3; object-fit:cover; display:block; background:#191b26; }
+    /* Section Headings */
+    .container { max-width:1100px; margin:0 auto; padding:0 12px; }
+    .sec-head { margin:18px 0 10px; display:flex; justify-content:space-between; align-items:center; }
+    .sec-title { font-size:18px; font-weight:700; border-left:4px solid var(--gold); padding-left:9px; }
+    .sec-sub { font-size:12px; color:var(--blue); font-weight:500; }
 
-    /* Corner Logos & Badges */
-    .brand-corner { position:absolute; top:7px; left:7px; z-index:3; display:flex; gap:4px; align-items:center; }
-    .n-corner { background:var(--red); color:#fff; font-weight:900; font-size:11px; width:20px; height:20px; border-radius:5px; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,0.7); }
-    .p-corner { background:var(--blue); color:#fff; font-weight:900; font-size:9.5px; padding:3px 6px; border-radius:5px; box-shadow:0 2px 8px rgba(0,0,0,0.7); }
-    .f-corner { background:var(--green); color:#050507; font-weight:900; font-size:9.5px; padding:3px 6px; border-radius:5px; box-shadow:0 2px 8px rgba(0,0,0,0.7); }
-    .rate-badge { position:absolute; top:7px; right:7px; z-index:3; background:rgba(0,0,0,0.82); backdrop-filter:blur(4px); color:var(--gold); font-size:10.5px; font-weight:800; padding:3px 6px; border-radius:6px; }
+    /* Signature IMDb Cards */
+    .h-scroll { display:flex; gap:11px; overflow-x:auto; padding-bottom:10px; scrollbar-width:none; }
+    .h-scroll::-webkit-scrollbar { display:none; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(145px, 1fr)); gap:11px; }
 
-    .unlock-overlay { position:absolute; inset:0; z-index:4; background:rgba(6,7,10,0.78); backdrop-filter:blur(3px); display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:10px; }
-    .card.unlocked .unlock-overlay { display:flex; }
-    .unlock-pill { background:linear-gradient(135deg,#22c55e,#16a34a); color:#050507; font-size:11.5px; font-weight:900; padding:8px 13px; border-radius:999px; box-shadow:0 4px 16px rgba(34,197,94,0.5); }
+    .imdb-card { background:var(--card); border-radius:6px; overflow:hidden; display:flex; flex-direction:column; cursor:pointer; position:relative; min-width:142px; border:1px solid rgba(255,255,255,0.06); }
+    .poster-box { position:relative; width:100%; aspect-ratio:2/3; background:#222; }
+    .poster-box img { width:100%; height:100%; object-fit:cover; display:block; }
+    .ribbon { position:absolute; top:0; left:0; z-index:3; width:30px; height:38px; background:rgba(18,18,18,0.85); color:#fff; font-size:17px; font-weight:700; display:flex; align-items:center; justify-content:center; clip-path:polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); border-top:1px solid rgba(255,255,255,0.2); }
+    .ribbon.saved { background:var(--gold); color:#000; }
+    .c-badge { position:absolute; top:6px; right:6px; z-index:2; background:var(--gold); color:#000; font-size:9.5px; font-weight:900; padding:2px 6px; border-radius:3px; }
+    .unlock-mask { position:absolute; inset:0; z-index:4; background:rgba(0,0,0,0.82); display:none; align-items:center; justify-content:center; text-align:center; padding:6px; }
+    .imdb-card.unlocked .unlock-mask { display:flex; }
+    .unlock-tag { background:var(--green); color:#000; font-size:11px; font-weight:900; padding:6px 10px; border-radius:999px; }
 
-    .card-info { padding:8px 9px; }
-    .card-title { font-size:12.5px; font-weight:700; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .card-year { font-size:11px; color:var(--muted); margin-top:2px; }
+    .card-info { padding:8px; flex:1; display:flex; flex-direction:column; justify-content:space-between; }
+    .rate-row { display:flex; align-items:center; justify-content:space-between; font-size:12.5px; margin-bottom:4px; }
+    .star-y { color:var(--gold); font-weight:700; }
+    .rate-btn { color:var(--blue); font-size:13px; padding:2px 5px; border-radius:4px; }
+    .c-title { font-size:13px; font-weight:500; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-bottom:8px; }
+    .c-actions { display:flex; flex-direction:column; gap:5px; }
+    .btn-wl-sm { width:100%; background:var(--card2); border:none; color:var(--blue); padding:6px; border-radius:4px; font-size:11.5px; font-weight:700; cursor:pointer; }
+    .btn-tr-sm { width:100%; background:transparent; border:none; color:#fff; padding:4px; font-size:11.5px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:4px; }
+
+    /* Celebrities Strip */
+    .celeb-item { width:92px; flex-shrink:0; text-align:center; cursor:pointer; }
+    .celeb-item img { width:84px; height:84px; border-radius:50%; object-fit:cover; border:2px solid var(--border); background:#222; }
+    .celeb-item p { font-size:12px; font-weight:500; margin-top:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+    /* Box Office List */
+    .bo-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:8px; }
+    .bo-row { display:flex; align-items:center; gap:10px; background:var(--sec); padding:9px 10px; border-radius:6px; border-left:3px solid var(--gold); cursor:pointer; }
+    .bo-num { font-size:16px; font-weight:900; color:var(--gold); width:20px; text-align:center; }
+    .bo-row img { width:36px; height:52px; object-fit:cover; border-radius:3px; }
 
     /* Detail View */
-    #detailView { display:none; max-width:860px; margin:0 auto; padding:12px 14px 40px; animation:fadeIn 0.2s ease; }
-    @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
-    .back-btn { background:#181a24; border:1px solid var(--border); color:#fff; padding:8px 15px; border-radius:999px; font-size:12.5px; font-weight:800; cursor:pointer; margin-bottom:12px; display:inline-flex; align-items:center; gap:6px; }
-    .trailer-box { width:100%; aspect-ratio:16/9; background:#000; border-radius:14px; overflow:hidden; border:1px solid var(--border); margin-bottom:14px; box-shadow:0 10px 30px rgba(0,0,0,0.6); }
-    .detail-head { display:flex; gap:14px; margin-bottom:14px; }
-    .detail-poster { width:112px; height:168px; border-radius:10px; object-fit:cover; flex-shrink:0; border:1px solid var(--border); }
-    .detail-meta h2 { font-size:19px; font-weight:900; line-height:1.22; margin-bottom:7px; }
-    .meta-box { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:12.5px; line-height:1.65; color:#d1d5db; }
+    #detailView { display:none; max-width:920px; margin:0 auto; padding:12px 12px 50px; }
+    .back-bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+    .back-btn { background:var(--card2); border:none; color:#fff; padding:7px 14px; border-radius:5px; font-size:12.5px; font-weight:700; cursor:pointer; }
+    .d-title { font-size:24px; font-weight:700; line-height:1.18; }
+    .d-sub { font-size:12.5px; color:var(--muted); margin:4px 0 12px; }
+    .trailer-wrap { width:100%; aspect-ratio:16/9; background:#000; border-radius:8px; overflow:hidden; margin-bottom:12px; border:1px solid var(--border); }
 
-    /* Watch / Streaming Logos Box */
-    .watch-card { background:linear-gradient(135deg,#121420,#16121a); border:1px solid rgba(34,197,94,0.4); border-radius:14px; padding:13px; margin:12px 0; }
-    .watch-title { font-size:13.5px; font-weight:800; color:var(--green); margin-bottom:9px; display:flex; align-items:center; justify-content:space-between; }
-    .prov-logos-wrap { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:11px; }
-    .prov-chip { display:inline-flex; align-items:center; gap:7px; background:#090a10; border:1px solid var(--border); padding:6px 10px; border-radius:10px; font-size:12px; font-weight:700; color:#fff; text-decoration:none; }
-    .prov-chip img { width:26px; height:26px; border-radius:6px; object-fit:cover; }
-    .prov-chip.free-chip { border-color:var(--green); background:rgba(34,197,94,0.12); }
+    .d-overview-row { display:flex; gap:12px; margin-bottom:14px; }
+    .d-poster { width:100px; height:150px; object-fit:cover; border-radius:5px; flex-shrink:0; }
+    .genre-pills { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+    .g-pill { border:1px solid rgba(255,255,255,0.3); padding:3px 10px; border-radius:999px; font-size:11.5px; }
+    .plot { font-size:13px; line-height:1.5; color:#e5e5e5; }
 
-    .watch-now-btn { width:100%; padding:13px; border:none; border-radius:12px; background:linear-gradient(135deg,#e50914,#b91c1c); color:#fff; font-size:14.5px; font-weight:900; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; box-shadow:0 6px 20px rgba(229,9,20,0.4); }
-    .sponsored-bar { display:flex; align-items:center; justify-content:space-between; background:linear-gradient(90deg,#1c1118,#141520); border:1px solid rgba(250,204,21,0.35); border-radius:12px; padding:10px 12px; margin:12px 0 16px; text-decoration:none; color:#fff; }
-    .sp-tag { background:var(--gold); color:#000; font-size:9.5px; font-weight:900; padding:2px 6px; border-radius:4px; }
-    .sp-btn { background:var(--green); color:#050507; font-size:12px; font-weight:900; padding:6px 13px; border-radius:999px; }
+    .imdb-score-bar { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; background:var(--sec); border:1px solid var(--border); border-radius:8px; padding:10px; margin-bottom:12px; text-align:center; }
+    .sb-item small { display:block; font-size:10px; color:var(--muted); font-weight:700; }
+    .sb-item strong { font-size:15px; color:var(--gold); }
 
-    .cast-row { display:flex; gap:12px; overflow-x:auto; padding:6px 0 14px; scrollbar-width:none; }
-    .cast-row::-webkit-scrollbar { display:none; }
-    .cast-item { width:72px; flex-shrink:0; text-align:center; }
-    .cast-item img { width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid var(--border); background:#191b26; }
-    .cast-item p { font-size:11px; color:#d1d5db; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .scenes-row { display:flex; gap:10px; overflow-x:auto; padding-bottom:16px; scrollbar-width:none; }
-    .scenes-row img { height:128px; border-radius:10px; object-fit:cover; border:1px solid var(--border); }
-    .load-more { width:100%; margin-top:16px; padding:12px; border-radius:999px; background:var(--card); border:1px solid var(--border); color:#fff; font-weight:800; cursor:pointer; }
+    .btn-imdb-gold { width:100%; background:var(--gold); color:#000; border:none; padding:12px; border-radius:6px; font-size:14px; font-weight:800; cursor:pointer; margin-bottom:10px; display:flex; align-items:center; justify-content:center; gap:6px; text-decoration:none; }
+    .watch-box { background:var(--sec); border:1px solid var(--border); border-radius:8px; padding:12px; margin-bottom:14px; }
+    .prov-list { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 10px; }
+    .prov-chip { display:inline-flex; align-items:center; gap:6px; background:var(--card2); padding:5px 9px; border-radius:5px; font-size:12px; font-weight:700; color:#fff; text-decoration:none; }
+    .prov-chip img { width:22px; height:22px; border-radius:4px; }
+
+    .credits-box { background:var(--sec); border-radius:8px; padding:10px 12px; margin-bottom:14px; font-size:13px; line-height:1.7; }
+    .credits-box div { border-bottom:1px solid rgba(255,255,255,0.08); padding:4px 0; }
+    .credits-box div:last-child { border-bottom:none; }
+    .credits-box b { color:#fff; margin-right:6px; }
+    .credits-box span { color:var(--blue); }
+
+    .review-card { background:var(--sec); border:1px solid var(--border); border-radius:8px; padding:12px; margin-bottom:10px; font-size:12.5px; line-height:1.5; }
+    .review-card .rev-head { display:flex; justify-content:space-between; color:var(--gold); font-weight:700; margin-bottom:5px; }
+
+    .load-more { width:100%; margin-top:14px; padding:11px; border-radius:6px; background:var(--card2); border:1px solid var(--border); color:#fff; font-weight:700; cursor:pointer; }
+
+    /* Modals */
+    .modal-bg { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:900; justify-content:center; align-items:center; padding:14px; }
+    .modal-box { width:100%; max-width:420px; background:var(--sec); border:1px solid var(--border); border-radius:10px; padding:16px; max-height:85vh; overflow-y:auto; }
+    .stars-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:12px 0; }
+    .star-pick { background:var(--card2); border:1px solid var(--border); color:#fff; padding:8px 0; border-radius:6px; font-weight:700; cursor:pointer; }
+    .star-pick.sel { background:var(--gold); color:#000; }
   </style>
 </head>
 <body>
 
-  <!-- Topbar -->
+  <div class="notice-bar" id="noticeBar"></div>
+
+  <!-- IMDb Topbar -->
   <div class="topbar">
-    <div class="logo" onclick="backToHome()">
-      <span class="logo-n">N</span> CineVibe<span>EN</span>
+    <div class="imdb-logo" id="brandLogo" onclick="backToHome()">IMDb</div>
+    <div class="search-bar">
+      <input type="text" id="qInput" placeholder="Search IMDb titles & celebs..." onkeydown="if(event.key==='Enter') searchAll()">
+      <button onclick="searchAll()">🔍</button>
     </div>
-    <div class="search-box">
-      <input type="text" id="qInput" placeholder="Search free & trending movies..." onkeydown="if(event.key==='Enter') searchMovies()">
-    </div>
+    <button class="wl-nav" onclick="openWatchlist()">🔖 <span id="wlCount">0</span></button>
   </div>
 
   <!-- Home View -->
   <div id="homeView">
-    <!-- Hero Banner -->
-    <div class="hero" id="heroBanner" onclick="heroClick()">
-      <img class="hero-bg" id="heroBg" src="" alt="">
-      <div class="hero-content">
-        <div class="hero-badge" id="heroBadge"><span style="font-weight:900;">N</span> FEATURED TODAY</div>
-        <div class="hero-title" id="heroTitle">Loading Featured Movie...</div>
-        <div class="hero-meta" id="heroMeta">⭐ IMDb • Streaming Now</div>
-        <div class="hero-btns">
-          <button class="h-btn-play">▶ Watch Now</button>
-          <button class="h-btn-info">ℹ Details & Cast</button>
+    <!-- Hero + Up Next -->
+    <div class="hero-wrap" id="heroSection">
+      <div class="hero" onclick="heroClick()">
+        <img class="hero-bg" id="heroBg" src="" alt="">
+        <div class="hero-bottom">
+          <img class="hero-poster" id="heroPoster" src="" alt="">
+          <div>
+            <div class="hero-play-btn">▶</div>
+            <div class="hero-title" id="heroTitle">Loading IMDb...</div>
+            <div class="hero-sub" id="heroSub">Official Trailers & Ratings</div>
+          </div>
         </div>
       </div>
-    </div>
-
-    <!-- Categories -->
-    <div class="cats">
-      <button class="cat-pill free active" onclick="loadCategory('free', this)">🆓 Free Full Movies</button>
-      <button class="cat-pill netflix" onclick="loadCategory('netflix', this)"><span class="n-dot">N</span> Netflix</button>
-      <button class="cat-pill" onclick="loadCategory('trending', this)">🔥 Trending</button>
-      <button class="cat-pill prime" onclick="loadCategory('prime', this)">🔵 Prime Video</button>
-      <button class="cat-pill" onclick="loadCategory('disney', this)">✨ Disney+</button>
-      <button class="cat-pill" onclick="loadCategory('apple', this)">🍏 Apple TV+</button>
-      <button class="cat-pill" onclick="loadCategory('upcoming', this)">📅 Upcoming</button>
-    </div>
-
-    <!-- Adsterra Banner Slot 1 -->
-    <div class="ad-slot">
-      <div class="ad-box" id="topAdSlot">
-        <!-- এখানে চাইলে Adsterra 320x50 / 728x90 Banner কোড বসান -->
-        <span>🎬 Watch Free Legal Movies, Official Trailers & Streaming Guides</span>
+      <div class="up-next">
+        <h3>Up next</h3>
+        <div id="upNextList"></div>
       </div>
     </div>
+
+    <!-- Category Pills -->
+    <div class="cats">
+      <button class="cat-pill active" onclick="loadCategory('trending', this)">🔥 What to Watch</button>
+      <button class="cat-pill" onclick="loadCategory('top_rated', this)">⭐ Top 250</button>
+      <button class="cat-pill" onclick="loadCategory('free', this)">🆓 Free Movies</button>
+      <button class="cat-pill" onclick="loadCategory('netflix', this)">🔴 Netflix</button>
+      <button class="cat-pill" onclick="loadCategory('prime', this)">🔵 Prime Video</button>
+      <button class="cat-pill" onclick="loadCategory('upcoming', this)">📅 Coming Soon</button>
+    </div>
+
+    <!-- Dynamic Ad Slot 1 (CinePatch Admin থেকে কন্ট্রোল হবে) -->
+    <div class="ad-wrap"><div class="ad-inner" id="adSlotTop"></div></div>
 
     <div class="container">
-      <div class="section-title">
-        <span id="gridTitle">🆓 Free Full Movies (Tubi / Pluto / YouTube)</span>
-        <span style="font-size:11px;color:#22c55e;">Auto-Updated</span>
+      <!-- Admin Custom Featured -->
+      <div id="featuredSec" style="display:none;">
+        <div class="sec-head">
+          <h2 class="sec-title">Featured Today</h2>
+          <span class="sec-sub">Editor's Picks</span>
+        </div>
+        <div class="h-scroll" id="featuredScroll"></div>
       </div>
-      <div class="grid" id="movieGrid"></div>
-      <button class="load-more" id="loadMoreBtn" onclick="loadMore()">Load More Movies</button>
+
+      <!-- Fan Favorites / Main List -->
+      <div class="sec-head">
+        <h2 class="sec-title" id="mainGridTitle">Fan favorites</h2>
+        <span class="sec-sub">IMDb Charts</span>
+      </div>
+      <div class="grid" id="mainGrid"></div>
+      <button class="load-more" id="loadMoreBtn" onclick="loadMore()">More Titles</button>
+
+      <!-- Popular Celebrities -->
+      <div id="celebSection">
+        <div class="sec-head">
+          <h2 class="sec-title">Most popular celebrities</h2>
+          <span class="sec-sub">STARmeter</span>
+        </div>
+        <div class="h-scroll" id="celebScroll"></div>
+      </div>
+
+      <!-- Top Box Office -->
+      <div id="boxOfficeSection">
+        <div class="sec-head">
+          <h2 class="sec-title">Top box office (US)</h2>
+          <span class="sec-sub">Weekend</span>
+        </div>
+        <div class="bo-grid" id="boxOfficeGrid"></div>
+      </div>
     </div>
   </div>
 
-  <!-- Detail View -->
+  <!-- IMDb Movie Detail View -->
   <div id="detailView">
-    <button class="back-btn" onclick="backToHome()">⬅ Back to Movies</button>
-    <div class="trailer-box" id="trailerBox"></div>
+    <div class="back-bar">
+      <button class="back-btn" onclick="backToHome()">⬅ Back</button>
+      <button class="wl-nav" id="dWlBtn" onclick="toggleDetailWl()">+ Watchlist</button>
+    </div>
 
-    <div class="detail-head">
-      <img class="detail-poster" id="dPoster" src="" alt="">
-      <div class="detail-meta" style="flex:1; min-width:0;">
-        <h2 id="dTitle"></h2>
-        <div class="meta-box" id="dMeta"></div>
+    <h1 class="d-title" id="dTitle"></h1>
+    <div class="d-sub" id="dSub"></div>
+    <div class="trailer-wrap" id="trailerBox"></div>
+
+    <div class="imdb-score-bar">
+      <div class="sb-item"><small>IMDb RATING</small><strong id="scImdb">★ 8.2/10</strong></div>
+      <div class="sb-item" onclick="openRateModal()" style="cursor:pointer;"><small>YOUR RATING</small><strong id="scUser" style="color:var(--blue);">☆ Rate</strong></div>
+      <div class="sb-item"><small>POPULARITY</small><strong id="scPop" style="color:var(--green);">TOP 10</strong></div>
+    </div>
+
+    <div class="d-overview-row">
+      <img class="d-poster" id="dPoster" src="" alt="">
+      <div style="flex:1;min-width:0;">
+        <div class="genre-pills" id="dGenres"></div>
+        <p class="plot" id="dPlot"></p>
       </div>
     </div>
 
-    <!-- Adsterra Banner Slot 2 -->
-    <div class="ad-slot" style="padding:0; margin:10px 0;">
-      <div class="ad-box">
-        <!-- এখানে Adsterra 320x50 Banner কোড বসান -->
-        <span>⚡ Streaming Verified in HD</span>
-      </div>
+    <!-- Dynamic Ad Slot 2 (Detail Page) -->
+    <div class="ad-wrap" style="padding:0;"><div class="ad-inner" id="adSlotMid"></div></div>
+
+    <button class="btn-imdb-gold" id="dBigWlBtn" onclick="toggleDetailWl()">+ Add to Watchlist</button>
+
+    <div class="watch-box">
+      <b style="font-size:13.5px;color:var(--gold);">📺 Where to watch</b>
+      <div class="prov-list" id="provList"></div>
+      <a class="btn-imdb-gold" id="watchDirectBtn" href="#" target="_blank" rel="nofollow" style="background:#fff;margin-bottom:0;">▶ Watch Official / Free Stream ➔</a>
     </div>
 
-    <!-- Streaming & Watch Box with Real Logos -->
-    <div class="watch-card">
-      <div class="watch-title">
-        <span>📺 Where to Watch / Stream</span>
-        <span style="font-size:11px;color:#d1d5db;">USA Verified</span>
-      </div>
-      <div class="prov-logos-wrap" id="provLogosWrap">
-        <span style="font-size:12px;color:#9ca3af;">Loading platforms...</span>
-      </div>
-      <a class="watch-now-btn" id="watchNowLink" href="#" target="_blank" rel="nofollow">
-        ▶ Watch Movie on Official Platform ➔
-      </a>
-    </div>
+    <div class="credits-box" id="creditsBox"></div>
 
-    <!-- Sponsored Direct Link Bar -->
-    <a class="sponsored-bar" id="sponsoredDirectLink" href="#" target="_blank" rel="nofollow">
-      <div>
-        <span class="sp-tag">SPONSORED</span>
-        <div style="font-size:12.5px;font-weight:700;margin-top:3px;">🎁 Unlock Fast HD Streaming Deals & Offers</div>
-      </div>
-      <span class="sp-btn">Open ➔</span>
-    </a>
+    <div class="sec-head"><h2 class="sec-title">Top cast</h2></div>
+    <div class="h-scroll" id="castScroll"></div>
 
-    <div class="section-title">🎭 Top Cast & Actors</div>
-    <div class="cast-row" id="castRow"></div>
+    <div class="sec-head"><h2 class="sec-title">Details & Box Office</h2></div>
+    <div class="credits-box" id="boxOfficeDetails"></div>
 
-    <div class="section-title">📸 Movie Scenes</div>
-    <div class="scenes-row" id="scenesRow"></div>
+    <div class="sec-head"><h2 class="sec-title">User reviews</h2></div>
+    <div id="reviewsList"></div>
 
-    <div class="section-title" style="margin-top:10px;">🔥 More Like This</div>
+    <div class="sec-head"><h2 class="sec-title">More like this</h2></div>
     <div class="grid" id="similarGrid"></div>
   </div>
 
+  <!-- Rate Modal -->
+  <div class="modal-bg" id="rateModal" onclick="if(event.target===this) this.style.display='none'">
+    <div class="modal-box" style="text-align:center;">
+      <h3 style="color:var(--gold);margin-bottom:4px;">Rate This Title</h3>
+      <p id="rateTitle" style="font-size:13px;color:var(--muted);"></p>
+      <div class="stars-grid" id="starsGrid"></div>
+      <button class="btn-imdb-gold" onclick="saveUserRating()">Rate</button>
+    </div>
+  </div>
+
+  <!-- Celebrity Modal -->
+  <div class="modal-bg" id="celebModal" onclick="if(event.target===this) this.style.display='none'">
+    <div class="modal-box" id="celebModalBody"></div>
+  </div>
+
+  <!-- Social Bar / Popunder Container -->
+  <div id="adSlotGlobal"></div>
+
   <script>
-    // =================================================================
-    // ⚙️ শুধু নিচের ১টি জায়গায় আপনার Adsterra Direct Link বসান:
-    // =================================================================
-    const ADSTERRA_DIRECT_LINK = 'https://www.google.com'; // <-- এখানে আপনার Adsterra Direct Link দিন!
-    const MAX_AD_CLICKS_PER_VISIT = 2; // প্রতি ভিজিটরে সর্বোচ্চ ২ বার অ্যাড ওপেন হবে
-    // =================================================================
-
     const TMDB_KEY = '8265bd1679663a7ea12ac168da84d2e8';
-    let currentCat = 'free';
-    let currentPage = 1;
-    let currentMovies = [];
-    let heroMovieId = null;
-    let navDepth = 0; // ফোনের ব্যাক বাটন ট্র্যাক করার জন্য
+    const GENRES = { 28:'Action',12:'Adventure',16:'Animation',35:'Comedy',80:'Crime',18:'Drama',14:'Fantasy',27:'Horror',9648:'Mystery',10749:'Romance',878:'Sci-Fi',53:'Thriller' };
 
-    document.getElementById('sponsoredDirectLink').href = ADSTERRA_DIRECT_LINK;
+    let siteData = {
+      settings: { logoText:'IMDb', notice:'', showCelebs:true, showBoxOffice:true },
+      ads: { directLink:'', maxClicks:2, enableDirect:true, bannerTop:'', bannerMid:'', globalScript:'' },
+      movies: []
+    };
+    let currentCat = 'trending', currentPage = 1, currentMovies = [], heroItem = null, currentDetail = null, navDepth = 0;
+    let watchlist = JSON.parse(localStorage.getItem('imdb_wl') || '[]');
+    let userRatings = JSON.parse(localStorage.getItem('imdb_ratings') || '{}');
+    let pendingRateVal = 8;
 
-    /* === ফোনের Hardware/Swipe Back বাটন সাপোর্ট === */
-    window.addEventListener('popstate', (e) => {
-      if (e.state && e.state.view === 'detail' && e.state.id) {
-        renderMovieDetail(e.state.id);
-      } else {
-        showHomeOnly();
+    document.getElementById('wlCount').innerText = watchlist.length;
+
+    /* === Dynamic Script Executor (Adsterra কোড চালানোর জন্য) === */
+    function injectAdHtml(el, html) {
+      if (!el || !html) return;
+      el.innerHTML = '';
+      const tpl = document.createElement('template');
+      tpl.innerHTML = html.trim();
+      tpl.content.childNodes.forEach(node => {
+        if (node.nodeName === 'SCRIPT') {
+          const s = document.createElement('script');
+          [...node.attributes].forEach(a => s.setAttribute(a.name, a.value));
+          if (node.textContent) s.textContent = node.textContent;
+          el.appendChild(s);
+        } else { el.appendChild(node.cloneNode(true)); }
+      });
+    }
+
+    async function loadSitePatchData() {
+      try {
+        const res = await fetch(`./site-data.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) siteData = { ...siteData, ...(await res.json()) };
+        else throw new Error('no json');
+      } catch {
+        const local = localStorage.getItem('cinepatch_site_data');
+        if (local) try { siteData = { ...siteData, ...JSON.parse(local) }; } catch {}
       }
+
+      // Apply CinePatch Settings & Ads
+      const st = siteData.settings || {};
+      document.getElementById('brandLogo').innerText = st.logoText || 'IMDb';
+      if (st.notice) {
+        const nb = document.getElementById('noticeBar');
+        nb.innerText = st.notice; nb.style.display = 'block';
+      }
+      document.getElementById('celebSection').style.display = st.showCelebs === false ? 'none' : 'block';
+      document.getElementById('boxOfficeSection').style.display = st.showBoxOffice === false ? 'none' : 'block';
+
+      const ads = siteData.ads || {};
+      if (ads.bannerTop) injectAdHtml(document.getElementById('adSlotTop'), ads.bannerTop);
+      if (ads.bannerMid) injectAdHtml(document.getElementById('adSlotMid'), ads.bannerMid);
+      if (ads.globalScript) injectAdHtml(document.getElementById('adSlotGlobal'), ads.globalScript);
+
+      if (Array.isArray(siteData.movies) && siteData.movies.length > 0) {
+        document.getElementById('featuredSec').style.display = 'block';
+        renderCards(siteData.movies, 'featuredScroll');
+      }
+    }
+
+    /* === Phone Back Navigation === */
+    window.addEventListener('popstate', (e) => {
+      if (e.state && e.state.view === 'detail') openDetail(e.state.item);
+      else showHomeOnly();
     });
 
-    function navigateToMovie(id) {
+    function goDetail(item) {
       navDepth++;
-      history.pushState({ view: 'detail', id }, '', `?id=${id}`);
-      renderMovieDetail(id);
+      history.pushState({ view:'detail', item }, '', item.tmdbId ? `?id=${item.tmdbId}` : `?custom=${item.id}`);
+      openDetail(item);
     }
 
     function backToHome() {
-      if (navDepth > 0) {
-        navDepth--;
-        history.back();
-      } else {
-        history.replaceState({ view: 'home' }, '', window.location.pathname);
-        showHomeOnly();
-      }
+      if (navDepth > 0) { navDepth--; history.back(); }
+      else { history.replaceState({ view:'home' }, '', window.location.pathname); showHomeOnly(); }
     }
 
     function showHomeOnly() {
@@ -271,196 +383,312 @@
       window.scrollTo(0, 0);
     }
 
-    /* === ২-ক্লিক স্মার্ট অ্যাড সিস্টেম === */
-    function handleMovieClick(movieId, cardEl) {
-      const adClicks = Number(sessionStorage.getItem('cv_ad_clicks') || '0');
-      const unlocked = sessionStorage.getItem('cv_unlock_' + movieId) === '1';
+    /* === 2-Click Smart Ad Unlock === */
+    function handleCardClick(item, cardEl, ev) {
+      if (ev && (ev.target.closest('.ribbon') || ev.target.closest('.btn-wl-sm') || ev.target.closest('.rate-btn'))) return;
+      const ads = siteData.ads || {};
+      const key = String(item.tmdbId || item.id);
+      const clicks = Number(sessionStorage.getItem('imdb_ad_clicks') || '0');
+      const maxC = Number(ads.maxClicks || 2);
+      const unlocked = sessionStorage.getItem('imdb_unlock_' + key) === '1';
 
-      if (!unlocked && adClicks < MAX_AD_CLICKS_PER_VISIT && ADSTERRA_DIRECT_LINK && !ADSTERRA_DIRECT_LINK.includes('google.com')) {
-        sessionStorage.setItem('cv_unlock_' + movieId, '1');
-        sessionStorage.setItem('cv_ad_clicks', String(adClicks + 1));
+      if (ads.enableDirect !== false && ads.directLink && !unlocked && clicks < maxC) {
+        sessionStorage.setItem('imdb_unlock_' + key, '1');
+        sessionStorage.setItem('imdb_ad_clicks', String(clicks + 1));
         if (cardEl) cardEl.classList.add('unlocked');
-        window.open(ADSTERRA_DIRECT_LINK, '_blank');
+        window.open(ads.directLink, '_blank');
         return;
       }
-      navigateToMovie(movieId);
+      goDetail(item);
     }
 
-    function heroClick() {
-      if (heroMovieId) handleMovieClick(heroMovieId, null);
+    function heroClick() { if (heroItem) handleCardClick(heroItem, null); }
+
+    /* === Watchlist & Ratings === */
+    function toggleWl(item, ev) {
+      if (ev) ev.stopPropagation();
+      const key = String(item.tmdbId || item.id);
+      const exists = watchlist.some(w => String(w.tmdbId || w.id) === key);
+      watchlist = exists ? watchlist.filter(w => String(w.tmdbId || w.id) !== key) : [item, ...watchlist];
+      localStorage.setItem('imdb_wl', JSON.stringify(watchlist));
+      document.getElementById('wlCount').innerText = watchlist.length;
+      renderCards(currentMovies, 'mainGrid');
+      if (siteData.movies?.length) renderCards(siteData.movies, 'featuredScroll');
+      updateDetailWl();
     }
 
-    /* === মুভি লোডিং === */
-    async function loadCategory(cat, btnEl) {
+    function toggleDetailWl() { if (currentDetail) toggleWl(currentDetail); }
+    function updateDetailWl() {
+      if (!currentDetail) return;
+      const saved = watchlist.some(w => String(w.tmdbId || w.id) === String(currentDetail.tmdbId || currentDetail.id));
+      document.getElementById('dWlBtn').innerText = saved ? '★ Watchlist' : '+ Watchlist';
+      document.getElementById('dBigWlBtn').innerText = saved ? '✓ In Watchlist' : '+ Add to Watchlist';
+    }
+
+    function openWatchlist() {
+      showHomeOnly();
+      document.getElementById('mainGridTitle').innerText = `My Watchlist (${watchlist.length})`;
+      document.getElementById('loadMoreBtn').style.display = 'none';
+      renderCards(watchlist, 'mainGrid');
+    }
+
+    function openRateModal(item = currentDetail, ev) {
+      if (ev) ev.stopPropagation();
+      if (!item) return;
+      currentDetail = item;
+      document.getElementById('rateTitle').innerText = item.title;
+      pendingRateVal = userRatings[item.tmdbId || item.id] || 8;
+      renderStarsPicker();
+      document.getElementById('rateModal').style.display = 'flex';
+    }
+    function renderStarsPicker() {
+      document.getElementById('starsGrid').innerHTML = [1,2,3,4,5,6,7,8,9,10].map(n =>
+        `<button class="star-pick ${n === pendingRateVal ? 'sel' : ''}" onclick="pendingRateVal=${n};renderStarsPicker()">★ ${n}</button>`
+      ).join('');
+    }
+    function saveUserRating() {
+      const key = currentDetail.tmdbId || currentDetail.id;
+      userRatings[key] = pendingRateVal;
+      localStorage.setItem('imdb_ratings', JSON.stringify(userRatings));
+      document.getElementById('rateModal').style.display = 'none';
+      if (document.getElementById('detailView').style.display === 'block') {
+        document.getElementById('scUser').innerText = `★ ${pendingRateVal}/10`;
+      }
+      renderCards(currentMovies, 'mainGrid');
+    }
+
+    /* === Load TMDB Sections === */
+    async function loadCategory(cat, el) {
       currentCat = cat; currentPage = 1; currentMovies = [];
+      document.getElementById('loadMoreBtn').style.display = 'block';
       document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-
-      const titles = {
-        free: '🆓 Free Full Movies (Tubi / Pluto / YouTube)',
-        netflix: '🔴 Popular on Netflix',
-        trending: '🔥 Trending Worldwide Today',
-        prime: '🔵 Popular on Amazon Prime Video',
-        disney: '✨ Popular on Disney+',
-        apple: '🍏 Popular on Apple TV+',
-        upcoming: '📅 Upcoming Releases'
-      };
-      document.getElementById('gridTitle').innerText = titles[cat] || 'Movies';
+      if (el) el.classList.add('active');
+      const titles = { trending:'Fan favorites', top_rated:'IMDb Top 250', free:'Watch 100% Free', netflix:'Streaming on Netflix', prime:'Prime Video Charts', upcoming:'Coming soon to theaters' };
+      document.getElementById('mainGridTitle').innerText = titles[cat] || 'Movies';
       await fetchMovies(false);
     }
-
     async function loadMore() { currentPage++; await fetchMovies(true); }
 
     async function fetchMovies(append) {
-      let url = `https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_KEY}&watch_region=US&with_watch_monetization_types=free|ads&sort_by=popularity.desc&page=${currentPage}`;
-      if (currentCat === 'netflix') url = `https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_KEY}&watch_region=US&with_watch_providers=8&sort_by=popularity.desc&page=${currentPage}`;
+      let url = `https://api.themoviedb.org/3/trending/movie/day?api_key=${TMDB_KEY}&page=${currentPage}`;
+      if (currentCat === 'top_rated') url = `https://api.themoviedb.org/3/movie/top_rated?api_key=${TMDB_KEY}&page=${currentPage}`;
+      else if (currentCat === 'free') url = `https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_KEY}&watch_region=US&with_watch_monetization_types=free|ads&sort_by=popularity.desc&page=${currentPage}`;
+      else if (currentCat === 'netflix') url = `https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_KEY}&watch_region=US&with_watch_providers=8&sort_by=popularity.desc&page=${currentPage}`;
       else if (currentCat === 'prime') url = `https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_KEY}&watch_region=US&with_watch_providers=9&sort_by=popularity.desc&page=${currentPage}`;
-      else if (currentCat === 'disney') url = `https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_KEY}&watch_region=US&with_watch_providers=337&sort_by=popularity.desc&page=${currentPage}`;
-      else if (currentCat === 'apple') url = `https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_KEY}&watch_region=US&with_watch_providers=350&sort_by=popularity.desc&page=${currentPage}`;
-      else if (currentCat === 'trending') url = `https://api.themoviedb.org/3/trending/movie/day?api_key=${TMDB_KEY}&page=${currentPage}`;
       else if (currentCat === 'upcoming') url = `https://api.themoviedb.org/3/movie/upcoming?api_key=${TMDB_KEY}&region=US&page=${currentPage}`;
 
       const data = await (await fetch(url)).json();
-      const list = (data.results || []).filter(m => m.poster_path);
-      currentMovies = append ? currentMovies.concat(list) : list;
-
-      if (!append && currentMovies.length > 0) updateHero(currentMovies[0]);
-      renderGrid(currentMovies, 'movieGrid');
+      const mapped = (data.results || []).filter(m => m.poster_path).map(m => ({
+        id:m.id, tmdbId:m.id, title:m.title,
+        rating:m.vote_average ? Number(m.vote_average).toFixed(1) : '7.8',
+        poster:`https://image.tmdb.org/t/p/w342${m.poster_path}`,
+        backdrop:`https://image.tmdb.org/t/p/w780${m.backdrop_path || m.poster_path}`,
+        year:(m.release_date||'2026').split('-')[0],
+        genre:(m.genre_ids||[]).map(i=>GENRES[i]).filter(Boolean).slice(0,2).join(', ')||'Movie',
+        badge: currentCat==='free'?'FREE':''
+      }));
+      currentMovies = append ? currentMovies.concat(mapped) : mapped;
+      if (!append && currentMovies.length) {
+        updateHero(siteData.movies?.[0] || currentMovies[0], currentMovies.slice(1, 4));
+      }
+      renderCards(currentMovies, 'mainGrid');
     }
 
-    function updateHero(m) {
-      heroMovieId = m.id;
-      const img = m.backdrop_path || m.poster_path;
-      document.getElementById('heroBg').src = `https://image.tmdb.org/t/p/w780${img}`;
-      document.getElementById('heroTitle').innerText = m.title || 'Featured Movie';
-      const year = (m.release_date || '2026').split('-')[0];
-      const rate = m.vote_average ? Number(m.vote_average).toFixed(1) : '8.0';
-      document.getElementById('heroBadge').innerHTML = currentCat === 'free' ? '🆓 WATCH 100% FREE' : (currentCat === 'prime' ? '🔵 PRIME VIDEO' : '<span>N</span> NETFLIX & STREAMING');
-      document.getElementById('heroMeta').innerText = `⭐ ${rate}/10  •  ${year}  •  HD Streaming Info`;
+    function updateHero(main, upNext) {
+      heroItem = main;
+      document.getElementById('heroBg').src = main.backdrop || main.poster || main.image;
+      document.getElementById('heroPoster').src = main.poster || main.image;
+      document.getElementById('heroTitle').innerText = main.title;
+      document.getElementById('heroSub').innerText = `★ ${main.rating}/10 • Watch Official Trailer`;
+      document.getElementById('upNextList').innerHTML = upNext.map((m, i) => `
+        <div class="up-item" onclick="handleCardClick(currentMovies[${i+1}], this)">
+          <img src="${m.poster}">
+          <div style="min-width:0;">
+            <div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">▶ ${m.title}</div>
+            <div style="font-size:11px;color:var(--muted);">★ ${m.rating} • ${m.year}</div>
+          </div>
+        </div>`).join('');
     }
 
-    async function searchMovies() {
+    async function searchAll() {
       const q = document.getElementById('qInput').value.trim();
-      if (!q) return loadCategory('free', document.querySelector('.cat-pill.free'));
+      if (!q) return loadCategory('trending', document.querySelector('.cat-pill'));
       showHomeOnly();
-      document.getElementById('gridTitle').innerText = `🔍 Search: "${q}"`;
+      document.getElementById('mainGridTitle').innerText = `Results for "${q}"`;
       const data = await (await fetch(`https://api.themoviedb.org/3/search/movie?api_key=${TMDB_KEY}&query=${encodeURIComponent(q)}`)).json();
-      currentMovies = (data.results || []).filter(m => m.poster_path);
-      if (currentMovies.length > 0) updateHero(currentMovies[0]);
-      renderGrid(currentMovies, 'movieGrid');
+      currentMovies = (data.results || []).filter(m => m.poster_path).map(m => ({
+        id:m.id, tmdbId:m.id, title:m.title, rating:Number(m.vote_average||7).toFixed(1),
+        poster:`https://image.tmdb.org/t/p/w342${m.poster_path}`,
+        backdrop:`https://image.tmdb.org/t/p/w780${m.backdrop_path||m.poster_path}`,
+        year:(m.release_date||'2026').split('-')[0], genre:'Search'
+      }));
+      renderCards(currentMovies, 'mainGrid');
     }
 
-    function getCornerBadgeHtml() {
-      if (currentCat === 'free') return `<span class="n-corner">N</span><span class="f-corner">FREE</span>`;
-      if (currentCat === 'prime') return `<span class="p-corner">prime</span>`;
-      if (currentCat === 'disney') return `<span class="p-corner" style="background:#113ccf;">Disney+</span>`;
-      if (currentCat === 'apple') return `<span class="p-corner" style="background:#111;">TV+</span>`;
-      return `<span class="n-corner">N</span>`;
-    }
+    async function loadExtraHomeSections() {
+      // Celebrities
+      try {
+        const cData = await (await fetch(`https://api.themoviedb.org/3/person/popular?api_key=${TMDB_KEY}`)).json();
+        document.getElementById('celebScroll').innerHTML = (cData.results || []).filter(p => p.profile_path).slice(0, 12).map(p => `
+          <div class="celeb-item" onclick="openCeleb(${p.id})">
+            <img src="https://image.tmdb.org/t/p/w185${p.profile_path}" loading="lazy">
+            <p>${p.name}</p>
+          </div>`).join('');
+      } catch {}
 
-    function renderGrid(list, targetId) {
-      const box = document.getElementById(targetId);
-      const badgeHtml = targetId === 'movieGrid' ? getCornerBadgeHtml() : '<span class="n-corner">N</span>';
-      box.innerHTML = list.map(m => {
-        const year = (m.release_date || '2026').split('-')[0];
-        const rate = m.vote_average ? Number(m.vote_average).toFixed(1) : 'HD';
-        const unlocked = sessionStorage.getItem('cv_unlock_' + m.id) === '1';
-        return `
-          <div class="card ${unlocked ? 'unlocked' : ''}" onclick="handleMovieClick(${m.id}, this)">
-            <div class="brand-corner">${badgeHtml}</div>
-            <span class="rate-badge">⭐ ${rate}</span>
-            <img src="https://image.tmdb.org/t/p/w342${m.poster_path}" loading="lazy" alt="">
-            <div class="unlock-overlay">
-              <div class="unlock-pill">🔓 Ready!<br>Tap Again</div>
+      // Top Box Office (Now Playing US)
+      try {
+        const bData = await (await fetch(`https://api.themoviedb.org/3/movie/now_playing?api_key=${TMDB_KEY}&region=US`)).json();
+        const top6 = (bData.results || []).slice(0, 6);
+        document.getElementById('boxOfficeGrid').innerHTML = top6.map((m, i) => `
+          <div class="bo-row" onclick='handleCardClick(${JSON.stringify({ id:m.id, tmdbId:m.id, title:m.title, rating:Number(m.vote_average).toFixed(1), poster:"https://image.tmdb.org/t/p/w342"+m.poster_path, year:(m.release_date||"2026").split("-")[0] })}, this)'>
+            <div class="bo-num">${i+1}</div>
+            <img src="https://image.tmdb.org/t/p/w92${m.poster_path}">
+            <div style="min-width:0;">
+              <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${m.title}</div>
+              <div style="font-size:11px;color:var(--muted);">★ ${Number(m.vote_average).toFixed(1)} • ${m.release_date}</div>
             </div>
-            <div class="card-info">
-              <div class="card-title">${m.title}</div>
-              <div class="card-year">${year} • HD</div>
+          </div>`).join('');
+      } catch {}
+    }
+
+    async function openCeleb(id) {
+      const p = await (await fetch(`https://api.themoviedb.org/3/person/${id}?api_key=${TMDB_KEY}&append_to_response=movie_credits`)).json();
+      document.getElementById('celebModalBody').innerHTML = `
+        <div style="display:flex;gap:12px;margin-bottom:10px;">
+          <img src="https://image.tmdb.org/t/p/w185${p.profile_path}" style="width:80px;height:105px;object-fit:cover;border-radius:6px;">
+          <div><h3 style="color:var(--gold);">${p.name}</h3><p style="font-size:12px;color:var(--muted);margin-top:4px;">Born: ${p.birthday||'N/A'}<br>${p.place_of_birth||''}</p></div>
+        </div>
+        <p style="font-size:12.5px;line-height:1.5;color:#ddd;margin-bottom:10px;">${(p.biography||'No biography available.').slice(0,300)}...</p>
+        <button class="btn-imdb-gold" onclick="document.getElementById('celebModal').style.display='none'">Close</button>`;
+      document.getElementById('celebModal').style.display = 'flex';
+    }
+
+    function renderCards(list, targetId) {
+      const box = document.getElementById(targetId);
+      box.innerHTML = '';
+      list.forEach(raw => {
+        const item = { ...raw, poster: raw.poster || raw.image };
+        const key = String(item.tmdbId || item.id);
+        const saved = watchlist.some(w => String(w.tmdbId || w.id) === key);
+        const unlocked = sessionStorage.getItem('imdb_unlock_' + key) === '1';
+        const uRate = userRatings[key];
+
+        const el = document.createElement('div');
+        el.className = `imdb-card ${unlocked ? 'unlocked' : ''}`;
+        el.onclick = (ev) => handleCardClick(item, el, ev);
+        el.innerHTML = `
+          <div class="poster-box">
+            <div class="ribbon ${saved?'saved':''}">${saved?'✓':'+'}</div>
+            ${item.badge ? `<span class="c-badge">${item.badge}</span>` : ''}
+            <img src="${item.poster}" loading="lazy">
+            <div class="unlock-mask"><div class="unlock-tag">🔓 Ready!<br>Tap Again</div></div>
+          </div>
+          <div class="card-info">
+            <div>
+              <div class="rate-row">
+                <span class="star-y">★ ${item.rating}</span>
+                <span class="rate-btn">${uRate ? '★'+uRate : '☆'}</span>
+              </div>
+              <div class="c-title">${item.title}</div>
+            </div>
+            <div class="c-actions">
+              <button class="btn-wl-sm">${saved ? '✓ Watchlist' : '+ Watchlist'}</button>
+              <button class="btn-tr-sm">▶ Trailer</button>
             </div>
           </div>`;
-      }).join('');
+        el.querySelector('.ribbon').onclick = (ev) => toggleWl(item, ev);
+        el.querySelector('.btn-wl-sm').onclick = (ev) => toggleWl(item, ev);
+        el.querySelector('.rate-btn').onclick = (ev) => openRateModal(item, ev);
+        box.appendChild(el);
+      });
     }
 
-    /* === ডিটেইল পেজ === */
-    async function renderMovieDetail(id) {
+    /* === IMDb Detail Page === */
+    async function openDetail(item) {
+      currentDetail = item;
       window.scrollTo(0, 0);
       document.getElementById('homeView').style.display = 'none';
       document.getElementById('detailView').style.display = 'block';
+      updateDetailWl();
 
-      const d = await (await fetch(`https://api.themoviedb.org/3/movie/${id}?api_key=${TMDB_KEY}&append_to_response=videos,credits,images,watch/providers,similar`)).json();
-      const year = (d.release_date || '2026').split('-')[0];
-      const rate = d.vote_average ? Number(d.vote_average).toFixed(1) : 'N/A';
-      const genres = (d.genres || []).map(g => g.name).join(', ') || 'Drama';
+      const key = item.tmdbId || item.id;
+      document.getElementById('scUser').innerText = userRatings[key] ? `★ ${userRatings[key]}/10` : '☆ Rate';
 
-      document.getElementById('dTitle').innerText = `${d.title} (${year})`;
-      document.getElementById('dPoster').src = d.poster_path ? `https://image.tmdb.org/t/p/w342${d.poster_path}` : '';
-      document.getElementById('dMeta').innerHTML = `
-        ⭐ <b>IMDb:</b> ${rate}/10<br>
-        🎬 <b>Genre:</b> ${genres}<br>
-        🗣️ <b>Language:</b> ${(d.original_language || 'en').toUpperCase()}<br>
-        📅 <b>Release:</b> ${d.release_date || 'TBA'}<br>
-        ⏱️ <b>Runtime:</b> ${d.runtime ? d.runtime + ' min' : 'Full Movie'}
-      `;
+      if (item.tmdbId) {
+        const d = await (await fetch(`https://api.themoviedb.org/3/movie/${item.tmdbId}?api_key=${TMDB_KEY}&append_to_response=videos,credits,watch/providers,reviews,similar`)).json();
+        document.getElementById('dTitle').innerText = d.title || item.title;
+        document.getElementById('dSub').innerText = `${(d.release_date||'2026').split('-')[0]} • ${d.runtime ? d.runtime+'m' : 'Feature'} • ${(d.original_language||'EN').toUpperCase()}`;
+        document.getElementById('scImdb').innerText = `★ ${Number(d.vote_average||item.rating).toFixed(1)}/10`;
+        document.getElementById('scPop').innerText = `#${Math.max(1, Math.round(1000 / (d.popularity||10)))}`;
+        document.getElementById('dPoster').src = d.poster_path ? `https://image.tmdb.org/t/p/w342${d.poster_path}` : item.poster;
+        document.getElementById('dGenres').innerHTML = (d.genres||[]).map(g => `<span class="g-pill">${g.name}</span>`).join('');
+        document.getElementById('dPlot').innerText = item.overview || d.overview || 'No storyline available.';
 
-      const yt = (d.videos?.results || []).find(v => v.site === 'YouTube' && v.type === 'Trailer') || (d.videos?.results || []).find(v => v.site === 'YouTube');
-      document.getElementById('trailerBox').innerHTML = yt
-        ? `<iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/${yt.key}" frameborder="0" allowfullscreen></iframe>`
-        : `<img src="https://image.tmdb.org/t/p/w780${d.backdrop_path || d.poster_path}" style="width:100%;height:100%;object-fit:cover;">`;
+        const yt = (d.videos?.results||[]).find(v=>v.site==='YouTube'&&v.type==='Trailer') || (d.videos?.results||[]).find(v=>v.site==='YouTube');
+        document.getElementById('trailerBox').innerHTML = yt
+          ? `<iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/${yt.key}" frameborder="0" allowfullscreen></iframe>`
+          : `<img src="https://image.tmdb.org/t/p/w780${d.backdrop_path||d.poster_path}" style="width:100%;height:100%;object-fit:cover;">`;
 
-      // Real Streaming Logos (Netflix, Tubi, Prime, YouTube etc.)
-      const us = d['watch/providers']?.results?.US || {};
-      const watchPageLink = us.link || `https://www.youtube.com/results?search_query=${encodeURIComponent(d.title + ' full movie')}`;
-      const freeProvs = [...(us.free || []), ...(us.ads || [])];
-      const subProvs = us.flatrate || [];
+        // Director & Writers
+        const dirs = (d.credits?.crew||[]).filter(c=>c.job==='Director').map(c=>c.name).join(', ') || 'N/A';
+        const writers = (d.credits?.crew||[]).filter(c=>c.department==='Writing').slice(0,2).map(c=>c.name).join(', ') || 'N/A';
+        const stars = (d.credits?.cast||[]).slice(0,3).map(c=>c.name).join(', ') || 'N/A';
+        document.getElementById('creditsBox').innerHTML = `<div><b>Director</b><span>${dirs}</span></div><div><b>Writers</b><span>${writers}</span></div><div><b>Stars</b><span>${stars}</span></div>`;
 
-      const logosBox = document.getElementById('provLogosWrap');
-      let chipsHtml = '';
-      freeProvs.forEach(p => {
-        chipsHtml += `<a class="prov-chip free-chip" href="${watchPageLink}" target="_blank" rel="nofollow"><img src="https://image.tmdb.org/t/p/w92${p.logo_path}"><span>${p.provider_name} (FREE)</span></a>`;
-      });
-      subProvs.forEach(p => {
-        chipsHtml += `<a class="prov-chip" href="${watchPageLink}" target="_blank" rel="nofollow"><img src="https://image.tmdb.org/t/p/w92${p.logo_path}"><span>${p.provider_name}</span></a>`;
-      });
+        // Watch Providers
+        const us = d['watch/providers']?.results?.US || {};
+        const provs = [...(us.free||[]), ...(us.ads||[]), ...(us.flatrate||[])];
+        const wLink = item.watchLink || us.link || `https://www.youtube.com/results?search_query=${encodeURIComponent(d.title+' full movie free')}`;
+        document.getElementById('provList').innerHTML = provs.slice(0,6).map(p => `<a class="prov-chip" href="${wLink}" target="_blank" rel="nofollow"><img src="https://image.tmdb.org/t/p/w92${p.logo_path}"><span>${p.provider_name}</span></a>`).join('') || `<span style="font-size:12px;color:var(--muted);">Check official streaming & YouTube</span>`;
+        document.getElementById('watchDirectBtn').href = wLink;
 
-      logosBox.innerHTML = chipsHtml || `<span style="font-size:12px;color:#d1d5db;">🎬 Check official theaters & OTT streaming options below.</span>`;
-      const wBtn = document.getElementById('watchNowLink');
-      wBtn.href = watchPageLink;
-      wBtn.innerText = freeProvs.length ? `🆓 Watch Full Movie Free on ${freeProvs[0].provider_name} ➔` : `▶ Watch on Official Streaming Platforms ➔`;
+        // Cast
+        document.getElementById('castScroll').innerHTML = (d.credits?.cast||[]).slice(0,10).map(c => `
+          <div class="celeb-item" onclick="openCeleb(${c.id})">
+            <img src="${c.profile_path ? 'https://image.tmdb.org/t/p/w185'+c.profile_path : 'https://via.placeholder.com/100'}" loading="lazy">
+            <p>${c.name}</p>
+          </div>`).join('');
 
-      // Cast
-      document.getElementById('castRow').innerHTML = (d.credits?.cast || []).slice(0, 10).map(c => `
-        <div class="cast-item">
-          <img src="${c.profile_path ? 'https://image.tmdb.org/t/p/w185' + c.profile_path : 'https://via.placeholder.com/80?text=Cast'}" loading="lazy">
-          <p>${c.name}</p>
-        </div>`).join('');
+        // Box Office Details
+        document.getElementById('boxOfficeDetails').innerHTML = `
+          <div><b>Release Date</b><span>${d.release_date||'TBA'}</span></div>
+          <div><b>Budget</b><span>${d.budget ? '$'+d.budget.toLocaleString() : 'N/A'}</span></div>
+          <div><b>Gross Worldwide</b><span>${d.revenue ? '$'+d.revenue.toLocaleString() : 'N/A'}</span></div>`;
 
-      // Scenes
-      const scenes = (d.images?.backdrops || []).slice(0, 6);
-      document.getElementById('scenesRow').innerHTML = scenes.length
-        ? scenes.map(s => `<img src="https://image.tmdb.org/t/p/w500${s.file_path}" loading="lazy">`).join('')
-        : (d.backdrop_path ? `<img src="https://image.tmdb.org/t/p/w780${d.backdrop_path}">` : '');
+        // Reviews
+        const revs = (d.reviews?.results||[]).slice(0,3);
+        document.getElementById('reviewsList').innerHTML = revs.length ? revs.map(r => `
+          <div class="review-card">
+            <div class="rev-head"><span>👤 ${r.author}</span><span>★ ${r.author_details?.rating||'8'}/10</span></div>
+            <p>${r.content.slice(0,220)}...</p>
+          </div>`).join('') : `<p style="font-size:12.5px;color:var(--muted);">No user reviews yet.</p>`;
 
-      // Similar
-      renderGrid((d.similar?.results || []).filter(m => m.poster_path).slice(0, 8), 'similarGrid');
+        // Similar
+        const sim = (d.similar?.results||[]).filter(m=>m.poster_path).slice(0,8).map(m => ({
+          id:m.id, tmdbId:m.id, title:m.title, rating:Number(m.vote_average||7.5).toFixed(1),
+          poster:`https://image.tmdb.org/t/p/w342${m.poster_path}`, year:(m.release_date||'2026').split('-')[0]
+        }));
+        renderCards(sim, 'similarGrid');
+      } else {
+        document.getElementById('dTitle').innerText = item.title;
+        document.getElementById('dSub').innerText = `${item.releaseDate||'2026'} • ${item.badge||'Featured'}`;
+        document.getElementById('scImdb').innerText = `★ ${item.rating}/10`;
+        document.getElementById('dPoster').src = item.poster || item.image;
+        document.getElementById('dGenres').innerHTML = `<span class="g-pill">${item.genre||'Featured'}</span>`;
+        document.getElementById('dPlot').innerText = item.overview || '';
+        document.getElementById('watchDirectBtn').href = item.watchLink || siteData.ads?.directLink || '#';
+        document.getElementById('trailerBox').innerHTML = `<img src="${item.poster||item.image}" style="width:100%;height:100%;object-fit:cover;">`;
+      }
     }
 
-    // Init
     (async function init() {
-      history.replaceState({ view: 'home' }, '', window.location.href);
-      const params = new URLSearchParams(window.location.search);
-      const idParam = params.get('id');
-      const qParam = params.get('q');
-
-      await loadCategory('free', document.querySelector('.cat-pill.free'));
-      if (idParam && /^\d+$/.test(idParam)) {
-        navigateToMovie(idParam);
-      } else if (qParam) {
-        document.getElementById('qInput').value = qParam;
-        await searchMovies();
-      }
+      history.replaceState({ view:'home' }, '', window.location.href);
+      await loadSitePatchData();
+      await Promise.all([loadCategory('trending', document.querySelector('.cat-pill')), loadExtraHomeSections()]);
+      const p = new URLSearchParams(window.location.search);
+      if (p.get('id')) goDetail({ id:p.get('id'), tmdbId:Number(p.get('id')), title:'Loading...' });
     })();
   </script>
-
-  <!-- এখানে আপনার Adsterra Social Bar কোড পেস্ট করুন -->
 </body>
 </html>
