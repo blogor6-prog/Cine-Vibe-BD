@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>CineScore — Release Dates, Trailers, Ratings & Streaming</title>
   <meta name="theme-color" content="#06070a">
+  <link rel="canonical" href="https://cinevibe-us.netlify.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cinevibe-us.netlify.app/">
+  <meta property="og:title" content="CineScore — Release Dates, Trailers, Ratings & Streaming">
+  <meta property="og:description" content="Check movie release dates, official trailers, ratings, and where to stream online.">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -375,6 +380,7 @@
 
   <script src="https://www.youtube.com/iframe_api"></script>
   <script>
+    const SITE_BASE_URL = 'https://cinevibe-us.netlify.app/';
     const TMDB_KEY = '8265bd1679663a7ea12ac168da84d2e8';
 
     // === আপনার সেট করা Adsterra Direct Link সমূহ ===
@@ -513,7 +519,8 @@
 
     async function shareCurrentMovie() {
       if (!currentDetail) return;
-      const shareUrl = `${window.location.origin}${window.location.pathname}?id=${currentDetail.tmdbId || currentDetail.id}`;
+      const baseUrl = window.location.hostname.includes('netlify.app') ? `${window.location.origin}/` : SITE_BASE_URL;
+      const shareUrl = `${baseUrl}?id=${currentDetail.tmdbId || currentDetail.id}`;
       const shareText = `🎬 ${currentDetail.title} (${currentDetail.releaseDate || '2026'}) — ★ ${currentDetail.rating}/10\nWatch Trailer & Streaming Info:`;
       if (navigator.clipboard) navigator.clipboard.writeText(`${shareText} ${shareUrl}`).catch(()=>{});
       if (navigator.share) { try { await navigator.share({ title: currentDetail.title, text: shareText, url: shareUrl }); return; } catch {} }
