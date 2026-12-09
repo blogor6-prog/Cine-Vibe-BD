@@ -3,661 +3,436 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>CineVibeBD — Movie News, OTT Updates, Release Dates & Trailers</title>
-  <meta name="theme-color" content="#07080c">
+  <title>CineScore — OTT Movies, Release Dates, Trailers & Ratings</title>
+  <meta name="theme-color" content="#06070a">
   <link rel="canonical" href="https://cinevibe-us.netlify.app/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://cinevibe-us.netlify.app/">
-  <meta property="og:title" content="CineVibeBD — Your Ultimate Entertainment Destination">
-  <meta property="og:description" content="Breaking movie news, OTT release updates, box office, official trailers & streaming access.">
+  <meta property="og:title" content="CineScore — Release Dates, Trailers, Ratings & Streaming">
+  <meta property="og:description" content="Explore movies by OTT platform, country, release dates, official trailers, and streaming info.">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg:#07080c; --panel:#0f1118; --card:#151822; --glass:rgba(255,255,255,0.06);
-      --border:rgba(255,255,255,0.09); --red:#e50914; --red-dark:#b91c1c;
-      --gold:#f5c518; --blue:#38bdf8; --green:#22c55e; --muted:#9ca3af;
+      --bg:#06070a; --sec:#10121a; --card:#161924; --glass:rgba(255,255,255,0.08);
+      --border:rgba(255,255,255,0.1); --gold:#f5c518; --blue:#38bdf8;
+      --green:#22c55e; --red:#e50914; --muted:#9ca3af;
     }
     * { box-sizing:border-box; margin:0; padding:0; font-family:'Inter', sans-serif; -webkit-tap-highlight-color:transparent; }
-    body { background:var(--bg); color:#fff; padding-bottom:75px; min-height:100vh; overflow-x:hidden; }
+    body { background:var(--bg); color:#fff; padding-bottom:80px; min-height:100vh; overflow-x:hidden; }
     a { color:inherit; text-decoration:none; }
 
-    /* Top Utility Bar */
-    .util-bar {
-      background:#040508; border-bottom:1px solid var(--border);
-      padding:6px 14px; font-size:11.5px; color:#d1d5db;
-    }
-    .util-inner {
-      max-width:1260px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
-    }
-    .util-left { display:flex; align-items:center; gap:12px; flex:1; min-width:0; }
-    .live-clock { color:#cbd5e1; font-weight:600; white-space:nowrap; }
-    .breaking-strip { display:flex; align-items:center; gap:8px; min-width:0; flex:1; }
-    .brk-pill { background:var(--red); color:#fff; font-size:10px; font-weight:900; padding:2px 7px; border-radius:4px; white-space:nowrap; }
-    .brk-text { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:600; color:#f3f4f6; cursor:pointer; }
-    .brk-text:hover { color:var(--gold); }
-    .util-right { display:none; align-items:center; gap:8px; white-space:nowrap; }
-    @media(min-width:768px){ .util-right { display:flex; } }
-    .soc-dot {
-      width:22px; height:22px; border-radius:5px; display:inline-flex; align-items:center; justify-content:center;
-      font-size:11px; font-weight:800; background:rgba(255,255,255,0.1); cursor:pointer;
-    }
-
-    /* Main Header */
-    .main-header {
+    /* Mobile-First Topbar */
+    .topbar {
       position:sticky; top:0; z-index:200;
-      background:rgba(9,10,16,0.94); backdrop-filter:blur(16px);
-      border-bottom:1px solid rgba(229,9,20,0.35); padding:10px 14px;
+      background:rgba(6,7,10,0.94); backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--border); padding:10px 12px;
+      display:flex; align-items:center; gap:8px;
     }
-    .header-inner {
-      max-width:1260px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    .brand { display:flex; align-items:center; gap:6px; cursor:pointer; flex-shrink:0; }
+    .brand-mark {
+      background:linear-gradient(135deg,#f5c518,#eab308); color:#000;
+      font-weight:900; font-size:13px; padding:6px 10px; border-radius:8px;
+      letter-spacing:-0.3px; box-shadow:0 2px 10px rgba(245,197,24,0.3);
     }
-    .brand { display:flex; align-items:center; gap:9px; cursor:pointer; flex-shrink:0; }
-    .brand-icon {
-      width:36px; height:36px; border-radius:50%; background:#fff; color:#000;
-      display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:900;
-      box-shadow:0 0 14px rgba(229,9,20,0.45); border:2px solid var(--red);
-    }
-    .brand-txt h1 { font-size:20px; font-weight:900; letter-spacing:-0.5px; line-height:1; }
-    .brand-txt h1 span { color:var(--red); }
-    .brand-txt small { font-size:9.5px; color:var(--muted); font-weight:600; display:block; margin-top:2px; }
-
-    .nav-links { display:none; align-items:center; gap:4px; }
-    @media(min-width:980px){ .nav-links { display:flex; } }
-    .nav-btn {
-      background:transparent; border:none; color:#e5e7eb; padding:8px 12px;
-      border-radius:7px; font-size:12.5px; font-weight:700; cursor:pointer; transition:0.15s;
-    }
-    .nav-btn:hover { background:rgba(255,255,255,0.08); color:#fff; }
-    .nav-btn.active { background:var(--red); color:#fff; }
-
-    .header-right { display:flex; align-items:center; gap:8px; flex:1; justify-content:flex-end; max-width:340px; }
     .search-wrap {
       flex:1; display:flex; background:#141722; border:1px solid var(--border);
-      border-radius:8px; overflow:hidden;
+      border-radius:999px; overflow:hidden;
     }
-    .search-wrap input { width:100%; background:transparent; border:none; padding:8px 12px; color:#fff; font-size:12.5px; outline:none; }
-    .search-wrap button { background:var(--red); border:none; color:#fff; padding:0 12px; cursor:pointer; font-size:13px; font-weight:800; }
-    .alert-bell-btn {
-      background:var(--card); border:1px solid var(--border); color:#fff;
-      padding:8px 10px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap;
+    .search-wrap input { width:100%; background:transparent; border:none; padding:8px 12px; color:#fff; font-size:12.5px; outline:none; min-width:0; }
+    .search-wrap button { background:transparent; border:none; color:var(--gold); padding:0 11px; cursor:pointer; font-size:14px; }
+    .nav-icon-btn {
+      background:var(--glass); border:1px solid var(--border); color:#fff;
+      padding:7px 10px; border-radius:999px; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap;
     }
-    .alert-bell-btn.has-alert { border-color:var(--gold); color:var(--gold); }
+    .nav-icon-btn.has-alert { border-color:var(--gold); color:var(--gold); }
+
+    /* Compact Live Ticker */
+    .live-ticker {
+      background:#0c0e15; border-bottom:1px solid var(--border);
+      padding:6px 12px; display:flex; align-items:center; gap:8px; font-size:11.5px;
+    }
+    .brk-badge { background:var(--red); color:#fff; font-size:9.5px; font-weight:900; padding:2px 6px; border-radius:4px; white-space:nowrap; }
+    .brk-headline { flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#e5e7eb; font-weight:600; cursor:pointer; }
+    .live-time-chip { color:var(--gold); font-weight:700; font-size:10.5px; white-space:nowrap; }
 
     .notice-bar { display:none; background:linear-gradient(90deg,#f5c518,#eab308); color:#000; font-size:12px; font-weight:800; text-align:center; padding:6px 12px; cursor:pointer; }
 
-    .wrap { max-width:1260px; margin:0 auto; padding:12px 14px; }
+    .app-wrap { max-width:980px; margin:0 auto; padding:10px 12px; }
 
-    /* Hero + Live Updates Split */
-    .hero-grid { display:grid; grid-template-columns:1fr; gap:14px; margin-bottom:14px; }
-    @media(min-width:920px){ .hero-grid { grid-template-columns:2.15fr 1fr; } }
+    /* Hero Spotlight (Mobile App Style) */
+    .hero {
+      position:relative; aspect-ratio:16/9; width:100%; border-radius:16px;
+      overflow:hidden; background:#111; cursor:pointer; border:1px solid var(--border);
+      margin-bottom:12px;
+    }
+    .hero-bg { width:100%; height:100%; object-fit:cover; filter:brightness(0.72); }
+    .hero::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 20%, rgba(6,7,10,0.97) 100%); }
+    .hero-bottom { position:absolute; bottom:12px; left:12px; right:12px; z-index:2; display:flex; align-items:flex-end; gap:12px; }
+    .hero-poster { width:64px; height:96px; object-fit:cover; border-radius:8px; border:1.5px solid var(--gold); flex-shrink:0; }
+    .hero-tag { display:inline-block; background:var(--gold); color:#000; font-size:9.5px; font-weight:900; padding:2px 8px; border-radius:999px; margin-bottom:4px; }
+    .hero-title { font-size:17px; font-weight:900; line-height:1.18; }
+    .hero-sub { font-size:11.5px; color:#d1d5db; margin-top:3px; }
+    .hero-dots { display:flex; gap:5px; margin-top:6px; }
+    .h-dot { width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.35); }
+    .h-dot.active { width:16px; border-radius:99px; background:var(--gold); }
 
-    .hero-box {
-      position:relative; aspect-ratio:16/9; min-height:250px; max-height:400px; width:100%;
-      border-radius:14px; overflow:hidden; border:1px solid var(--border); background:#111; cursor:pointer;
+    /* Watch by OTT Section (Matches 1st Screenshot Perfectly for Mobile) */
+    .ott-section { margin:12px 0 14px; }
+    .ott-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+    .ott-title-left { display:flex; align-items:center; gap:9px; }
+    .ott-accent { width:4px; height:20px; border-radius:4px; background:var(--blue); }
+    .ott-title-left h2 { font-size:18px; font-weight:900; }
+    .ott-stats-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    .ott-stat-pill {
+      display:inline-flex; align-items:center; gap:7px;
+      background:#151821; border:1px solid var(--border);
+      padding:6px 12px; border-radius:999px; font-size:11.5px; font-weight:700; color:#e5e7eb;
     }
-    .hero-bg { width:100%; height:100%; object-fit:cover; filter:brightness(0.75); transition:transform 0.5s; }
-    .hero-box:hover .hero-bg { transform:scale(1.03); }
-    .hero-box::after {
-      content:''; position:absolute; inset:0;
-      background:linear-gradient(90deg, rgba(6,7,10,0.92) 0%, rgba(6,7,10,0.55) 55%, transparent 100%),
-                 linear-gradient(180deg, transparent 40%, rgba(6,7,10,0.95) 100%);
-    }
-    .hero-content { position:absolute; bottom:20px; left:20px; right:20px; z-index:2; max-width:560px; }
-    .hero-badge {
-      display:inline-flex; align-items:center; gap:5px; background:var(--red); color:#fff;
-      font-size:10.5px; font-weight:900; padding:4px 10px; border-radius:4px; letter-spacing:0.5px; margin-bottom:10px;
-    }
-    .hero-title { font-size:24px; font-weight:900; line-height:1.12; margin-bottom:6px; text-shadow:0 2px 10px rgba(0,0,0,0.8); }
-    .hero-title span { color:var(--gold); display:block; }
-    @media(min-width:768px){ .hero-title { font-size:32px; } }
-    .hero-sub { font-size:13px; color:#e5e7eb; line-height:1.4; margin-bottom:14px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-    .hero-cta-row { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
-    .hero-btn {
-      background:var(--red); color:#fff; border:none; padding:9px 18px; border-radius:6px;
-      font-size:12.5px; font-weight:800; cursor:pointer; box-shadow:0 4px 16px rgba(229,9,20,0.45);
-    }
-    .hero-dots { display:flex; gap:6px; }
-    .h-dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.35); cursor:pointer; transition:0.2s; }
-    .h-dot.active { width:20px; border-radius:99px; background:var(--red); }
+    .dot-cyan { width:7px; height:7px; border-radius:50%; background:#22d3ee; box-shadow:0 0 8px #22d3ee; }
+    .dot-purple { width:7px; height:7px; border-radius:50%; background:#818cf8; box-shadow:0 0 8px #818cf8; }
 
-    /* Live Updates Panel */
-    .live-box {
-      background:var(--panel); border:1px solid var(--border); border-radius:14px;
-      overflow:hidden; display:flex; flex-direction:column;
-    }
-    .live-head {
-      background:linear-gradient(90deg,#dc2626,#991b1b); padding:10px 14px;
-      display:flex; justify-content:space-between; align-items:center;
-    }
-    .live-head h3 { font-size:14px; font-weight:900; letter-spacing:0.4px; }
-    .live-refresh { font-size:11px; font-weight:700; color:#fee2e2; cursor:pointer; }
-    .live-timeline { padding:12px 14px; flex:1; position:relative; }
-    .live-item {
-      position:relative; padding-left:18px; padding-bottom:12px;
-      border-left:2px solid rgba(229,9,20,0.4); cursor:pointer;
-      display:flex; gap:10px; align-items:flex-start;
-    }
-    .live-item:last-child { padding-bottom:4px; border-left-color:transparent; }
-    .live-item::before {
-      content:''; position:absolute; left:-6px; top:3px; width:10px; height:10px;
-      border-radius:50%; background:var(--red); box-shadow:0 0 8px var(--red);
-    }
-    .live-time { font-size:11px; color:var(--muted); font-weight:700; min-width:54px; }
-    .live-title { font-size:12.5px; font-weight:600; color:#f3f4f6; line-height:1.35; }
-    .live-item:hover .live-title { color:var(--gold); }
-    .live-foot {
-      border-top:1px solid var(--border); padding:9px 14px; text-align:right;
-      font-size:12px; font-weight:800; color:#f87171; cursor:pointer;
-    }
-
-    /* Horizontal Watch by OTT Bar (Screenshot Match) */
-    .ott-strip-bar {
-      background:linear-gradient(145deg,#121520,#0b0d14); border:1px solid var(--border);
-      border-radius:14px; padding:10px 12px; margin-bottom:14px;
-      display:flex; align-items:center; gap:10px; overflow-x:auto; scrollbar-width:none;
-    }
-    .ott-strip-bar::-webkit-scrollbar { display:none; }
-    .ott-intro-card {
-      display:flex; align-items:center; gap:10px; min-width:190px; padding-right:10px;
-      border-right:1px solid var(--border); cursor:pointer;
-    }
-    .ott-play-icon {
-      width:38px; height:38px; border-radius:50%; background:#2563eb; color:#fff;
-      display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0;
-      box-shadow:0 0 14px rgba(37,99,235,0.5);
-    }
-    .ott-mini-card {
-      min-width:122px; background:#161a26; border:1px solid rgba(255,255,255,0.1);
-      border-radius:10px; padding:9px 10px; text-align:center; cursor:pointer; flex-shrink:0;
-      transition:0.16s;
-    }
-    .ott-mini-card:hover, .ott-mini-card.active {
-      border-color:var(--red); background:#1f1620; transform:translateY(-2px);
-    }
-    .ott-mini-logo { font-size:14px; font-weight:900; margin-bottom:3px; white-space:nowrap; }
-    .ott-mini-cnt { font-size:10.5px; color:#d1d5db; font-weight:700; }
-    .ott-viewall-card {
-      min-width:105px; background:linear-gradient(145deg,#251d13,#15120c);
-      border:1px solid rgba(245,197,24,0.4); border-radius:10px; padding:9px 10px;
-      text-align:center; cursor:pointer; flex-shrink:0;
-    }
-
-    /* Expandable Full 17 OTT Grid */
-    #allOttDrawer { display:none; margin-bottom:16px; }
     .ott-grid {
-      display:grid; grid-template-columns:repeat(3, 1fr); gap:16px 10px;
-      background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px 10px;
+      display:grid; grid-template-columns:repeat(3, 1fr); gap:16px 8px;
+      background:rgba(16,18,26,0.75); border:1px solid var(--border);
+      border-radius:16px; padding:16px 8px;
     }
-    @media(min-width:640px){ .ott-grid { grid-template-columns:repeat(6, 1fr); } }
-    .ott-card { display:flex; flex-direction:column; align-items:center; text-align:center; cursor:pointer; padding:6px; border-radius:12px; }
-    .ott-card.active { background:rgba(229,9,20,0.14); box-shadow:inset 0 0 0 1px rgba(229,9,20,0.6); }
-    .ott-circle-wrap { position:relative; width:66px; height:66px; margin-bottom:8px; }
-    .ott-ring { width:66px; height:66px; border-radius:50%; padding:3px; display:flex; align-items:center; justify-content:center; }
-    .ott-inner { width:100%; height:100%; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:900; }
-    .ott-new-badge { position:absolute; bottom:-4px; left:50%; transform:translateX(-50%); background:var(--red); color:#fff; font-size:8.5px; font-weight:900; padding:2px 6px; border-radius:999px; white-space:nowrap; border:1.5px solid #0b0d13; }
-    .ott-name { font-size:12px; font-weight:700; }
-    .ott-count { font-size:10.5px; color:var(--muted); margin-top:2px; }
+    @media(min-width:640px){ .ott-grid { grid-template-columns:repeat(6, 1fr); padding:18px 12px; } }
+    .ott-card {
+      display:flex; flex-direction:column; align-items:center; text-align:center;
+      cursor:pointer; transition:transform 0.15s; padding:4px 2px; border-radius:12px;
+    }
+    .ott-card:active { transform:scale(0.93); }
+    .ott-card.active { background:rgba(56,189,248,0.14); box-shadow:inset 0 0 0 1px rgba(56,189,248,0.55); }
+    .ott-circle-wrap { position:relative; width:68px; height:68px; margin-bottom:8px; }
+    .ott-ring { width:68px; height:68px; border-radius:50%; padding:3px; display:flex; align-items:center; justify-content:center; box-shadow:0 5px 14px rgba(0,0,0,0.45); }
+    .ott-inner { width:100%; height:100%; border-radius:50%; display:flex; align-items:center; justify-content:center; overflow:hidden; font-weight:900; }
+    .ott-new-badge {
+      position:absolute; bottom:-4px; left:50%; transform:translateX(-50%);
+      background:linear-gradient(90deg,#ef4444,#b91c1c); color:#fff;
+      font-size:8.5px; font-weight:900; padding:2px 7px; border-radius:999px;
+      white-space:nowrap; border:1.5px solid #0b0d13;
+    }
+    .ott-name { font-size:12px; font-weight:700; color:#f3f4f6; }
+    .ott-count { font-size:10.5px; font-weight:700; margin-top:2px; color:#9ca3af; }
     .ott-count span { color:var(--gold); font-weight:800; }
 
-    /* Ad Containers */
-    .ad-banner-wrap { margin:8px 0 14px; display:flex; justify-content:center; align-items:center; }
-    .ad-banner-box { min-height:54px; display:flex; justify-content:center; align-items:center; background:var(--panel); border-radius:10px; padding:4px; border:1px solid var(--border); overflow:hidden; }
+    /* Styled Banner Frames (Both Home & Detail View) */
+    .ad-banner-wrap { margin:12px 0; display:flex; flex-direction:column; align-items:center; }
+    .ad-banner-card {
+      width:100%; max-width:340px; min-height:62px;
+      background:linear-gradient(145deg,#131622,#0c0e15);
+      border:1px solid rgba(245,197,24,0.28); border-radius:12px;
+      padding:5px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      box-shadow:0 4px 16px rgba(0,0,0,0.35); overflow:hidden;
+    }
+    .ad-label { font-size:8.5px; color:var(--muted); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:2px; font-weight:700; }
+
     .sponsored-strip {
       display:flex; align-items:center; justify-content:space-between; gap:10px;
-      background:linear-gradient(135deg,#1d141b,#111420); border:1px solid rgba(245,197,24,0.45);
-      border-radius:12px; padding:11px 14px; margin:14px 0; color:#fff;
+      background:linear-gradient(135deg,#1d141b,#111422); border:1px solid rgba(245,197,24,0.45);
+      border-radius:12px; padding:11px 12px; margin:12px 0; color:#fff;
     }
-    .sp-badge { background:var(--gold); color:#000; font-size:9.5px; font-weight:900; padding:2px 7px; border-radius:4px; }
-    .sp-cta { background:var(--red); color:#fff; font-size:12px; font-weight:800; padding:7px 14px; border-radius:999px; white-space:nowrap; }
+    .sp-badge { background:var(--gold); color:#000; font-size:9px; font-weight:900; padding:2px 6px; border-radius:4px; }
+    .sp-cta { background:var(--red); color:#fff; font-size:11.5px; font-weight:800; padding:7px 13px; border-radius:999px; white-space:nowrap; }
 
-    /* 3-Column Portal Layout (Matches CineVibeBD Screenshot) */
-    .portal-layout { display:grid; grid-template-columns:1fr; gap:16px; }
-    @media(min-width:980px){ .portal-layout { grid-template-columns:220px 1fr 290px; align-items:start; } }
-
-    .side-panel { background:var(--panel); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
-    .side-head-red { background:linear-gradient(90deg,#dc2626,#991b1b); padding:10px 14px; font-size:14px; font-weight:900; display:flex; align-items:center; gap:7px; }
-    .side-head-dark { padding:11px 14px; font-size:14px; font-weight:900; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
-
-    /* Top Categories */
-    .top-cats-list { display:flex; overflow-x:auto; padding:8px; gap:6px; scrollbar-width:none; }
-    .top-cats-list::-webkit-scrollbar { display:none; }
-    @media(min-width:980px){ .top-cats-list { flex-direction:column; gap:2px; padding:6px; } }
-    .tcat-item {
-      display:flex; align-items:center; gap:9px; padding:9px 11px; border-radius:8px;
-      font-size:12.5px; font-weight:700; color:#e5e7eb; cursor:pointer; white-space:nowrap;
-      border-bottom:1px solid rgba(255,255,255,0.04); transition:0.15s;
-    }
-    .tcat-item:hover, .tcat-item.active { background:rgba(229,9,20,0.18); color:var(--gold); }
-
-    /* Center Column: Latest Movie News + Grid */
-    .sec-line-head { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
-    .sec-line-head h2 { font-size:18px; font-weight:900; white-space:nowrap; }
-    .sec-line { flex:1; height:1px; background:var(--border); }
-    .view-all-link { font-size:12px; font-weight:800; color:#f87171; white-space:nowrap; cursor:pointer; }
-
-    .news-showcase { display:grid; grid-template-columns:1fr; gap:10px; margin-bottom:16px; }
-    @media(min-width:640px){ .news-showcase { grid-template-columns:1.25fr 1fr; } }
-    .news-lead {
-      position:relative; border-radius:12px; overflow:hidden; min-height:230px;
-      background:#111; border:1px solid var(--border); cursor:pointer;
-    }
-    .news-lead img { width:100%; height:100%; object-fit:cover; filter:brightness(0.75); }
-    .news-lead::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 35%, rgba(6,7,10,0.96) 100%); }
-    .news-lead-info { position:absolute; bottom:12px; left:12px; right:12px; z-index:2; }
-    .news-tag { display:inline-block; background:var(--red); color:#fff; font-size:9.5px; font-weight:900; padding:3px 7px; border-radius:4px; margin-bottom:6px; }
-    .news-lead-title { font-size:16px; font-weight:800; line-height:1.25; }
-    .news-lead-meta { font-size:11px; color:#d1d5db; margin-top:5px; }
-
-    .news-stack { display:flex; flex-direction:column; gap:8px; }
-    .news-mini {
-      display:flex; gap:10px; align-items:center; background:var(--panel);
-      border:1px solid var(--border); border-radius:10px; padding:7px; cursor:pointer;
-    }
-    .news-mini:hover { border-color:rgba(245,197,24,0.4); }
-    .news-mini img { width:84px; height:60px; object-fit:cover; border-radius:7px; flex-shrink:0; }
-    .news-mini h4 { font-size:12.5px; font-weight:700; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-    .news-mini small { font-size:10.5px; color:var(--muted); display:block; margin-top:4px; }
-
-    /* Filter Pills + Date/Country Controls */
-    .cats { display:flex; gap:7px; overflow-x:auto; padding-bottom:10px; scrollbar-width:none; }
+    /* Premium Filter Pills + Country & Date Picker */
+    .cats { display:flex; gap:7px; overflow-x:auto; padding:4px 0 10px; scrollbar-width:none; }
     .cats::-webkit-scrollbar { display:none; }
     .cat-pill {
-      background:var(--card); border:1px solid var(--border); color:#e5e7eb;
+      background:linear-gradient(145deg,#181b26,#11131c);
+      border:1px solid rgba(255,255,255,0.12); color:#e5e7eb;
       padding:8px 14px; border-radius:999px; font-size:11.5px; font-weight:700;
       white-space:nowrap; cursor:pointer; transition:0.15s;
     }
-    .cat-pill.active { background:var(--red); color:#fff; border-color:var(--red); font-weight:800; }
+    .cat-pill.active { background:linear-gradient(135deg,#f5c518,#eab308); color:#000; border-color:var(--gold); font-weight:900; }
 
     .sub-controls {
-      display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px;
-      background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:8px 10px;
+      display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;
+      background:var(--sec); border:1px solid var(--border); border-radius:12px; padding:8px;
     }
-    .ctrl-group { display:flex; align-items:center; gap:6px; min-width:0; }
-    .ctrl-group label { font-size:11px; font-weight:800; color:var(--gold); white-space:nowrap; }
-    .premium-input { width:100%; background:#171a26; border:1px solid var(--border); color:#fff; padding:6px 8px; border-radius:7px; font-size:11.5px; font-weight:700; outline:none; }
+    .ctrl-group { display:flex; flex-direction:column; gap:4px; min-width:0; }
+    .ctrl-group label { font-size:10.5px; font-weight:800; color:var(--gold); }
+    .premium-input {
+      width:100%; background:#171a26; border:1px solid rgba(255,255,255,0.14);
+      color:#fff; padding:7px 8px; border-radius:8px; font-size:12px; font-weight:700; outline:none;
+    }
 
-    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:11px; }
-    .h-scroll { display:flex; gap:12px; overflow-x:auto; padding-bottom:10px; scrollbar-width:none; }
+    .sec-head { margin:14px 0 10px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .sec-title { font-size:16px; font-weight:900; border-left:4px solid var(--gold); padding-left:9px; }
+    .sec-sub { font-size:11px; color:var(--blue); font-weight:800; background:rgba(56,189,248,0.12); padding:4px 9px; border-radius:999px; }
+
+    /* Mobile 2-Column Movie Grid */
+    .grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; }
+    @media(min-width:560px){ .grid { grid-template-columns:repeat(auto-fill, minmax(145px, 1fr)); gap:12px; } }
+    .h-scroll { display:flex; gap:10px; overflow-x:auto; padding-bottom:10px; scrollbar-width:none; }
     .h-scroll::-webkit-scrollbar { display:none; }
 
-    .cs-card { background:var(--card); border-radius:12px; overflow:hidden; cursor:pointer; position:relative; min-width:140px; border:1px solid var(--border); transition:transform 0.16s; }
-    .cs-card:hover { border-color:rgba(245,197,24,0.45); }
-    .cs-card:active { transform:scale(0.97); }
+    .cs-card { background:var(--card); border-radius:12px; overflow:hidden; cursor:pointer; position:relative; min-width:132px; border:1px solid var(--border); transition:transform 0.15s; }
+    .cs-card:active { transform:scale(0.96); }
     .poster-box { position:relative; width:100%; aspect-ratio:2/3; background:#1b1e2b; }
     .poster-box img { width:100%; height:100%; object-fit:cover; display:block; }
     .card-save-dot { position:absolute; top:7px; right:7px; z-index:3; width:28px; height:28px; border-radius:50%; background:rgba(6,7,10,0.8); border:1px solid rgba(255,255,255,0.2); color:#fff; font-size:12px; display:flex; align-items:center; justify-content:center; }
     .card-save-dot.saved { background:var(--gold); color:#000; border-color:var(--gold); }
     .rate-pill { position:absolute; top:7px; left:7px; z-index:2; background:rgba(6,7,10,0.85); color:var(--gold); font-size:10.5px; font-weight:800; padding:3px 6px; border-radius:5px; }
-    .rel-pill { position:absolute; bottom:7px; left:7px; right:7px; z-index:2; background:rgba(6,7,10,0.88); border:1px solid rgba(245,197,24,0.4); color:#fff; font-size:10px; font-weight:700; padding:3px 6px; border-radius:5px; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .rel-pill { position:absolute; bottom:7px; left:7px; right:7px; z-index:2; background:rgba(6,7,10,0.88); border:1px solid rgba(245,197,24,0.45); color:#fff; font-size:10px; font-weight:700; padding:3px 6px; border-radius:5px; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .rel-pill.today { background:var(--green); color:#000; border-color:var(--green); font-weight:800; }
     .card-info { padding:8px 9px; }
-    .c-title { font-size:12.5px; font-weight:700; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .c-title { font-size:12.5px; font-weight:700; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .c-sub { font-size:10.5px; color:var(--muted); margin-top:2px; }
 
-    /* Right Sidebar Widgets */
-    .trending-row {
-      display:flex; align-items:center; gap:10px; padding:10px 12px;
-      border-bottom:1px solid rgba(255,255,255,0.06); cursor:pointer;
-    }
-    .trending-row:last-child { border-bottom:none; }
-    .trending-row:hover { background:rgba(255,255,255,0.04); }
-    .tr-num {
-      width:22px; height:22px; border-radius:50%; background:var(--red); color:#fff;
-      font-size:11px; font-weight:900; display:flex; align-items:center; justify-content:center; flex-shrink:0;
-    }
-    .tr-title { font-size:12.5px; font-weight:600; line-height:1.3; }
-
-    .newsletter-card {
-      background:linear-gradient(145deg,#191522,#0f1118); border:1px solid rgba(245,197,24,0.35);
-      border-radius:14px; padding:14px; margin:14px 0;
-    }
-    .nl-form { display:flex; gap:6px; margin-top:10px; }
-    .nl-form input { flex:1; background:#090b10; border:1px solid var(--border); color:#fff; padding:8px 10px; border-radius:6px; font-size:12px; outline:none; min-width:0; }
-    .nl-form button { background:var(--red); color:#fff; border:none; padding:8px 12px; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer; }
-
-    .trailer-mini-item { display:flex; gap:10px; padding:10px 12px; border-bottom:1px solid rgba(255,255,255,0.06); cursor:pointer; align-items:center; }
-    .trailer-thumb { position:relative; width:82px; height:50px; border-radius:6px; overflow:hidden; flex-shrink:0; }
-    .trailer-thumb img { width:100%; height:100%; object-fit:cover; }
-    .trailer-thumb span { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.45); font-size:14px; }
-
-    /* Industry Cards Row (Hollywood, Bollywood, South Indian, Bangla Cinema) */
-    .industry-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:20px 0; }
-    @media(min-width:768px){ .industry-grid { grid-template-columns:repeat(4,1fr); } }
-    .ind-card {
-      position:relative; height:105px; border-radius:12px; overflow:hidden;
-      border:1px solid var(--border); cursor:pointer; background:#141722;
-    }
-    .ind-card img { width:100%; height:100%; object-fit:cover; filter:brightness(0.55); transition:0.3s; }
-    .ind-card:hover img { transform:scale(1.06); filter:brightness(0.7); }
-    .ind-overlay { position:absolute; inset:0; padding:12px; display:flex; flex-direction:column; justify-content:flex-end; background:linear-gradient(90deg, rgba(6,7,10,0.88), transparent); }
-    .ind-overlay h3 { font-size:16px; font-weight:900; }
-    .ind-overlay small { font-size:11px; color:var(--gold); font-weight:700; }
-
-    .celeb-item { width:84px; flex-shrink:0; text-align:center; cursor:pointer; }
-    .celeb-item img { width:74px; height:74px; border-radius:50%; object-fit:cover; border:2px solid var(--border); background:#1c1f2b; }
+    .celeb-item { width:78px; flex-shrink:0; text-align:center; cursor:pointer; }
+    .celeb-item img { width:68px; height:68px; border-radius:50%; object-fit:cover; border:2px solid var(--border); background:#1c1f2b; }
     .celeb-item p { font-size:11px; font-weight:600; margin-top:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .bo-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:8px; }
-    .bo-row { display:flex; align-items:center; gap:10px; background:var(--panel); padding:10px; border-radius:10px; border:1px solid var(--border); border-left:3px solid var(--gold); cursor:pointer; }
-    .bo-num { font-size:16px; font-weight:900; color:var(--gold); width:20px; text-align:center; }
-    .bo-row img { width:38px; height:54px; object-fit:cover; border-radius:5px; }
+    .bo-grid { display:grid; grid-template-columns:1fr; gap:8px; }
+    @media(min-width:640px){ .bo-grid { grid-template-columns:repeat(2, 1fr); } }
+    .bo-row { display:flex; align-items:center; gap:10px; background:var(--sec); padding:9px; border-radius:10px; border:1px solid var(--border); border-left:3px solid var(--gold); cursor:pointer; }
+    .bo-num { font-size:15px; font-weight:900; color:var(--gold); width:20px; text-align:center; }
+    .bo-row img { width:36px; height:52px; object-fit:cover; border-radius:5px; }
 
-    /* Detail View & Unlock Gate */
-    #detailView { display:none; max-width:920px; margin:0 auto; padding:12px 14px 60px; }
-    .back-bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; }
-    .sleek-btn { background:var(--glass); border:1px solid var(--border); color:#fff; padding:8px 14px; border-radius:999px; font-size:12.5px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+    .load-more { width:100%; margin-top:14px; padding:12px; border-radius:999px; background:var(--card); border:1px solid var(--border); color:#fff; font-weight:800; cursor:pointer; font-size:13px; }
 
-    .unlock-gate { background:linear-gradient(145deg,#131622,#0d0f17); border:1px solid rgba(245,197,24,0.55); border-radius:16px; padding:24px 16px; text-align:center; margin-bottom:16px; }
-    .unlock-gate img { width:120px; height:178px; object-fit:cover; border-radius:10px; border:2px solid var(--gold); margin-bottom:12px; box-shadow:0 8px 25px rgba(0,0,0,0.7); }
-    .unlock-btn { width:100%; max-width:340px; padding:14px 20px; border:none; border-radius:999px; background:linear-gradient(135deg,#f5c518,#eab308); color:#000; font-size:15px; font-weight:900; cursor:pointer; margin:12px auto 0; display:block; box-shadow:0 6px 20px rgba(245,197,24,0.35); }
+    /* Detail View */
+    #detailView { display:none; max-width:860px; margin:0 auto; padding:10px 12px 85px; }
+    .back-bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; }
+    .sleek-btn { background:var(--glass); border:1px solid var(--border); color:#fff; padding:8px 14px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
 
-    .d-title { font-size:23px; font-weight:900; line-height:1.18; }
-    .d-sub { font-size:12.5px; color:var(--muted); margin:5px 0 12px; }
+    .d-title { font-size:21px; font-weight:900; line-height:1.18; }
+    .d-sub { font-size:12px; color:var(--muted); margin:4px 0 10px; }
 
-    /* Player & Trailer Ad Gate Overlay */
+    /* Player + Trailer Ad Overlay */
     .player-shell { position:relative; width:100%; aspect-ratio:16/9; background:#000; border-radius:14px; overflow:hidden; border:1px solid var(--border); margin-bottom:12px; user-select:none; -webkit-user-select:none; }
     .player-media-wrap { width:100%; height:100%; transition:filter 0.05s linear; }
     .player-media-wrap iframe, .player-media-wrap video { width:100%; height:100%; border:none; object-fit:contain; pointer-events:none; }
     .gesture-layer { position:absolute; inset:0; z-index:10; touch-action:none; cursor:pointer; }
     .trailer-ad-overlay {
       position:absolute; inset:0; z-index:25;
-      background:radial-gradient(circle, rgba(16,18,25,0.62) 0%, rgba(6,7,10,0.92) 100%);
-      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
-      cursor:pointer; text-align:center; padding:16px;
+      background:radial-gradient(circle, rgba(16,18,25,0.58) 0%, rgba(6,7,10,0.92) 100%);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+      cursor:pointer; text-align:center; padding:14px;
     }
     .trailer-play-circle {
-      width:68px; height:68px; border-radius:50%;
-      background:linear-gradient(135deg,#e50914,#b91c1c); color:#fff;
+      width:64px; height:64px; border-radius:50%;
+      background:linear-gradient(135deg,#f5c518,#eab308); color:#000;
       display:flex; align-items:center; justify-content:center;
-      font-size:26px; font-weight:900; box-shadow:0 0 28px rgba(229,9,20,0.6);
+      font-size:24px; font-weight:900; box-shadow:0 0 26px rgba(245,197,24,0.55);
     }
-    .p-hud { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:15; background:rgba(0,0,0,0.82); color:#fff; padding:10px 18px; border-radius:12px; font-size:15px; font-weight:800; display:none; pointer-events:none; }
-    .p-skip-hud { position:absolute; top:50%; transform:translateY(-50%); z-index:15; background:rgba(245,197,24,0.92); color:#000; padding:8px 14px; border-radius:999px; font-size:13px; font-weight:900; display:none; pointer-events:none; }
-    .p-skip-hud.left { left:16px; }
-    .p-skip-hud.right { right:16px; }
-    .p-controls { position:absolute; bottom:0; left:0; right:0; z-index:20; background:linear-gradient(180deg, transparent, rgba(0,0,0,0.92)); padding:18px 10px 8px; display:flex; align-items:center; gap:8px; transition:opacity 0.25s; }
+    .p-hud { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:15; background:rgba(0,0,0,0.82); color:#fff; padding:9px 16px; border-radius:10px; font-size:14px; font-weight:800; display:none; pointer-events:none; }
+    .p-skip-hud { position:absolute; top:50%; transform:translateY(-50%); z-index:15; background:rgba(245,197,24,0.92); color:#000; padding:7px 12px; border-radius:999px; font-size:12px; font-weight:900; display:none; pointer-events:none; }
+    .p-skip-hud.left { left:14px; }
+    .p-skip-hud.right { right:14px; }
+    .p-controls { position:absolute; bottom:0; left:0; right:0; z-index:20; background:linear-gradient(180deg, transparent, rgba(0,0,0,0.92)); padding:16px 10px 8px; display:flex; align-items:center; gap:8px; transition:opacity 0.25s; }
     .p-controls.hidden { opacity:0; pointer-events:none; }
-    .p-ctrl-btn { background:rgba(255,255,255,0.16); border:none; color:#fff; padding:5px 9px; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer; }
-    .p-seek { flex:1; accent-color:var(--gold); cursor:pointer; }
-    .p-time { font-size:11px; color:#e5e7eb; font-weight:700; min-width:68px; text-align:center; }
+    .p-ctrl-btn { background:rgba(255,255,255,0.16); border:none; color:#fff; padding:5px 8px; border-radius:6px; font-size:12px; font-weight:800; cursor:pointer; }
+    .p-seek { flex:1; accent-color:var(--gold); }
+    .p-time { font-size:10.5px; color:#e5e7eb; font-weight:700; min-width:64px; text-align:center; }
 
-    .action-strip { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:12px 0; }
-    .action-primary { grid-column:1 / -1; padding:14px; border:none; border-radius:12px; background:linear-gradient(135deg,#f5c518,#eab308); color:#000; font-size:14.5px; font-weight:900; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; }
-    .action-sec { padding:11px; border:1px solid var(--border); border-radius:12px; background:var(--card); color:#fff; font-size:13px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; }
+    .action-strip { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0 12px; }
+    .action-primary { grid-column:1 / -1; padding:13px; border:none; border-radius:12px; background:linear-gradient(135deg,#f5c518,#eab308); color:#000; font-size:14px; font-weight:900; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 4px 14px rgba(245,197,24,0.3); }
+    .action-sec { padding:10px; border:1px solid var(--border); border-radius:12px; background:var(--card); color:#fff; font-size:12.5px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; }
     .action-sec.active { border-color:var(--gold); color:var(--gold); }
 
-    .release-card { background:linear-gradient(135deg,#131724,#0d1018); border:1px solid rgba(245,197,24,0.45); border-radius:14px; padding:14px; margin-bottom:14px; }
-    .rc-top { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; }
-    .countdown-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
-    .cd-box { background:#1a1e2e; border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:8px 4px; text-align:center; }
-    .cd-box b { display:block; font-size:17px; font-weight:900; color:var(--gold); }
-    .cd-box span { font-size:10px; color:var(--muted); font-weight:700; text-transform:uppercase; }
+    /* Release Countdown Card */
+    .release-card { background:linear-gradient(135deg,#131724,#0d1018); border:1px solid rgba(245,197,24,0.45); border-radius:14px; padding:12px; margin-bottom:12px; }
+    .rc-top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; }
+    .countdown-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+    .cd-box { background:#1a1e2e; border:1px solid rgba(255,255,255,0.08); border-radius:9px; padding:7px 4px; text-align:center; }
+    .cd-box b { display:block; font-size:16px; font-weight:900; color:var(--gold); }
+    .cd-box span { font-size:9.5px; color:var(--muted); font-weight:700; text-transform:uppercase; }
 
-    .d-overview-row { display:flex; gap:12px; margin-bottom:14px; }
-    .d-poster { width:104px; height:156px; object-fit:cover; border-radius:10px; flex-shrink:0; border:1px solid var(--border); }
-    .genre-pills { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
-    .g-pill { background:var(--card); border:1px solid var(--border); padding:4px 10px; border-radius:999px; font-size:11.5px; }
-    .plot { font-size:13px; line-height:1.58; color:#d1d5db; }
+    .imdb-score-bar { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; background:var(--sec); border:1px solid var(--border); border-radius:12px; padding:9px; margin-bottom:12px; text-align:center; }
+    .sb-item small { display:block; font-size:9.5px; color:var(--muted); font-weight:700; }
+    .sb-item strong { font-size:14px; color:var(--gold); }
 
-    .imdb-score-bar { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:10px; margin-bottom:14px; text-align:center; }
-    .sb-item small { display:block; font-size:10px; color:var(--muted); font-weight:700; }
-    .sb-item strong { font-size:15px; color:var(--gold); }
+    .d-overview-row { display:flex; gap:12px; margin-bottom:12px; }
+    .d-poster { width:96px; height:144px; object-fit:cover; border-radius:9px; flex-shrink:0; border:1px solid var(--border); }
+    .genre-pills { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:7px; }
+    .g-pill { background:var(--card); border:1px solid var(--border); padding:3px 9px; border-radius:999px; font-size:11px; }
+    .plot { font-size:12.5px; line-height:1.55; color:#d1d5db; }
 
-    .watch-box { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:14px; }
-    .prov-list { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
-    .prov-chip { display:inline-flex; align-items:center; gap:7px; background:var(--card); border:1px solid var(--border); padding:7px 11px; border-radius:10px; font-size:12px; font-weight:700; color:#fff; }
-    .prov-chip img { width:24px; height:24px; border-radius:6px; }
-    .prov-type { font-size:9.5px; background:rgba(56,189,248,0.18); color:var(--blue); padding:2px 5px; border-radius:4px; font-weight:800; }
+    .watch-box { background:var(--sec); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px; }
+    .prov-list { display:flex; flex-wrap:wrap; gap:7px; margin-top:8px; }
+    .prov-chip { display:inline-flex; align-items:center; gap:6px; background:var(--card); border:1px solid var(--border); padding:6px 10px; border-radius:9px; font-size:11.5px; font-weight:700; color:#fff; }
+    .prov-chip img { width:22px; height:22px; border-radius:5px; }
+    .prov-type { font-size:9px; background:rgba(56,189,248,0.18); color:var(--blue); padding:2px 5px; border-radius:4px; font-weight:800; }
 
-    .credits-box { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:10px 14px; margin-bottom:14px; font-size:13px; line-height:1.7; }
+    .credits-box { background:var(--sec); border:1px solid var(--border); border-radius:12px; padding:9px 12px; margin-bottom:12px; font-size:12.5px; line-height:1.65; }
     .credits-box div { border-bottom:1px solid rgba(255,255,255,0.06); padding:4px 0; }
     .credits-box div:last-child { border-bottom:none; }
-    .credits-box b { color:#fff; margin-right:8px; }
+    .credits-box b { color:#fff; margin-right:6px; }
     .credits-box span { color:var(--blue); }
 
-    .review-card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:10px; font-size:12.5px; line-height:1.5; }
-    .load-more { width:100%; margin-top:14px; padding:12px; border-radius:999px; background:var(--card); border:1px solid var(--border); color:#fff; font-weight:800; cursor:pointer; }
+    .review-card { background:var(--sec); border:1px solid var(--border); border-radius:10px; padding:11px; margin-bottom:8px; font-size:12px; line-height:1.5; }
+
+    /* Sticky Mobile Bottom Navigation */
+    .mobile-bottom-nav {
+      position:fixed; bottom:0; left:0; right:0; z-index:300;
+      background:rgba(10,12,18,0.96); backdrop-filter:blur(14px);
+      border-top:1px solid var(--border);
+      display:grid; grid-template-columns:repeat(4,1fr);
+      padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+    .mb-item {
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+      color:var(--muted); font-size:10px; font-weight:700; cursor:pointer; padding:4px 0;
+    }
+    .mb-item.active { color:var(--gold); }
+    .mb-item span.ico { font-size:17px; line-height:1; }
 
     .modal-bg { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); backdrop-filter:blur(6px); z-index:900; justify-content:center; align-items:center; padding:14px; }
-    .modal-box { width:100%; max-width:420px; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px; max-height:85vh; overflow-y:auto; }
+    .modal-box { width:100%; max-width:420px; background:var(--sec); border:1px solid var(--border); border-radius:14px; padding:16px; max-height:85vh; overflow-y:auto; }
     .stars-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:12px 0; }
     .star-pick { background:var(--card); border:1px solid var(--border); color:#fff; padding:8px 0; border-radius:8px; font-weight:700; cursor:pointer; }
     .star-pick.sel { background:var(--gold); color:#000; }
-    .toast { display:none; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#181a24; border:1px solid var(--gold); color:#fff; padding:10px 16px; border-radius:999px; font-size:12.5px; font-weight:700; z-index:9999; white-space:nowrap; }
+    .toast { display:none; position:fixed; bottom:74px; left:50%; transform:translateX(-50%); background:#181a24; border:1px solid var(--gold); color:#fff; padding:9px 15px; border-radius:999px; font-size:12px; font-weight:700; z-index:9999; white-space:nowrap; }
   </style>
 </head>
 <body>
 
-  <!-- Top Utility Bar -->
-  <div class="util-bar">
-    <div class="util-inner">
-      <div class="util-left">
-        <span class="live-clock" id="liveClock">Loading Time...</span>
-        <div class="breaking-strip">
-          <span class="brk-pill">🔥 Breaking:</span>
-          <span class="brk-text" id="breakingHeadline" onclick="heroClick()">Loading latest cinema headlines...</span>
-        </div>
-      </div>
-      <div class="util-right">
-        <span style="cursor:pointer;" onclick="document.getElementById('nlEmail').focus()">Newsletter</span> |
-        <span>Follow Us:</span>
-        <span class="soc-dot" style="background:#dc2626;" onclick="window.open(AD_LINKS.smartLink,'_blank')">▶</span>
-        <span class="soc-dot" style="background:#2563eb;" onclick="window.open(AD_LINKS.smartLink,'_blank')">f</span>
-        <span class="soc-dot" style="background:#1f2937;" onclick="window.open(AD_LINKS.smartLink,'_blank')">𝕏</span>
-        <span class="soc-dot" style="background:#db2777;" onclick="window.open(AD_LINKS.smartLink,'_blank')">◎</span>
-      </div>
+  <!-- Mobile Topbar -->
+  <div class="topbar">
+    <div class="brand" onclick="backToHome()">
+      <span class="brand-mark" id="brandLogo">CineScore</span>
     </div>
+    <div class="search-wrap">
+      <input type="text" id="qInput" placeholder="Search movies, OTT..." onkeydown="if(event.key==='Enter') searchAll()">
+      <button onclick="searchAll()">🔍</button>
+    </div>
+    <button class="nav-icon-btn" id="alertsBtn" onclick="openAlertsModal()">🔔 <span id="alertCount">0</span></button>
   </div>
 
-  <!-- Main Header -->
-  <header class="main-header">
-    <div class="header-inner">
-      <div class="brand" onclick="backToHome()">
-        <div class="brand-icon">🎞</div>
-        <div class="brand-txt">
-          <h1 id="brandLogo">CineVibe<span>BD</span></h1>
-          <small>Your Ultimate Entertainment Destination</small>
-        </div>
-      </div>
-
-      <nav class="nav-links">
-        <button class="nav-btn active" onclick="backToHome()">🏠 Home</button>
-        <button class="nav-btn" onclick="loadCategory('today')">Movie News</button>
-        <button class="nav-btn" onclick="toggleAllOttDrawer(true)">OTT Updates</button>
-        <button class="nav-btn" onclick="document.getElementById('boxOfficeSection').scrollIntoView({behavior:'smooth'})">Box Office</button>
-        <button class="nav-btn" onclick="loadCategory('upcoming')">Trailers</button>
-        <button class="nav-btn" onclick="document.getElementById('celebSection').scrollIntoView({behavior:'smooth'})">Celebrities</button>
-      </nav>
-
-      <div class="header-right">
-        <div class="search-wrap">
-          <input type="text" id="qInput" placeholder="Search movies, news..." onkeydown="if(event.key==='Enter') searchAll()">
-          <button onclick="searchAll()">🔍</button>
-        </div>
-        <button class="alert-bell-btn" id="alertsBtn" onclick="openAlertsModal()">🔔 <span id="alertCount">0</span></button>
-      </div>
-    </div>
-  </header>
+  <!-- Compact Live Breaking Bar -->
+  <div class="live-ticker">
+    <span class="brk-badge">🔥 LIVE</span>
+    <span class="brk-headline" id="breakingHeadline" onclick="heroClick()">Loading latest movie releases...</span>
+    <span class="live-time-chip" id="liveClock"></span>
+  </div>
 
   <div class="notice-bar" id="noticeBar" onclick="window.open(AD_LINKS.smartLink, '_blank')"></div>
 
   <!-- Home View -->
-  <div id="homeView" class="wrap">
-    <!-- Hero + Live Updates -->
-    <div class="hero-grid">
-      <div class="hero-box" onclick="heroClick()">
-        <img class="hero-bg" id="heroBg" src="" alt="">
-        <div class="hero-content">
-          <span class="hero-badge" id="heroTag">🔥 BREAKING NEWS</span>
-          <div class="hero-title" id="heroTitle">Loading Latest Movies...</div>
-          <div class="hero-sub" id="heroSub">Official Release Dates, Trailers & OTT Updates</div>
-          <div class="hero-cta-row">
-            <button class="hero-btn" onclick="event.stopPropagation(); heroClick()">Read Full Story ➔</button>
-            <div class="hero-dots" id="heroDots"></div>
-          </div>
+  <div id="homeView" class="app-wrap">
+    <!-- Hero Spotlight -->
+    <div class="hero" onclick="heroClick()">
+      <img class="hero-bg" id="heroBg" src="" alt="">
+      <div class="hero-bottom">
+        <img class="hero-poster" id="heroPoster" src="" alt="">
+        <div style="min-width:0;flex:1;">
+          <span class="hero-tag" id="heroTag">RELEASE RADAR</span>
+          <div class="hero-title" id="heroTitle">Loading Movies...</div>
+          <div class="hero-sub" id="heroSub">Release Dates & OTT Streaming</div>
+          <div class="hero-dots" id="heroDots"></div>
         </div>
-      </div>
-
-      <div class="live-box">
-        <div class="live-head">
-          <h3>LIVE UPDATES</h3>
-          <span class="live-refresh" onclick="refreshLiveUpdates()">Auto Refresh: <span id="autoRefreshSec">30</span>s ↻</span>
-        </div>
-        <div class="live-timeline" id="liveUpdatesList"></div>
-        <div class="live-foot" onclick="loadCategory('trending')">View All Updates ➔</div>
       </div>
     </div>
 
-    <!-- AD PLACEMENT 1: Top Banner 320x50 -->
+    <!-- HOME BANNER 1 (320x50) -->
     <div class="ad-banner-wrap">
-      <div class="ad-banner-box">
-        <script>
-          atOptions = {
-            'key' : '2f860c633961a49b1d05f3575a456ec8',
-            'format' : 'iframe',
-            'height' : 50,
-            'width' : 320,
-            'params' : {}
-          };
-        </script>
-        <script data-cfasync="false" src="https://bancadeltempoidea.org/22/2f860c633961a49b1d05f3575a456ec8"></script>
-      </div>
-    </div>
-
-    <!-- Horizontal Watch by OTT Strip (Screenshot Match) -->
-    <div class="ott-strip-bar">
-      <div class="ott-intro-card" onclick="toggleAllOttDrawer()">
-        <div class="ott-play-icon">▶</div>
-        <div>
-          <div style="font-size:14px;font-weight:900;">Watch by OTT</div>
-          <div style="font-size:11px;color:var(--muted);"><span id="totalOttTitles">16,628</span>+ Titles • 17 Apps</div>
+      <div class="ad-banner-card">
+        <span class="ad-label">Sponsored</span>
+        <div id="homeBanner1">
+          <script>
+            atOptions = {
+              'key' : '2f860c633961a49b1d05f3575a456ec8',
+              'format' : 'iframe',
+              'height' : 50,
+              'width' : 320,
+              'params' : {}
+            };
+          </script>
+          <script data-cfasync="false" src="https://bancadeltempoidea.org/22/2f860c633961a49b1d05f3575a456ec8"></script>
         </div>
       </div>
-      <div id="ottStripItems" style="display:flex;gap:8px;"></div>
-      <div class="ott-viewall-card" onclick="toggleAllOttDrawer()">
-        <div style="font-size:16px;">🍿</div>
-        <div style="font-size:11.5px;font-weight:800;color:var(--gold);margin-top:2px;">View All OTT ➔</div>
-      </div>
     </div>
 
-    <!-- Expandable Full 17 OTT Platforms Grid -->
-    <div id="allOttDrawer">
+    <!-- Watch by OTT Section (Mobile 3-Column Grid) -->
+    <section class="ott-section" id="ottSection">
+      <div class="ott-header">
+        <div class="ott-title-left">
+          <div class="ott-accent"></div>
+          <h2>Watch by OTT</h2>
+        </div>
+      </div>
+      <div class="ott-stats-row">
+        <div class="ott-stat-pill"><span class="dot-cyan"></span> <span id="totalOttTitles">16,628</span> titles</div>
+        <div class="ott-stat-pill"><span class="dot-purple"></span> <span id="totalOttPlatforms">17</span> platforms</div>
+      </div>
       <div class="ott-grid" id="ottGrid"></div>
+    </section>
+
+    <!-- HOME BANNER 2 (320x50 Isolated Frame) -->
+    <div class="ad-banner-wrap">
+      <div class="ad-banner-card">
+        <span class="ad-label">Sponsored</span>
+        <div id="homeBanner2"></div>
+      </div>
     </div>
 
-    <!-- 3-Column Portal Layout -->
-    <div class="portal-layout">
-      <!-- Left Sidebar: Top Categories -->
-      <aside class="side-panel">
-        <div class="side-head-red">🎬 Top Categories</div>
-        <div class="top-cats-list" id="topCatsList">
-          <div class="tcat-item active" onclick="selectIndustry('all', this)">🔥 All Global Movies</div>
-          <div class="tcat-item" onclick="selectIndustry('US', this)">🎬 Hollywood News</div>
-          <div class="tcat-item" onclick="selectIndustry('IN_HI', this)">🎥 Bollywood News</div>
-          <div class="tcat-item" onclick="selectIndustry('IN_TE', this)">🎞️ Tollywood News</div>
-          <div class="tcat-item" onclick="selectIndustry('IN_TA', this)">📽️ Kollywood News</div>
-          <div class="tcat-item" onclick="selectIndustry('BD', this)">🇧🇩 Bengali Cinema</div>
-          <div class="tcat-item" onclick="selectIndustry('KR', this)">🇰🇷 Korean Cinema</div>
-          <div class="tcat-item" onclick="toggleAllOttDrawer(true)">📺 OTT Updates</div>
-          <div class="tcat-item" onclick="document.getElementById('boxOfficeSection').scrollIntoView({behavior:'smooth'})">🎟️ Box Office</div>
-        </div>
-      </aside>
-
-      <!-- Center Main Content -->
-      <main>
-        <div class="sec-line-head">
-          <h2>Latest Movie News</h2>
-          <div class="sec-line"></div>
-          <span class="view-all-link" onclick="loadCategory('trending')">View All ➔</span>
-        </div>
-
-        <!-- Featured Lead + 3 Mini News Cards -->
-        <div class="news-showcase" id="newsShowcase"></div>
-
-        <!-- Premium Filter Pills + Country & Exact Date Picker -->
-        <div class="cats">
-          <button class="cat-pill active" onclick="loadCategory('today', this)">🔥 Released Today</button>
-          <button class="cat-pill" onclick="loadCategory('upcoming', this)">📅 Upcoming Calendar</button>
-          <button class="cat-pill" onclick="loadCategory('trending', this)">⚡ Trending</button>
-          <button class="cat-pill" onclick="loadCategory('top_rated', this)">⭐ Top Movies</button>
-          <button class="cat-pill" onclick="loadCategory('free', this)">🆓 Free Movies</button>
-          <button class="cat-pill" onclick="loadCategory('now_playing', this)">🎟️ In Theaters</button>
-        </div>
-
-        <div class="sub-controls">
-          <div class="ctrl-group">
-            <label for="countryFilter">🌍 Country:</label>
-            <select id="countryFilter" class="premium-input" onchange="onCountryChange(this.value)">
-              <option value="">All Countries</option>
-              <option value="US">🇺🇸 United States</option>
-              <option value="IN">🇮🇳 India</option>
-              <option value="BD">🇧🇩 Bangladesh</option>
-              <option value="KR">🇰🇷 South Korea</option>
-              <option value="JP">🇯🇵 Japan</option>
-              <option value="GB">🇬🇧 United Kingdom</option>
-              <option value="FR">🇫🇷 France</option>
-              <option value="ES">🇪🇸 Spain</option>
-              <option value="DE">🇩🇪 Germany</option>
-            </select>
-          </div>
-          <div class="ctrl-group">
-            <label for="datePicker">📆 Date:</label>
-            <input type="date" id="datePicker" class="premium-input" onchange="onDatePick(this.value)">
-          </div>
-        </div>
-
-        <div class="sec-line-head" style="margin-top:6px;">
-          <h2 id="mainGridTitle">Released Today</h2>
-          <div class="sec-line"></div>
-          <span class="view-all-link" id="mainGridSub" style="color:var(--blue);">Live</span>
-        </div>
-
-        <div class="grid" id="mainGrid"></div>
-        <button class="load-more" id="loadMoreBtn" onclick="loadMore()">Load More Movies</button>
-
-        <!-- AD PLACEMENT 2: Smartlink High-CTR Sponsored Bar -->
-        <a class="sponsored-strip" href="https://directyp.org/4/4efb0f438c711d6932662cc00c8e4d56" target="_blank" rel="nofollow">
-          <div>
-            <span class="sp-badge">SPONSORED</span>
-            <div style="font-size:13px;font-weight:700;margin-top:4px;">🎬 Fast HD Streaming Offers & Featured OTT Access</div>
-          </div>
-          <span class="sp-cta">Open ➔</span>
-        </a>
-      </main>
-
-      <!-- Right Sidebar: Trending Now, Newsletter, Movie Trailers -->
-      <aside>
-        <div class="side-panel">
-          <div class="side-head-dark"><span>🔥 Trending Now</span><span style="font-size:11px;color:var(--red);font-weight:800;">Top 5</span></div>
-          <div id="trendingRightList"></div>
-        </div>
-
-        <div class="newsletter-card">
-          <div style="font-size:14px;font-weight:900;">CineVibe<span style="color:var(--red);">BD</span> <span style="color:var(--gold);">Stay Updated!</span></div>
-          <p style="font-size:11.5px;color:var(--muted);margin-top:3px;">Subscribe for daily OTT & movie release alerts.</p>
-          <div class="nl-form">
-            <input type="email" id="nlEmail" placeholder="Enter your email...">
-            <button onclick="subscribeNewsletter()">Subscribe</button>
-          </div>
-        </div>
-
-        <div class="side-panel">
-          <div class="side-head-dark"><span>🔥 Movie Trailers</span><span class="view-all-link" onclick="loadCategory('upcoming')">View All ➔</span></div>
-          <div id="trailersRightList"></div>
-        </div>
-      </aside>
+    <!-- Premium Category & Industry Pills -->
+    <div class="cats" id="filterSection">
+      <button class="cat-pill active" onclick="loadCategory('today', this)">🔥 Today</button>
+      <button class="cat-pill" onclick="loadCategory('upcoming', this)">📅 Calendar</button>
+      <button class="cat-pill" onclick="loadCategory('trending', this)">⚡ Trending</button>
+      <button class="cat-pill" onclick="loadCategory('top_rated', this)">⭐ Top Movies</button>
+      <button class="cat-pill" onclick="loadCategory('free', this)">🆓 Free</button>
+      <button class="cat-pill" onclick="selectIndustry('US', this)">🎬 Hollywood</button>
+      <button class="cat-pill" onclick="selectIndustry('IN_HI', this)">🎥 Bollywood</button>
+      <button class="cat-pill" onclick="selectIndustry('BD', this)">🇧🇩 Bangla</button>
+      <button class="cat-pill" onclick="selectIndustry('KR', this)">🇰🇷 Korean</button>
     </div>
 
-    <!-- Bottom Industry Showcase Cards (Matches Screenshot Bottom) -->
-    <div class="industry-grid" id="industryGrid"></div>
+    <!-- Country & Exact Date Picker -->
+    <div class="sub-controls">
+      <div class="ctrl-group">
+        <label for="countryFilter">🌍 Country</label>
+        <select id="countryFilter" class="premium-input" onchange="onCountryChange(this.value)">
+          <option value="">All Countries</option>
+          <option value="US">🇺🇸 USA</option>
+          <option value="IN">🇮🇳 India</option>
+          <option value="BD">🇧🇩 Bangladesh</option>
+          <option value="KR">🇰🇷 South Korea</option>
+          <option value="JP">🇯🇵 Japan</option>
+          <option value="GB">🇬🇧 UK</option>
+          <option value="FR">🇫🇷 France</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <label for="datePicker">📆 Release Date</label>
+        <input type="date" id="datePicker" class="premium-input" onchange="onDatePick(this.value)">
+      </div>
+    </div>
 
-    <!-- Celebrities & Top Box Office -->
-    <div id="celebSection" style="margin-top:16px;">
-      <div class="sec-line-head"><h2>Popular Celebrities</h2><div class="sec-line"></div><span class="view-all-link">StarMeter</span></div>
+    <!-- Featured Picks (from site-data.json if present) -->
+    <div id="featuredSec" style="display:none;">
+      <div class="sec-head"><h2 class="sec-title">Featured Picks</h2><span class="sec-sub">Editor's Choice</span></div>
+      <div class="h-scroll" id="featuredScroll"></div>
+    </div>
+
+    <!-- Main Movies Grid -->
+    <div class="sec-head">
+      <h2 class="sec-title" id="mainGridTitle">Released Today</h2>
+      <span class="sec-sub" id="mainGridSub">Live</span>
+    </div>
+    <div class="grid" id="mainGrid"></div>
+    <button class="load-more" id="loadMoreBtn" onclick="loadMore()">Load More Movies</button>
+
+    <!-- Sponsored High-CTR Strip -->
+    <a class="sponsored-strip" href="https://directyp.org/4/4efb0f438c711d6932662cc00c8e4d56" target="_blank" rel="nofollow">
+      <div>
+        <span class="sp-badge">SPONSORED</span>
+        <div style="font-size:12.5px;font-weight:700;margin-top:3px;">🎬 Fast HD Streaming & OTT Offers</div>
+      </div>
+      <span class="sp-cta">Open ➔</span>
+    </a>
+
+    <!-- Celebrities -->
+    <div id="celebSection">
+      <div class="sec-head"><h2 class="sec-title">Popular Celebrities</h2><span class="sec-sub">StarMeter</span></div>
       <div class="h-scroll" id="celebScroll"></div>
     </div>
 
-    <div id="boxOfficeSection" style="margin-top:16px;">
-      <div class="sec-line-head"><h2>Top Box Office (US)</h2><div class="sec-line"></div><span class="view-all-link">In Theaters</span></div>
+    <!-- Box Office -->
+    <div id="boxOfficeSection">
+      <div class="sec-head"><h2 class="sec-title">Top Box Office</h2><span class="sec-sub">In Theaters</span></div>
       <div class="bo-grid" id="boxOfficeGrid"></div>
     </div>
   </div>
@@ -669,121 +444,123 @@
       <button class="sleek-btn" onclick="shareCurrentMovie()">↗ Share</button>
     </div>
 
-    <!-- AD PLACEMENT 3: DirectLink_1 on Unlock Gate -->
-    <div class="unlock-gate" id="unlockGate" style="display:none;">
-      <img id="gatePoster" src="" alt="">
-      <h2 id="gateTitle" style="font-size:20px;font-weight:800;margin-bottom:6px;"></h2>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:4px;">Tap below to unlock Official Trailer, OTT Platforms, Release Timer & Full Details</p>
-      <button class="unlock-btn" onclick="triggerGateUnlock()">🔓 Unlock & Watch Now ➔</button>
+    <!-- DETAIL TOP BANNER (320x50) -->
+    <div class="ad-banner-wrap" style="margin-top:4px;">
+      <div class="ad-banner-card">
+        <span class="ad-label">Sponsored</span>
+        <div id="detailBanner1"></div>
+      </div>
     </div>
 
-    <!-- Unlocked Content -->
-    <div id="unlockedContent">
-      <h1 class="d-title" id="dTitle"></h1>
-      <div class="d-sub" id="dSub"></div>
+    <h1 class="d-title" id="dTitle"></h1>
+    <div class="d-sub" id="dSub"></div>
 
-      <!-- Gesture Player with Trailer Ad Overlay -->
-      <div class="player-shell" id="playerShell">
-        <div class="player-media-wrap" id="playerMediaWrap">
-          <div id="ytPlayerMount" style="width:100%;height:100%;"></div>
-          <video id="html5Video" playsinline style="display:none;width:100%;height:100%;"></video>
-        </div>
-        <div class="gesture-layer" id="gestureLayer"></div>
+    <!-- Video Player with Trailer Ad Overlay -->
+    <div class="player-shell" id="playerShell">
+      <div class="player-media-wrap" id="playerMediaWrap">
+        <div id="ytPlayerMount" style="width:100%;height:100%;"></div>
+        <video id="html5Video" playsinline style="display:none;width:100%;height:100%;"></video>
+      </div>
+      <div class="gesture-layer" id="gestureLayer"></div>
 
-        <!-- Trailer Ad Trigger Overlay -->
-        <div class="trailer-ad-overlay" id="trailerAdOverlay" onclick="handleTrailerClick()">
-          <div class="trailer-play-circle">▶</div>
-          <div style="font-size:15px;font-weight:800;">Watch Official Trailer</div>
-          <div style="font-size:11.5px;color:#d1d5db;">Tap to verify & play HD trailer</div>
-        </div>
-
-        <div class="p-hud" id="pHud">🔊 100%</div>
-        <div class="p-skip-hud left" id="skipLeft">⏪ -10s</div>
-        <div class="p-skip-hud right" id="skipRight">⏩ +10s</div>
-        <div class="p-controls" id="pControls">
-          <button class="p-ctrl-btn" id="pPlayBtn" onclick="togglePlayPause(event)">▶</button>
-          <input type="range" class="p-seek" id="pSeek" min="0" max="100" value="0" oninput="onSeekInput(this.value)">
-          <span class="p-time" id="pTime">0:00 / 0:00</span>
-          <button class="p-ctrl-btn" onclick="toggleFullscreen(event)">⛶</button>
-        </div>
+      <!-- Trailer Ad Click Overlay -->
+      <div class="trailer-ad-overlay" id="trailerAdOverlay" onclick="handleTrailerClick()">
+        <div class="trailer-play-circle">▶</div>
+        <div style="font-size:14.5px;font-weight:900;">Watch Official Trailer</div>
+        <div style="font-size:11px;color:#d1d5db;">Tap to unlock & play HD trailer</div>
       </div>
 
-      <!-- AD PLACEMENT 4: DirectLink_2 on Watch Official / Free Stream -->
-      <div class="action-strip">
-        <button class="action-primary" id="watchActionBtn" onclick="handleWatchAction()">▶ Watch Official / OTT Stream ➔</button>
-        <button class="action-sec" id="notifyBtn" onclick="toggleNotifySave()">🔔 Notify on Release</button>
-        <button class="action-sec" onclick="shareCurrentMovie()">↗ Share Movie</button>
+      <div class="p-hud" id="pHud">🔊 100%</div>
+      <div class="p-skip-hud left" id="skipLeft">⏪ -10s</div>
+      <div class="p-skip-hud right" id="skipRight">⏩ +10s</div>
+      <div class="p-controls" id="pControls">
+        <button class="p-ctrl-btn" id="pPlayBtn" onclick="togglePlayPause(event)">▶</button>
+        <input type="range" class="p-seek" id="pSeek" min="0" max="100" value="0" oninput="onSeekInput(this.value)">
+        <span class="p-time" id="pTime">0:00 / 0:00</span>
+        <button class="p-ctrl-btn" onclick="toggleFullscreen(event)">⛶</button>
       </div>
+    </div>
 
-      <!-- Release Date & Live Countdown Timer -->
-      <div class="release-card">
-        <div class="rc-top">
-          <div>
-            <small style="color:var(--muted);font-weight:700;font-size:10.5px;">RELEASE DATE & STATUS</small>
-            <div style="font-size:16px;font-weight:900;margin-top:2px;" id="dReleaseDate">TBA</div>
-          </div>
-          <div style="font-size:12.5px;font-weight:800;color:var(--gold);" id="dCountdown">Upcoming</div>
-        </div>
-        <div class="countdown-grid" id="countdownGrid">
-          <div class="cd-box"><b id="cdDays">00</b><span>Days</span></div>
-          <div class="cd-box"><b id="cdHours">00</b><span>Hours</span></div>
-          <div class="cd-box"><b id="cdMins">00</b><span>Mins</span></div>
-          <div class="cd-box"><b id="cdSecs">00</b><span>Secs</span></div>
-        </div>
-      </div>
+    <div class="action-strip">
+      <button class="action-primary" id="watchActionBtn" onclick="handleWatchAction()">▶ Watch Official / OTT Stream ➔</button>
+      <button class="action-sec" id="notifyBtn" onclick="toggleNotifySave()">🔔 Notify on Release</button>
+      <button class="action-sec" onclick="shareCurrentMovie()">↗ Share Movie</button>
+    </div>
 
-      <div class="imdb-score-bar">
-        <div class="sb-item"><small>RATING</small><strong id="scImdb">★ 8.2/10</strong></div>
-        <div class="sb-item" onclick="openRateModal()" style="cursor:pointer;"><small>YOUR RATING</small><strong id="scUser" style="color:var(--blue);">☆ Rate</strong></div>
-        <div class="sb-item"><small>POPULARITY</small><strong id="scPop" style="color:var(--green);">#1</strong></div>
-      </div>
-
-      <div class="d-overview-row">
-        <img class="d-poster" id="dPoster" src="" alt="">
-        <div style="flex:1;min-width:0;">
-          <div class="genre-pills" id="dGenres"></div>
-          <p class="plot" id="dPlot"></p>
-        </div>
-      </div>
-
-      <!-- AD PLACEMENT 5: DirectLink_3 High-CTR Sponsored Card -->
-      <a class="sponsored-strip" href="https://asiafilm.org/4/f34d3f9acbc49fb11f845025" target="_blank" rel="nofollow">
+    <!-- Live Release Date & Countdown Timer -->
+    <div class="release-card">
+      <div class="rc-top">
         <div>
-          <span class="sp-badge">SPONSORED</span>
-          <div style="font-size:13px;font-weight:700;margin-top:4px;">⚡ Unlock Fast HD Streaming & Special Access</div>
+          <small style="color:var(--muted);font-weight:700;font-size:10px;">RELEASE DATE & STATUS</small>
+          <div style="font-size:15px;font-weight:900;margin-top:2px;" id="dReleaseDate">TBA</div>
         </div>
-        <span class="sp-cta">Watch ➔</span>
-      </a>
-
-      <!-- Banner inside Detail View -->
-      <div class="ad-banner-wrap">
-        <div class="ad-banner-box">
-          <a href="https://directyp.org/4/4efb0f438c711d6932662cc00c8e4d56" target="_blank" rel="nofollow" style="color:#f5c518;font-size:12.5px;font-weight:800;padding:8px 14px;">
-            🔥 Watch HD Movies & Live OTT Updates — Tap Here ➔
-          </a>
-        </div>
+        <div style="font-size:12px;font-weight:800;color:var(--gold);" id="dCountdown">Upcoming</div>
       </div>
-
-      <div class="watch-box">
-        <b style="font-size:14px;color:var(--gold);">📺 Available on OTT Platforms</b>
-        <div class="prov-list" id="provList"></div>
+      <div class="countdown-grid" id="countdownGrid">
+        <div class="cd-box"><b id="cdDays">00</b><span>Days</span></div>
+        <div class="cd-box"><b id="cdHours">00</b><span>Hours</span></div>
+        <div class="cd-box"><b id="cdMins">00</b><span>Mins</span></div>
+        <div class="cd-box"><b id="cdSecs">00</b><span>Secs</span></div>
       </div>
-
-      <div class="credits-box" id="creditsBox"></div>
-
-      <div class="sec-line-head"><h2>Top Cast</h2><div class="sec-line"></div></div>
-      <div class="h-scroll" id="castScroll"></div>
-
-      <div class="sec-line-head" style="margin-top:14px;"><h2>Details & Box Office</h2><div class="sec-line"></div></div>
-      <div class="credits-box" id="boxOfficeDetails"></div>
-
-      <div class="sec-line-head"><h2>User Reviews</h2><div class="sec-line"></div></div>
-      <div id="reviewsList"></div>
-
-      <div class="sec-line-head"><h2>More Like This</h2><div class="sec-line"></div></div>
-      <div class="grid" id="similarGrid"></div>
     </div>
+
+    <div class="imdb-score-bar">
+      <div class="sb-item"><small>RATING</small><strong id="scImdb">★ 8.2/10</strong></div>
+      <div class="sb-item" onclick="openRateModal()" style="cursor:pointer;"><small>YOUR RATING</small><strong id="scUser" style="color:var(--blue);">☆ Rate</strong></div>
+      <div class="sb-item"><small>POPULARITY</small><strong id="scPop" style="color:var(--green);">#1</strong></div>
+    </div>
+
+    <div class="d-overview-row">
+      <img class="d-poster" id="dPoster" src="" alt="">
+      <div style="flex:1;min-width:0;">
+        <div class="genre-pills" id="dGenres"></div>
+        <p class="plot" id="dPlot"></p>
+      </div>
+    </div>
+
+    <!-- DETAIL MID BANNER (320x50) + Sponsored Card -->
+    <div class="ad-banner-wrap">
+      <div class="ad-banner-card">
+        <span class="ad-label">Sponsored</span>
+        <div id="detailBanner2"></div>
+      </div>
+    </div>
+
+    <a class="sponsored-strip" href="https://asiafilm.org/4/f34d3f9acbc49fb11f845025" target="_blank" rel="nofollow">
+      <div>
+        <span class="sp-badge">SPONSORED</span>
+        <div style="font-size:12.5px;font-weight:700;margin-top:3px;">⚡ Fast HD Streaming & Direct Access</div>
+      </div>
+      <span class="sp-cta">Watch ➔</span>
+    </a>
+
+    <div class="watch-box">
+      <b style="font-size:13.5px;color:var(--gold);">📺 Available on OTT Platforms</b>
+      <div class="prov-list" id="provList"></div>
+    </div>
+
+    <div class="credits-box" id="creditsBox"></div>
+
+    <div class="sec-head"><h2 class="sec-title">Top Cast</h2></div>
+    <div class="h-scroll" id="castScroll"></div>
+
+    <div class="sec-head"><h2 class="sec-title">Details & Box Office</h2></div>
+    <div class="credits-box" id="boxOfficeDetails"></div>
+
+    <div class="sec-head"><h2 class="sec-title">User Reviews</h2></div>
+    <div id="reviewsList"></div>
+
+    <div class="sec-head"><h2 class="sec-title">More Like This</h2></div>
+    <div class="grid" id="similarGrid"></div>
   </div>
+
+  <!-- Sticky Mobile Bottom App Navigation -->
+  <nav class="mobile-bottom-nav">
+    <div class="mb-item active" onclick="mobileNav('home', this)"><span class="ico">🏠</span><span>Home</span></div>
+    <div class="mb-item" onclick="mobileNav('ott', this)"><span class="ico">📺</span><span>OTT Apps</span></div>
+    <div class="mb-item" onclick="mobileNav('calendar', this)"><span class="ico">📅</span><span>Calendar</span></div>
+    <div class="mb-item" onclick="mobileNav('alerts', this)"><span class="ico">🔔</span><span>Alerts</span></div>
+  </nav>
 
   <!-- Modals -->
   <div class="modal-bg" id="alertsModal" onclick="if(event.target===this) this.style.display='none'">
@@ -818,41 +595,40 @@
 
     // === আপনার Adsterra Direct Link সমূহ ===
     const AD_LINKS = {
-      gateLink: 'https://auctionr.org/4/81600715177eea404486411b72771077',   // DirectLink_1
-      watchLink: 'https://asiafilm.org/4/a555ec6bc7d6af27618f9ba45943fffd',  // DirectLink_2
+      gateLink: 'https://auctionr.org/4/81600715177eea404486411b72771077',   // DirectLink_1 (Movie Poster Click)
+      watchLink: 'https://asiafilm.org/4/a555ec6bc7d6af27618f9ba45943fffd',  // DirectLink_2 (Trailer & Stream Click)
       midLink: 'https://asiafilm.org/4/f34d3f9acbc49fb11f845025',            // DirectLink_3
-      smartLink: 'https://directyp.org/4/4efb0f438c711d6932662cc00c8e4d56'   // Smartlink
+      smartLink: 'https://directyp.org/4/4efb0f438c711d6932662cc00c8e4d56'   // Smartlink (Platform Button Click)
     };
-    const MAX_GATE_CLICKS = 2;
 
     const OTT_PLATFORMS = [
-      { id:'netflix', name:'Netflix', providerId:8, region:'US', baseCount:3439, newCount:14, ring:'linear-gradient(135deg,#dc2626,#991b1b)', bg:'#000', color:'#e50914', text:'NETFLIX', short:'N', fontSize:'30px' },
-      { id:'prime', name:'Prime Video', providerId:9, region:'US', baseCount:4770, newCount:16, ring:'linear-gradient(135deg,#38bdf8,#0284c7)', bg:'#00a8e1', color:'#fff', text:'prime video', short:'prime<br>video', fontSize:'11px' },
-      { id:'disney', name:'Disney+', providerId:337, region:'US', baseCount:310, newCount:5, ring:'linear-gradient(135deg,#38bdf8,#1e40af)', bg:'#0a1e5e', color:'#fff', text:'Disney+', short:'Disney+', fontSize:'12px' },
-      { id:'jiohotstar', name:'JioHotstar', providerId:122, region:'IN', baseCount:2793, newCount:6, ring:'linear-gradient(135deg,#a855f7,#ec4899)', bg:'linear-gradient(135deg,#1e1b4b,#db2777)', color:'#fff', text:'JioHotstar', short:'✦', fontSize:'28px' },
-      { id:'zee5', name:'Zee5', providerId:232, region:'IN', baseCount:985, newCount:2, ring:'linear-gradient(135deg,#c084fc,#22c55e)', bg:'#09090b', color:'#fff', text:'ZEE5', short:'ZEE5', fontSize:'13px' },
-      { id:'sonyliv', name:'SonyLiv', providerId:237, region:'IN', baseCount:615, newCount:9, ring:'linear-gradient(135deg,#6366f1,#0ea5e9)', bg:'linear-gradient(135deg,#0f172a,#312e81)', color:'#fff', text:'SONY liv', short:'SONY', fontSize:'11px' },
-      { id:'chorki', name:'Chorki', providerId:1769, region:'BD', fallbackLang:'bn', baseCount:100, newCount:1, ring:'linear-gradient(135deg,#ef4444,#b91c1c)', bg:'#fff', color:'#dc2626', text:'CHORKI', short:'CHORKI', fontSize:'10px' },
-      { id:'bongo', name:'Bongo', providerId:null, region:'BD', fallbackLang:'bn', baseCount:302, newCount:1, ring:'linear-gradient(135deg,#ef4444,#dc2626)', bg:'#fff', color:'#dc2626', text:'BONGO', short:'BONGO', fontSize:'11px' },
-      { id:'hoichoi', name:'Hoichoi', providerId:315, region:'IN', fallbackLang:'bn', baseCount:490, newCount:2, ring:'linear-gradient(135deg,#f43f5e,#e11d48)', bg:'#e11d48', color:'#fff', text:'Hoichoi', short:'H!', fontSize:'24px' },
-      { id:'deepto', name:'Deepto Play', providerId:null, region:'BD', fallbackLang:'bn', baseCount:22, newCount:1, ring:'linear-gradient(135deg,#1d4ed8,#1e3a8a)', bg:'#090d1e', color:'#38bdf8', text:'Deepto Play', short:'দীপ্ত', fontSize:'12px' },
-      { id:'iscreen', name:'iScreen', providerId:null, region:'BD', fallbackLang:'bn', baseCount:34, newCount:0, ring:'linear-gradient(135deg,#ef4444,#991b1b)', bg:'#09090b', color:'#fff', text:'iScreen', short:'iScreen', fontSize:'11px' },
-      { id:'mxplayer', name:'MX Player', providerId:515, region:'IN', baseCount:1469, newCount:4, ring:'linear-gradient(135deg,#3b82f6,#1d4ed8)', bg:'#2563eb', color:'#fff', text:'MX Player', short:'MX', fontSize:'18px' },
-      { id:'crunchyroll', name:'Crunchyroll', providerId:283, region:'US', baseCount:312, newCount:7, ring:'linear-gradient(135deg,#fb923c,#ea580c)', bg:'#f97316', color:'#fff', text:'Crunchyroll', short:'◔', fontSize:'28px' },
-      { id:'viki', name:'Viki', providerId:344, region:'US', fallbackLang:'ko', baseCount:267, newCount:2, ring:'linear-gradient(135deg,#38bdf8,#ec4899)', bg:'#0ea5e9', color:'#fff', text:'Viki', short:'VIKI', fontSize:'15px' },
-      { id:'paramount', name:'Paramount+', providerId:531, region:'US', baseCount:257, newCount:3, ring:'linear-gradient(135deg,#2563eb,#1d4ed8)', bg:'#0064ff', color:'#fff', text:'Paramount+', short:'⛰', fontSize:'18px' },
-      { id:'appletv', name:'Apple TV+', providerId:350, region:'US', baseCount:185, newCount:2, ring:'linear-gradient(135deg,#6b7280,#1f2937)', bg:'#111827', color:'#fff', text:'Apple TV+', short:' TV+', fontSize:'13px' },
-      { id:'max', name:'HBO Max', providerId:1899, region:'US', baseCount:420, newCount:4, ring:'linear-gradient(135deg,#7c3aed,#4c1d95)', bg:'#1e1b4b', color:'#fff', text:'HBO Max', short:'max', fontSize:'17px' }
+      { id:'netflix', name:'Netflix', providerId:8, region:'US', baseCount:3439, newCount:14, ring:'linear-gradient(135deg,#dc2626,#991b1b)', bg:'#000', color:'#e50914', text:'N', fontSize:'30px', countColor:'#f87171' },
+      { id:'prime', name:'Prime', providerId:9, region:'US', baseCount:4770, newCount:16, ring:'linear-gradient(135deg,#38bdf8,#0284c7)', bg:'#00a8e1', color:'#fff', text:'prime<br>video', fontSize:'11px', countColor:'#38bdf8' },
+      { id:'jiohotstar', name:'JioHotstar', providerId:122, region:'IN', baseCount:2793, newCount:6, ring:'linear-gradient(135deg,#a855f7,#ec4899)', bg:'linear-gradient(135deg,#1e1b4b,#db2777)', color:'#fff', text:'✦', fontSize:'28px', countColor:'#c084fc' },
+      { id:'sonyliv', name:'SonyLiv', providerId:237, region:'IN', baseCount:615, newCount:9, ring:'linear-gradient(135deg,#6366f1,#0ea5e9)', bg:'linear-gradient(135deg,#0f172a,#312e81)', color:'#fff', text:'SONY<br><span style="color:#facc15;font-size:13px;">liv</span>', fontSize:'10px', countColor:'#818cf8' },
+      { id:'zee5', name:'Zee5', providerId:232, region:'IN', baseCount:985, newCount:2, ring:'linear-gradient(135deg,#c084fc,#22c55e)', bg:'#09090b', color:'#fff', text:'ZEE5', fontSize:'13px', countColor:'#c084fc' },
+      { id:'chorki', name:'Chorki', providerId:1769, region:'BD', fallbackLang:'bn', baseCount:100, newCount:0, ring:'linear-gradient(135deg,#ef4444,#b91c1c)', bg:'#fff', color:'#dc2626', text:'CHORKI', fontSize:'10.5px', countColor:'#f87171' },
+      { id:'bongo', name:'Bongo', providerId:null, region:'BD', fallbackLang:'bn', baseCount:302, newCount:1, ring:'linear-gradient(135deg,#ef4444,#dc2626)', bg:'#fff', color:'#dc2626', text:'▶<br><span style="font-size:8px;color:#111;">BONGO</span>', fontSize:'18px', countColor:'#f87171' },
+      { id:'hoichoi', name:'Hoichoi', providerId:315, region:'IN', fallbackLang:'bn', baseCount:490, newCount:0, ring:'linear-gradient(135deg,#f43f5e,#e11d48)', bg:'#e11d48', color:'#fff', text:'H!', fontSize:'24px', countColor:'#fb7185' },
+      { id:'deepto', name:'Deepto Play', providerId:null, region:'BD', fallbackLang:'bn', baseCount:22, newCount:1, ring:'linear-gradient(135deg,#1d4ed8,#1e3a8a)', bg:'#090d1e', color:'#38bdf8', text:'দীপ্ত<br><span style="font-size:8px;color:#fff;">play</span>', fontSize:'12px', countColor:'#38bdf8' },
+      { id:'iscreen', name:'iScreen', providerId:null, region:'BD', fallbackLang:'bn', baseCount:34, newCount:0, ring:'linear-gradient(135deg,#ef4444,#991b1b)', bg:'#09090b', color:'#fff', text:'<span style="color:#ef4444;">i</span>screen', fontSize:'11px', countColor:'#f87171' },
+      { id:'mxplayer', name:'MX Player', providerId:515, region:'IN', baseCount:1469, newCount:4, ring:'linear-gradient(135deg,#3b82f6,#1d4ed8)', bg:'#2563eb', color:'#fff', text:'▶<br><span style="font-size:8px;">MX PLAYER</span>', fontSize:'17px', countColor:'#f87171' },
+      { id:'crunchyroll', name:'Crunchyroll', providerId:283, region:'US', baseCount:312, newCount:7, ring:'linear-gradient(135deg,#fb923c,#ea580c)', bg:'#f97316', color:'#fff', text:'◔', fontSize:'28px', countColor:'#fb923c' },
+      { id:'disney', name:'Disney+', providerId:337, region:'US', baseCount:310, newCount:5, ring:'linear-gradient(135deg,#38bdf8,#1e40af)', bg:'#0a1e5e', color:'#fff', text:'Disney+', fontSize:'12px', countColor:'#38bdf8' },
+      { id:'viki', name:'Viki', providerId:344, region:'US', fallbackLang:'ko', baseCount:267, newCount:2, ring:'linear-gradient(135deg,#38bdf8,#ec4899)', bg:'#0ea5e9', color:'#fff', text:'VIKI', fontSize:'15px', countColor:'#f472b6' },
+      { id:'paramount', name:'Paramount+', providerId:531, region:'US', baseCount:257, newCount:3, ring:'linear-gradient(135deg,#2563eb,#1d4ed8)', bg:'#0064ff', color:'#fff', text:'⛰<br><span style="font-size:7px;">Paramount+</span>', fontSize:'15px', countColor:'#60a5fa' },
+      { id:'appletv', name:'Apple TV+', providerId:350, region:'US', baseCount:185, newCount:2, ring:'linear-gradient(135deg,#6b7280,#1f2937)', bg:'#111827', color:'#fff', text:' TV+', fontSize:'13px', countColor:'#9ca3af' },
+      { id:'max', name:'HBO Max', providerId:1899, region:'US', baseCount:420, newCount:4, ring:'linear-gradient(135deg,#7c3aed,#4c1d95)', bg:'#1e1b4b', color:'#fff', text:'max', fontSize:'17px', countColor:'#a78bfa' }
     ];
 
-    let siteData = { settings: { logoText:'', notice:'', showCelebs:true, showBoxOffice:true, enUrl:'', jsonFile:'movies.json' }, movies: [] };
+    let siteData = { settings: { logoText:'CineScore', notice:'', showCelebs:true, showBoxOffice:true, enUrl:'', jsonFile:'movies.json' }, movies: [] };
     let enSiteMovies = [];
     let currentFilter = { mode:'category', cat:'today', ott:null, country:'', lang:'', date:'', query:'' };
     let currentPage = 1, currentMovies = [], heroSlides = [], heroIndex = 0, heroItem = null, currentDetail = null, navDepth = 0;
     let savedAlerts = JSON.parse(localStorage.getItem('cs_alerts') || '[]');
     let userRatings = JSON.parse(localStorage.getItem('cs_ratings') || '{}');
-    let pendingRateVal = 8, pendingWatchUrl = '', waitingGateReturn = false, waitingPlayReturn = false, waitingTrailerReturn = false;
-    let countdownTimerInterval = null, heroSlideTimer = null, refreshCounter = 30;
+    let pendingRateVal = 8, pendingWatchUrl = '', waitingTrailerReturn = false;
+    let countdownTimerInterval = null, heroSlideTimer = null;
 
     let ytPlayer = null, ytReady = false, activePlayerMode = 'yt', currentYtKey = '', currentMp4Url = '';
     let pVolume = 100, pBrightness = 100, ctrlTimer = null, progInterval = null;
@@ -860,33 +636,53 @@
     function showToast(m) {
       const t = document.getElementById('toast');
       t.innerText = m; t.style.display = 'block';
-      setTimeout(() => t.style.display = 'none', 3200);
+      setTimeout(() => t.style.display = 'none', 3000);
     }
 
-    // === Live Clock & Auto-Refresh Countdown ===
-    function startTopClocks() {
+    // === একাধিক 320x50 ব্যানার সুন্দরভাবে ইনজেক্ট করা ===
+    function mountAdBanner(containerId) {
+      const box = document.getElementById(containerId);
+      if (!box || box.dataset.loaded === '1') return;
+      box.dataset.loaded = '1';
+      const ifr = document.createElement('iframe');
+      ifr.width = '320';
+      ifr.height = '50';
+      ifr.frameBorder = '0';
+      ifr.scrolling = 'no';
+      ifr.style.cssText = 'border:none;overflow:hidden;width:320px;height:50px;display:block;';
+      box.innerHTML = '';
+      box.appendChild(ifr);
+      const doc = ifr.contentWindow.document;
+      doc.open();
+      doc.write(`<!DOCTYPE html><html><body style="margin:0;padding:0;background:transparent;overflow:hidden;"><script>atOptions={'key':'2f860c633961a49b1d05f3575a456ec8','format':'iframe','height':50,'width':320,'params':{}};<`+`/script><script src="https://bancadeltempoidea.org/22/2f860c633961a49b1d05f3575a456ec8"><`+`/script></body></html>`);
+      doc.close();
+    }
+
+    function startLiveClock() {
       const tick = () => {
         const now = new Date();
-        document.getElementById('liveClock').innerText = now.toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric', year:'numeric' }) + ' | ' + now.toLocaleTimeString('en-US', { hour:'2-digit', minute:'2-digit' });
-        refreshCounter--;
-        if (refreshCounter <= 0) {
-          refreshCounter = 30;
-          refreshLiveUpdates();
-        }
-        const rfEl = document.getElementById('autoRefreshSec');
-        if (rfEl) rfEl.innerText = refreshCounter;
+        document.getElementById('liveClock').innerText = now.toLocaleTimeString('en-US', { hour:'2-digit', minute:'2-digit' });
       };
       tick();
-      setInterval(tick, 1000);
+      setInterval(tick, 10000);
     }
 
-    // === সাইটে ঢুকে প্রথম ক্লিকে হাই-সিটিআর অ্যাড ট্রিগার (সেশনে ১ বার) ===
-    document.addEventListener('click', (e) => {
-      if (sessionStorage.getItem('cs_entry_clicked') === '1') return;
-      if (e.target.closest('a') || e.target.closest('.unlock-btn') || e.target.closest('.trailer-ad-overlay')) return;
-      sessionStorage.setItem('cs_entry_clicked', '1');
-      window.open(AD_LINKS.smartLink, '_blank');
-    }, { capture: true });
+    function mobileNav(tab, el) {
+      document.querySelectorAll('.mb-item').forEach(i => i.classList.remove('active'));
+      if (el) el.classList.add('active');
+      if (tab === 'home') {
+        showHomeOnly();
+      } else if (tab === 'ott') {
+        showHomeOnly();
+        setTimeout(() => document.getElementById('ottSection').scrollIntoView({ behavior:'smooth' }), 60);
+      } else if (tab === 'calendar') {
+        showHomeOnly();
+        loadCategory('upcoming', document.querySelectorAll('.cat-pill')[1]);
+        setTimeout(() => document.getElementById('filterSection').scrollIntoView({ behavior:'smooth' }), 60);
+      } else if (tab === 'alerts') {
+        openAlertsModal();
+      }
+    }
 
     const cleanNorm = (s) => String(s||'').replace(/\(\d{4}\)/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 
@@ -897,10 +693,15 @@
       } catch {}
 
       const st = siteData.settings || {};
-      if (st.logoText) document.getElementById('brandLogo').innerText = st.logoText;
+      document.getElementById('brandLogo').innerText = st.logoText || 'CineScore';
       if (st.notice) { const nb = document.getElementById('noticeBar'); nb.innerText = st.notice; nb.style.display = 'block'; }
       document.getElementById('celebSection').style.display = st.showCelebs === false ? 'none' : 'block';
       document.getElementById('boxOfficeSection').style.display = st.showBoxOffice === false ? 'none' : 'block';
+
+      if (siteData.movies?.length) {
+        document.getElementById('featuredSec').style.display = 'block';
+        renderCards(siteData.movies, 'featuredScroll');
+      }
 
       if (st.enUrl) {
         let enBase = st.enUrl.trim();
@@ -923,38 +724,22 @@
       return { url: found.watchLink || found.streamUrl || `${found.base}?id=${found.id}`, videoUrl: found.videoUrl || '' };
     }
 
-    /* === Watch by OTT Strip & Full 17-Platform Grid === */
-    function renderOttSections() {
-      // Top 6 horizontal cards
-      const top6 = OTT_PLATFORMS.slice(0, 6);
-      document.getElementById('ottStripItems').innerHTML = top6.map(p => `
-        <div class="ott-mini-card" id="ott-mini-${p.id}" onclick="selectOttPlatform('${p.id}')">
-          <div class="ott-mini-logo" style="color:${p.id==='netflix'?'#e50914':p.id==='prime'?'#38bdf8':p.id==='disney'?'#60a5fa':p.id==='jiohotstar'?'#e879f9':p.id==='zee5'?'#a855f7':'#facc15'};">${p.text}</div>
-          <div class="ott-mini-cnt"><span id="ott-mini-cnt-${p.id}">${p.baseCount.toLocaleString()}</span>+ Titles</div>
-        </div>
-      `).join('');
-
-      // Full 17-platform circular grid
+    /* === Watch by OTT Grid + Platform Button Ad Trigger === */
+    function renderOttGrid() {
       document.getElementById('ottGrid').innerHTML = OTT_PLATFORMS.map(p => `
         <div class="ott-card" id="ott-card-${p.id}" onclick="selectOttPlatform('${p.id}')">
           <div class="ott-circle-wrap">
             <div class="ott-ring" style="background:${p.ring};">
-              <div class="ott-inner" style="background:${p.bg};color:${p.color};font-size:${p.fontSize};line-height:1.1;">${p.short}</div>
+              <div class="ott-inner" style="background:${p.bg};color:${p.color};font-size:${p.fontSize};line-height:1.1;">${p.text}</div>
             </div>
             ${p.newCount > 0 ? `<span class="ott-new-badge">NEW ${p.newCount}</span>` : ''}
           </div>
           <div class="ott-name">${p.name}</div>
-          <div class="ott-count"><span id="ott-cnt-${p.id}">${p.baseCount.toLocaleString()}</span> titles</div>
+          <div class="ott-count"><span id="ott-cnt-${p.id}" style="color:${p.countColor};">${p.baseCount.toLocaleString()}</span> titles</div>
         </div>
       `).join('');
-
+      document.getElementById('totalOttPlatforms').innerText = OTT_PLATFORMS.length;
       updateLiveOttCounts();
-    }
-
-    function toggleAllOttDrawer(forceOpen) {
-      const d = document.getElementById('allOttDrawer');
-      d.style.display = forceOpen === true ? 'block' : (d.style.display === 'block' ? 'none' : 'block');
-      if (d.style.display === 'block') d.scrollIntoView({ behavior:'smooth', block:'nearest' });
     }
 
     async function updateLiveOttCounts() {
@@ -968,10 +753,8 @@
           const data = await res.json();
           if (data.total_results > 0) {
             p.liveCount = data.total_results;
-            const c1 = document.getElementById(`ott-cnt-${p.id}`);
-            const c2 = document.getElementById(`ott-mini-cnt-${p.id}`);
-            if (c1) c1.innerText = data.total_results.toLocaleString();
-            if (c2) c2.innerText = data.total_results.toLocaleString();
+            const el = document.getElementById(`ott-cnt-${p.id}`);
+            if (el) el.innerText = data.total_results.toLocaleString();
           }
         } catch {}
         grandTotal += (p.liveCount || p.baseCount);
@@ -980,125 +763,44 @@
       document.getElementById('totalOttTitles').innerText = grandTotal.toLocaleString();
     }
 
+    // প্লাটফর্ম বাটনে ক্লিক করলে প্রথমে এড ওপেন হবে তারপর সেই প্লাটফর্মের মুভি লোড হবে
     async function selectOttPlatform(ottId) {
       const ott = OTT_PLATFORMS.find(o => o.id === ottId);
       if (!ott) return;
-      document.querySelectorAll('.ott-mini-card, .ott-card, .cat-pill').forEach(c => c.classList.remove('active'));
-      document.getElementById(`ott-mini-${ottId}`)?.classList.add('active');
+
+      // Open Ad on platform button click
+      window.open(AD_LINKS.smartLink, '_blank');
+
+      document.querySelectorAll('.ott-card, .cat-pill').forEach(c => c.classList.remove('active'));
       document.getElementById(`ott-card-${ottId}`)?.classList.add('active');
 
       currentFilter = { mode:'ott', cat:'', ott, country:document.getElementById('countryFilter').value, lang:'', date:'', query:'' };
       currentPage = 1; currentMovies = [];
       document.getElementById('mainGridTitle').innerText = `📺 ${ott.name} Movies`;
       document.getElementById('mainGridSub').innerText = `${(ott.liveCount || ott.baseCount).toLocaleString()} Titles`;
+
       await fetchMovies(false);
       document.getElementById('mainGridTitle').scrollIntoView({ behavior:'smooth', block:'start' });
     }
 
-    /* === Hero Carousel, Live Updates, Trending & Trailers === */
-    async function refreshLiveUpdates() {
+    /* === Hero Spotlight Carousel === */
+    async function loadHeroCarousel() {
       try {
         const res = await fetch(`https://api.themoviedb.org/3/trending/movie/day?api_key=${TMDB_KEY}`);
         const data = await res.json();
-        const list = (data.results || []).filter(m => m.backdrop_path && m.poster_path).map(m => ({
+        const list = (data.results || []).filter(m => m.backdrop_path && m.poster_path).slice(0, 5).map(m => ({
           id:m.id, tmdbId:m.id, title:m.title, overview:m.overview,
           rating:Number(m.vote_average||7.5).toFixed(1),
           poster:`https://image.tmdb.org/t/p/w342${m.poster_path}`,
-          backdrop:`https://image.tmdb.org/t/p/w1280${m.backdrop_path}`,
+          backdrop:`https://image.tmdb.org/t/p/w780${m.backdrop_path}`,
           releaseDate:m.release_date||'TBA'
         }));
         if (!list.length) return;
-
-        // Hero Slides (Top 5)
-        heroSlides = list.slice(0, 5);
+        heroSlides = list;
         renderHeroSlide(0);
         clearInterval(heroSlideTimer);
-        heroSlideTimer = setInterval(() => renderHeroSlide((heroIndex + 1) % heroSlides.length), 5500);
-        document.getElementById('breakingHeadline').innerText = `${heroSlides[0].title} — Release: ${heroSlides[0].releaseDate} • ★ ${heroSlides[0].rating}/10`;
-
-        // Live Updates Timeline (5 items)
-        const now = new Date();
-        const liveBox = document.getElementById('liveUpdatesList');
-        liveBox.innerHTML = '';
-        list.slice(0, 5).forEach((m, idx) => {
-          const t = new Date(now.getTime() - idx * 25 * 60000).toLocaleTimeString('en-US', { hour:'2-digit', minute:'2-digit' });
-          const row = document.createElement('div');
-          row.className = 'live-item';
-          row.onclick = () => goDetail(m);
-          row.innerHTML = `<span class="live-time">${t}</span><div class="live-title"><strong>${m.title}</strong> (${m.releaseDate}) — ★ ${m.rating}</div>`;
-          liveBox.appendChild(row);
-        });
-
-        // News Showcase (1 Lead + 3 Mini)
-        const showcase = document.getElementById('newsShowcase');
-        const lead = list[1] || list[0];
-        const minis = list.slice(2, 5);
-        showcase.innerHTML = '';
-
-        const leadEl = document.createElement('div');
-        leadEl.className = 'news-lead';
-        leadEl.onclick = () => goDetail(lead);
-        leadEl.innerHTML = `
-          <img src="${lead.backdrop}" alt="">
-          <div class="news-lead-info">
-            <span class="news-tag">MOVIE NEWS</span>
-            <div class="news-lead-title">${lead.title}: Release Date, Cast & Streaming Guide</div>
-            <div class="news-lead-meta">🕒 Live Today • ★ ${lead.rating}/10 • ${lead.releaseDate}</div>
-          </div>
-        `;
-        showcase.appendChild(leadEl);
-
-        const stackEl = document.createElement('div');
-        stackEl.className = 'news-stack';
-        minis.forEach((m, i) => {
-          const card = document.createElement('div');
-          card.className = 'news-mini';
-          card.onclick = () => goDetail(m);
-          card.innerHTML = `
-            <img src="${m.backdrop}" alt="">
-            <div><h4>${m.title} — Official Updates & Watch Info</h4><small>🕒 ${i+2} hours ago • ★ ${m.rating}</small></div>
-          `;
-          stackEl.appendChild(card);
-        });
-        showcase.appendChild(stackEl);
-
-        // Right Sidebar: Trending 1-5 & Trailers
-        const trBox = document.getElementById('trendingRightList');
-        trBox.innerHTML = '';
-        list.slice(0, 5).forEach((m, i) => {
-          const r = document.createElement('div');
-          r.className = 'trending-row';
-          r.onclick = () => goDetail(m);
-          r.innerHTML = `<div class="tr-num">${i+1}</div><div class="tr-title">${m.title} (${m.releaseDate.split('-')[0]})</div>`;
-          trBox.appendChild(r);
-        });
-
-        const tlBox = document.getElementById('trailersRightList');
-        tlBox.innerHTML = '';
-        list.slice(5, 9).forEach(m => {
-          const r = document.createElement('div');
-          r.className = 'trailer-mini-item';
-          r.onclick = () => goDetail(m);
-          r.innerHTML = `<div class="trailer-thumb"><img src="${m.backdrop}"><span>▶</span></div><div style="font-size:12px;font-weight:700;line-height:1.3;">${m.title} | Official Trailer</div>`;
-          tlBox.appendChild(r);
-        });
-
-        // Industry Showcase Cards (Hollywood, Bollywood, South Indian, Bangla)
-        const indData = [
-          { name:'Hollywood', sub:'Dream Big', code:'US', img: list[0]?.backdrop },
-          { name:'Bollywood', sub:'Feel the Magic', code:'IN_HI', img: list[2]?.backdrop || list[0]?.backdrop },
-          { name:'South Indian', sub:'Mass Entertainment', code:'IN_TE', img: list[3]?.backdrop || list[0]?.backdrop },
-          { name:'Bangla Cinema', sub:'Our Pride', code:'BD', img: list[4]?.backdrop || list[0]?.backdrop }
-        ];
-        const indGrid = document.getElementById('industryGrid');
-        indGrid.innerHTML = '';
-        indData.forEach(ind => {
-          const c = document.createElement('div');
-          c.className = 'ind-card';
-          c.onclick = () => selectIndustry(ind.code);
-          c.innerHTML = `<img src="${ind.img}"><div class="ind-overlay"><h3>${ind.name}</h3><small>${ind.sub}</small></div>`;
-          indGrid.appendChild(c);
-        });
+        heroSlideTimer = setInterval(() => renderHeroSlide((heroIndex + 1) % heroSlides.length), 5000);
+        document.getElementById('breakingHeadline').innerText = `${heroSlides[0].title} (${heroSlides[0].releaseDate}) • ★ ${heroSlides[0].rating}/10`;
       } catch {}
     }
 
@@ -1107,40 +809,23 @@
       heroIndex = idx;
       heroItem = heroSlides[idx];
       document.getElementById('heroBg').src = heroItem.backdrop;
-      const parts = heroItem.title.split(':');
-      document.getElementById('heroTitle').innerHTML = parts.length > 1 ? `${parts[0]}:<span>${parts.slice(1).join(':')}</span>` : `${heroItem.title}<span>(${heroItem.releaseDate})</span>`;
-      document.getElementById('heroSub').innerText = heroItem.overview || `Release Date: ${heroItem.releaseDate} • ★ ${heroItem.rating}/10`;
+      document.getElementById('heroPoster').src = heroItem.poster;
+      document.getElementById('heroTitle').innerText = heroItem.title;
+      document.getElementById('heroSub').innerText = `${getReleaseBadgeInfo(heroItem.releaseDate).text} • ★ ${heroItem.rating}`;
       document.getElementById('heroDots').innerHTML = heroSlides.map((_, i) => `<span class="h-dot ${i===idx?'active':''}" onclick="event.stopPropagation();renderHeroSlide(${i})"></span>`).join('');
     }
 
-    function subscribeNewsletter() {
-      const email = document.getElementById('nlEmail').value.trim();
-      if (!email || !email.includes('@')) return showToast('Please enter a valid email address');
-      document.getElementById('nlEmail').value = '';
-      showToast('✅ Subscribed to CineVibeBD Daily Alerts!');
-      window.open(AD_LINKS.smartLink, '_blank');
+    function heroClick() {
+      if (!heroItem) return;
+      window.open(AD_LINKS.gateLink, '_blank');
+      goDetail(heroItem);
     }
 
-    /* === Industry & Category Filtering === */
-    async function selectIndustry(code, el) {
-      document.querySelectorAll('.tcat-item').forEach(i => i.classList.remove('active'));
-      if (el) el.classList.add('active');
-      document.querySelectorAll('.ott-mini-card, .ott-card, .cat-pill').forEach(c => c.classList.remove('active'));
-
-      let country = '', lang = '', title = '🔥 All Global Movies';
-      if (code === 'US') { country = 'US'; title = '🎬 Hollywood Movies'; }
-      else if (code === 'IN_HI') { country = 'IN'; lang = 'hi'; title = '🎥 Bollywood Movies'; }
-      else if (code === 'IN_TE') { country = 'IN'; lang = 'te'; title = '🎞️ Tollywood Movies'; }
-      else if (code === 'IN_TA') { country = 'IN'; lang = 'ta'; title = '📽️ Kollywood Movies'; }
-      else if (code === 'BD') { lang = 'bn'; title = '🇧🇩 Bengali Cinema'; }
-      else if (code === 'KR') { country = 'KR'; lang = 'ko'; title = '🇰🇷 Korean Cinema'; }
-
-      document.getElementById('countryFilter').value = country;
-      currentFilter = { mode:'industry', cat:'', ott:null, country, lang, date:'', query:'' };
-      currentPage = 1; currentMovies = [];
-      document.getElementById('mainGridTitle').innerText = title;
-      await fetchMovies(false);
-      document.getElementById('mainGridTitle').scrollIntoView({ behavior:'smooth', block:'start' });
+    /* === মুভির পোস্টারে ক্লিক করলে প্রথমে এড ওপেন হবে তারপর ডিটেইল পেজ === */
+    function handleCardClick(item, ev) {
+      if (ev && ev.target.closest('.card-save-dot')) return;
+      window.open(AD_LINKS.gateLink, '_blank');
+      goDetail(item);
     }
 
     /* === Release Alerts === */
@@ -1204,11 +889,7 @@
           const isOut = a.releaseDate && a.releaseDate <= todayStr;
           const row = document.createElement('div');
           row.style.cssText = `display:flex;gap:10px;align-items:center;background:#0a0b10;padding:8px;border-radius:10px;border:1px solid ${isOut?'var(--green)':'var(--border)'};margin-bottom:8px;`;
-          row.innerHTML = `
-            <img src="${a.poster}" style="width:44px;height:64px;object-fit:cover;border-radius:6px;cursor:pointer;">
-            <div style="flex:1;min-width:0;cursor:pointer;"><b style="font-size:13px;">${a.title}</b><br><small style="color:${isOut?'var(--green)':'var(--gold)'};">${isOut ? '🔥 Released! ('+a.releaseDate+')' : '📅 Release: '+a.releaseDate}</small></div>
-            <button class="sleek-btn" style="padding:5px 9px;font-size:11px;">📅</button>
-          `;
+          row.innerHTML = `<img src="${a.poster}" style="width:44px;height:64px;object-fit:cover;border-radius:6px;cursor:pointer;"><div style="flex:1;min-width:0;cursor:pointer;"><b style="font-size:13px;">${a.title}</b><br><small style="color:${isOut?'var(--green)':'var(--gold)'};">${isOut ? '🔥 Released! ('+a.releaseDate+')' : '📅 Release: '+a.releaseDate}</small></div><button class="sleek-btn" style="padding:5px 9px;font-size:11px;">📅</button>`;
           row.querySelector('img').onclick = row.querySelector('div').onclick = () => { document.getElementById('alertsModal').style.display = 'none'; goDetail(a); };
           row.querySelector('button').onclick = () => downloadCalendarIcs(a.title, a.releaseDate);
           box.appendChild(row);
@@ -1221,7 +902,7 @@
       if (!currentDetail) return;
       const baseUrl = window.location.hostname.includes('netlify.app') ? `${window.location.origin}/` : SITE_BASE_URL;
       const shareUrl = `${baseUrl}?id=${currentDetail.tmdbId || currentDetail.id}`;
-      const shareText = `🎬 ${currentDetail.title} (${currentDetail.releaseDate || '2026'}) — ★ ${currentDetail.rating}/10\nWatch Trailer & OTT Streaming Info:`;
+      const shareText = `🎬 ${currentDetail.title} (${currentDetail.releaseDate || '2026'}) — ★ ${currentDetail.rating}/10\nWatch Trailer & OTT Info:`;
       if (navigator.clipboard) navigator.clipboard.writeText(`${shareText} ${shareUrl}`).catch(()=>{});
       if (navigator.share) { try { await navigator.share({ title: currentDetail.title, text: shareText, url: shareUrl }); return; } catch {} }
       showToast('🔗 Link copied to clipboard!');
@@ -1249,40 +930,7 @@
       window.scrollTo(0, 0);
     }
 
-    /* === DirectLink Unlock & Trailer Ad Flow === */
-    function handleCardClick(item, ev) {
-      if (ev && ev.target.closest('.card-save-dot')) return;
-      goDetail(item);
-    }
-
-    function checkGateStatus(item) {
-      const key = String(item.tmdbId || item.id);
-      const clicks = Number(sessionStorage.getItem('cs_ad_clicks') || '0');
-      const unlocked = sessionStorage.getItem('cs_unlock_' + key) === '1';
-
-      if (!unlocked && clicks < MAX_GATE_CLICKS) {
-        document.getElementById('gatePoster').src = item.poster || item.image || '';
-        document.getElementById('gateTitle').innerText = item.title || 'Movie Access';
-        document.getElementById('unlockGate').style.display = 'block';
-        document.getElementById('unlockedContent').style.display = 'none';
-      } else {
-        document.getElementById('unlockGate').style.display = 'none';
-        document.getElementById('unlockedContent').style.display = 'block';
-      }
-      const trailerDone = sessionStorage.getItem('cs_trailer_' + key) === '1';
-      document.getElementById('trailerAdOverlay').style.display = trailerDone ? 'none' : 'flex';
-    }
-
-    function triggerGateUnlock() {
-      if (!currentDetail) return;
-      const key = String(currentDetail.tmdbId || currentDetail.id);
-      const clicks = Number(sessionStorage.getItem('cs_ad_clicks') || '0');
-      sessionStorage.setItem('cs_unlock_' + key, '1');
-      sessionStorage.setItem('cs_ad_clicks', String(clicks + 1));
-      waitingGateReturn = true;
-      window.open(clicks % 2 === 0 ? AD_LINKS.gateLink : AD_LINKS.smartLink, '_blank');
-    }
-
+    /* === Trailer & Watch Stream Ad Flows === */
     function handleTrailerClick() {
       if (!currentDetail) return;
       const key = String(currentDetail.tmdbId || currentDetail.id);
@@ -1299,42 +947,25 @@
     }
 
     function handleWatchAction() {
-      const unlocked = sessionStorage.getItem('cs_watch_ad') === '1';
-      if (!unlocked) {
-        sessionStorage.setItem('cs_watch_ad', '1');
-        waitingPlayReturn = true;
-        window.open(AD_LINKS.midLink, '_blank');
-        return;
-      }
-      launchStreamOrVideo();
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) {
-        if (waitingGateReturn) {
-          waitingGateReturn = false;
-          document.getElementById('unlockGate').style.display = 'none';
-          document.getElementById('unlockedContent').style.display = 'block';
-        }
-        if (waitingTrailerReturn) {
-          waitingTrailerReturn = false;
+      window.open(AD_LINKS.watchLink, '_blank');
+      setTimeout(() => {
+        if (pendingWatchUrl && !pendingWatchUrl.includes('youtube.com/results')) {
+          window.open(pendingWatchUrl, '_blank');
+        } else {
+          document.getElementById('playerShell').scrollIntoView({ behavior:'smooth', block:'center' });
           document.getElementById('trailerAdOverlay').style.display = 'none';
           playActiveTrailer();
         }
-        if (waitingPlayReturn) { waitingPlayReturn = false; launchStreamOrVideo(); }
-      }
-    });
+      }, 400);
+    }
 
-    function launchStreamOrVideo() {
-      if (pendingWatchUrl && !pendingWatchUrl.includes('youtube.com/results')) window.open(pendingWatchUrl, '_blank');
-      else {
-        document.getElementById('playerShell').scrollIntoView({ behavior:'smooth', block:'center' });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && waitingTrailerReturn) {
+        waitingTrailerReturn = false;
         document.getElementById('trailerAdOverlay').style.display = 'none';
         playActiveTrailer();
       }
-    }
-
-    function heroClick() { if (heroItem) goDetail(heroItem); }
+    });
 
     /* === Gesture Player === */
     function initPlayerForMovie(ytKey, mp4Url) {
@@ -1422,7 +1053,7 @@
       layer.addEventListener('click', ()=>{ togglePlayPause(); showControlsTemporarily(); });
     })();
 
-    /* === Ratings, Countdown & Main Grid === */
+    /* === Ratings, Countdown & Filtering === */
     function openRateModal() {
       if (!currentDetail) return;
       document.getElementById('rateTitle').innerText = currentDetail.title;
@@ -1463,20 +1094,35 @@
 
         const labelEl = document.getElementById('dCountdown');
         if (diff > 0) { labelEl.innerText = '⏳ Releasing Soon'; labelEl.style.color = 'var(--gold)'; }
-        else { labelEl.innerText = Math.floor(absDiff/86400000) === 0 ? '🔥 Released Today!' : '✅ Already Released'; labelEl.style.color = 'var(--green)'; }
+        else { labelEl.innerText = Math.floor(absDiff/86400000) === 0 ? '🔥 Released Today!' : '✅ Released'; labelEl.style.color = 'var(--green)'; }
       };
       updateTick();
       countdownTimerInterval = setInterval(updateTick, 1000);
     }
 
     async function loadCategory(cat, el) {
-      document.querySelectorAll('.ott-mini-card, .ott-card, .cat-pill').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.ott-card, .cat-pill').forEach(b => b.classList.remove('active'));
       if (el) el.classList.add('active');
       currentFilter = { mode:'category', cat, ott:null, country:document.getElementById('countryFilter').value, lang:'', date:'', query:'' };
       document.getElementById('datePicker').value = '';
       currentPage = 1; currentMovies = [];
-      const titles = { today:'🔥 Released Today', upcoming:'📅 Upcoming Calendar', trending:'⚡ Trending Movies', top_rated:'⭐ Top Movies', free:'🆓 Free Movies', now_playing:'🎟️ Now In Theaters' };
+      const titles = { today:'🔥 Released Today', upcoming:'📅 Release Calendar', trending:'⚡ Trending Now', top_rated:'⭐ Top Movies', free:'🆓 Free Movies' };
       document.getElementById('mainGridTitle').innerText = titles[cat] || 'Movies';
+      await fetchMovies(false);
+    }
+
+    async function selectIndustry(code, el) {
+      document.querySelectorAll('.ott-card, .cat-pill').forEach(b => b.classList.remove('active'));
+      if (el) el.classList.add('active');
+      let country = '', lang = '', title = 'Movies';
+      if (code === 'US') { country = 'US'; title = '🎬 Hollywood Movies'; }
+      else if (code === 'IN_HI') { country = 'IN'; lang = 'hi'; title = '🎥 Bollywood Movies'; }
+      else if (code === 'BD') { lang = 'bn'; title = '🇧🇩 Bangla Movies'; }
+      else if (code === 'KR') { country = 'KR'; lang = 'ko'; title = '🇰🇷 Korean Movies'; }
+      document.getElementById('countryFilter').value = country;
+      currentFilter = { mode:'industry', cat:'', ott:null, country, lang, date:'', query:'' };
+      currentPage = 1; currentMovies = [];
+      document.getElementById('mainGridTitle').innerText = title;
       await fetchMovies(false);
     }
 
@@ -1488,10 +1134,10 @@
 
     async function onDatePick(dateVal) {
       if (!dateVal) return;
-      document.querySelectorAll('.ott-mini-card, .ott-card, .cat-pill').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.ott-card, .cat-pill').forEach(b => b.classList.remove('active'));
       currentFilter = { mode:'date', cat:'', ott:null, country:document.getElementById('countryFilter').value, lang:'', date:dateVal, query:'' };
       currentPage = 1; currentMovies = [];
-      document.getElementById('mainGridTitle').innerText = `📅 Releases on ${dateVal}`;
+      document.getElementById('mainGridTitle').innerText = `📅 Releases: ${dateVal}`;
       await fetchMovies(false);
     }
 
@@ -1523,7 +1169,6 @@
           : `https://api.themoviedb.org/3/trending/movie/day?api_key=${TMDB_KEY}&page=${currentPage}`;
         else if (cat === 'top_rated') url = `https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_KEY}&sort_by=vote_average.desc&vote_count.gte=200&page=${currentPage}${cParam}`;
         else if (cat === 'free') url = `https://api.themoviedb.org/3/discover/movie?api_key=${TMDB_KEY}&watch_region=US&with_watch_monetization_types=free|ads&sort_by=popularity.desc&page=${currentPage}${cParam}`;
-        else if (cat === 'now_playing') url = `https://api.themoviedb.org/3/movie/now_playing?api_key=${TMDB_KEY}&page=${currentPage}${currentFilter.country ? '&region='+currentFilter.country : ''}`;
       }
 
       let data = await (await fetch(url)).json();
@@ -1561,7 +1206,7 @@
       const q = document.getElementById('qInput').value.trim();
       if (!q) return loadCategory('today', document.querySelector('.cat-pill'));
       showHomeOnly();
-      document.querySelectorAll('.ott-mini-card, .ott-card, .cat-pill').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.ott-card, .cat-pill').forEach(c => c.classList.remove('active'));
       currentFilter = { mode:'search', cat:'', ott:null, country:'', lang:'', date:'', query:q };
       currentPage = 1; currentMovies = [];
       document.getElementById('mainGridTitle').innerText = `🔍 Results: "${q}"`;
@@ -1578,12 +1223,12 @@
         const bData = await (await fetch(`https://api.themoviedb.org/3/movie/now_playing?api_key=${TMDB_KEY}&region=US`)).json();
         const box = document.getElementById('boxOfficeGrid');
         box.innerHTML = '';
-        (bData.results||[]).slice(0,8).forEach((m, i) => {
+        (bData.results||[]).slice(0,6).forEach((m, i) => {
           const item = { id:m.id, tmdbId:m.id, title:m.title, rating:Number(m.vote_average).toFixed(1), poster:'https://image.tmdb.org/t/p/w342'+m.poster_path, releaseDate:m.release_date };
           const row = document.createElement('div');
           row.className = 'bo-row';
-          row.onclick = () => goDetail(item);
-          row.innerHTML = `<div class="bo-num">${i+1}</div><img src="https://image.tmdb.org/t/p/w92${m.poster_path}"><div style="min-width:0;"><div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${m.title}</div><div style="font-size:11px;color:var(--muted);">★ ${item.rating} • ${m.release_date}</div></div>`;
+          row.onclick = (ev) => handleCardClick(item, ev);
+          row.innerHTML = `<div class="bo-num">${i+1}</div><img src="https://image.tmdb.org/t/p/w92${m.poster_path}"><div style="min-width:0;"><div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${m.title}</div><div style="font-size:10.5px;color:var(--muted);">★ ${item.rating} • ${m.release_date}</div></div>`;
           box.appendChild(row);
         });
       } catch {}
@@ -1633,9 +1278,15 @@
       currentDetail = item; window.scrollTo(0, 0);
       document.getElementById('homeView').style.display = 'none';
       document.getElementById('detailView').style.display = 'block';
-      checkGateStatus(item); updateNotifyUI();
+      updateNotifyUI();
 
-      const key = item.tmdbId || item.id;
+      // Mount inside-detail 320x50 banners cleanly
+      mountAdBanner('detailBanner1');
+      mountAdBanner('detailBanner2');
+
+      const key = String(item.tmdbId || item.id);
+      const trailerDone = sessionStorage.getItem('cs_trailer_' + key) === '1';
+      document.getElementById('trailerAdOverlay').style.display = trailerDone ? 'none' : 'flex';
       document.getElementById('scUser').innerText = userRatings[key] ? `★ ${userRatings[key]}/10` : '☆ Rate';
 
       if (item.tmdbId) {
@@ -1643,8 +1294,6 @@
         const relDate = d.release_date || item.releaseDate || 'TBA';
         const fullItem = { ...item, title:d.title||item.title, releaseDate:relDate, poster:d.poster_path?'https://image.tmdb.org/t/p/w342'+d.poster_path:item.poster };
         currentDetail = fullItem;
-        document.getElementById('gateTitle').innerText = fullItem.title;
-        if (fullItem.poster) document.getElementById('gatePoster').src = fullItem.poster;
 
         const countries = (d.production_countries || []).map(c => c.name).join(', ') || 'International';
         document.getElementById('dTitle').innerText = fullItem.title;
@@ -1678,7 +1327,7 @@
 
         document.getElementById('provList').innerHTML = provs.length
           ? provs.slice(0, 10).map(p => `<a class="prov-chip" href="${pendingWatchUrl}" target="_blank" rel="nofollow" onclick="window.open(AD_LINKS.watchLink, '_blank')"><img src="https://image.tmdb.org/t/p/w92${p.logo_path}"><span>${p.provider_name}</span><span class="prov-type">${p.typeLabel}</span></a>`).join('')
-          : `<span style="font-size:12.5px;color:var(--muted);">Streaming / Theater availability updating — Tap "Watch Official / OTT Stream" above!</span>`;
+          : `<span style="font-size:12px;color:var(--muted);">Streaming / Theater availability updating — Tap "Watch Official / OTT Stream" above!</span>`;
 
         document.getElementById('creditsBox').innerHTML = `<div><b>Director</b><span>${(d.credits?.crew||[]).filter(c=>c.job==='Director').map(c=>c.name).join(', ')||'N/A'}</span></div><div><b>Stars</b><span>${(d.credits?.cast||[]).slice(0,4).map(c=>c.name).join(', ')||'N/A'}</span></div><div><b>Countries</b><span>${countries}</span></div>`;
         document.getElementById('castScroll').innerHTML = (d.credits?.cast||[]).slice(0,10).map(c => `<div class="celeb-item" onclick="openCeleb(${c.id})"><img src="${c.profile_path?'https://image.tmdb.org/t/p/w185'+c.profile_path:'https://via.placeholder.com/100'}" loading="lazy"><p>${c.name}</p></div>`).join('');
@@ -1701,12 +1350,13 @@
 
     (async function init() {
       history.replaceState({ view:'home' }, '', window.location.href);
-      startTopClocks();
-      renderOttSections();
+      startLiveClock();
+      mountAdBanner('homeBanner2');
+      renderOttGrid();
       await loadSitePatchData();
       checkReleaseNotifications();
       await Promise.all([
-        refreshLiveUpdates(),
+        loadHeroCarousel(),
         loadCategory('today', document.querySelector('.cat-pill')),
         loadExtraHomeSections()
       ]);
@@ -1715,7 +1365,7 @@
     })();
   </script>
 
-  <!-- AD PLACEMENT 6: Global Social Bar -->
+  <!-- Global Social Bar -->
   <script data-cfasync="false" src="https://bancadeltempoidea.org/14/3c12a21d984165afb2e8c2dc456ef1d8"></script>
 </body>
-</html>
+  </html>
